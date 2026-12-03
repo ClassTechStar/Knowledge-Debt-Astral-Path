@@ -37,10 +37,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
           # NuGet 缓存：cache 只接受布尔值（写 nuget 会报 YAML schema 错）；
@@ -49,7 +49,7 @@ jobs:
           cache-dependency-path: "**/*.csproj"
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           # 不开 pip 缓存：requirements.txt 里没有任何依赖（门禁脚本全用标准库），
@@ -57,9 +57,9 @@ jobs:
           # 将来真引入依赖了，再加回 cache: pip 并补一个 pip install 步骤。
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
 
       - name: npm ci
@@ -176,8 +176,8 @@ jobs:
       PYTHONIOENCODING: "utf-8"
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
 
@@ -192,7 +192,7 @@ jobs:
         run: python scripts/verify_coverage.py --check
 
       - name: upload coverage
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: ./artifacts/coverage
@@ -207,18 +207,20 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
 
       - name: Setup JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        # 固定 v5（同为 node24 运行时，MIT）。v6 起缓存组件拆为专有商业组件，
+        # 升级即需接受 Gradle Terms of Use，是否升级由项目所有者另行决定。
+        uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: "9.7.1"
 
@@ -260,7 +262,7 @@ jobs:
             Select-String "package: name=|versionName" | ForEach-Object { Write-Host $_ }
 
       - name: upload apk
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-ci-apk
           path: src/AstralPath.Native/app/build/outputs/apk/**/*.apk
@@ -275,12 +277,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
 
       - name: npm ci
