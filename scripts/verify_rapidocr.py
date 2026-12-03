@@ -33,9 +33,32 @@ def fail(msg):
 
 
 def main():
-    if not VENV_PY.exists() or not PKG.exists():
-        print("FAILED：tools/ocr-venv 或 rapidocr 包缺失")
-        return 1
+    venv_ready = VENV_PY.exists() and PKG.exists()
+    if not venv_ready:
+        # tools/ocr-venv 被 .gitignore 排除（本机虚拟环境，不入库），CI/新 clone 没有它属正常。
+        # 运行时版本/导入检查 SKIP，但不放弃不依赖 venv 的两项：
+        # 管线静态 API 对齐 + 用当前 Python 做 py_compile（防语法笔误回归）。
+        print("  SKIP RapidOCR 运行时     tools/ocr-venv 不存在（本机虚拟环境不入库；"
+              "本地装好 rapidocr 后自动启用版本/导入校验）")
+        src = PIPELINE.read_text(encoding="utf-8", errors="replace")
+        if ("from rapidocr import RapidOCR" not in src
+                or 'getattr(res, "txts"' not in src or 'getattr(res, "boxes"' not in src):
+            fail("ocr_pipeline.py 未消费新版 RapidOCR 的 boxes/txts API")
+        else:
+            print("  OK  管线 API 对齐         boxes/txts 消费在位")
+        for p in (PIPELINE, DEEP):
+            r = subprocess.run([sys.executable, "-m", "py_compile", str(p)],
+                               capture_output=True, text=True, timeout=60)
+            if r.returncode != 0:
+                fail(f"{p.name} 语法检查失败：{r.stderr[:150]}")
+        print("  OK  脚本语法             ocr_pipeline / deep_chapters 均可编译")
+        if problems:
+            print(f"宿主 RapidOCR FAILED：{len(problems)} 项")
+            for p in problems:
+                print(f"  - {p}")
+            return 1
+        print("宿主 RapidOCR ALL GREEN · 运行时未安装（SKIP），静态与语法检查通过")
+        return 0
 
     # ① 版本
     vf = PKG / "_version.py"

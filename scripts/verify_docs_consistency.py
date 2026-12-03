@@ -44,7 +44,10 @@ def main():
     # ② 当前产物体积：只读 README 产物表里"自包含单文件"那一行
     mono = ROOT / "deploy" / "monolith-web" / "astralpath-monolith.html"
     if mono.exists():
-        actual_size = mono.stat().st_size
+        # 跨平台 checkout 的 core.autocrlf 会让原始字节数随换行符漂移（万行 HTML 约 11KB），
+        # 而 README 记录的是仓库规范形式（LF）的大小。比较前统一归一化为 LF，
+        # 否则 Windows 本地绿、GitHub Actions 红（或反之）。
+        actual_size = len(mono.read_bytes().replace(b"\r\n", b"\n"))
         row = re.search(r"\|\s*自包含单文件\s*\|[^|]*\|\s*([\d,]+)\s*字节", readme)
         if row:
             doc_size = int(row.group(1).replace(",", ""))

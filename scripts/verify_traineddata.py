@@ -50,6 +50,22 @@ def md5(path):
 
 
 def main():
+    # traineddata 被 .gitignore 排除（模型不入库，CI/新 clone 默认没有）。
+    # 若本机一份模型都没有 → 显式 SKIP，不把「没下载模型」当成代码缺陷；
+    # 一旦本机存在任一模型，则维持原有严格口径：所有现存镜像目录必须齐全且为 fast 档。
+    model_dirs = [
+        d for d in PATHS
+        if d.exists() and any((d / name).exists() for name in FAST_MD5)
+    ]
+    if not model_dirs:
+        print("  SKIP traineddata 校验    本机无模型文件（*.traineddata 不入库；"
+              "本地跑过 OCR 或执行 dl-vendor.ps1 后自动启用严格校验）")
+        if BEST_CHI_SIM_BYTES > MONOLITH_HEADROOM:
+            print(f"  OK  体积决策记录         best chi_sim {BEST_CHI_SIM_BYTES:,} > 单文件余量 "
+                  f"{MONOLITH_HEADROOM:,}，不可替换")
+        print("traineddata ALL GREEN · 无本地模型，跳过档位/一致性校验")
+        return 0
+
     seen = 0
     for d in PATHS:
         if not d.exists():
