@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Xunit.Abstractions;
 
 namespace AstralPath.Persistence.Tests;
@@ -16,9 +17,9 @@ public class PersistenceTests
 
     private static string? PgConn => Environment.GetEnvironmentVariable("ASTRALPATH_PG_CONN");
 
-    private static bool PgAvailable()
+    private static bool PgAvailable([NotNullWhen(true)] out string? conn)
     {
-        var conn = PgConn;
+        conn = PgConn;
         if (string.IsNullOrWhiteSpace(conn)) return false;
         try
         {
@@ -101,12 +102,12 @@ public class PersistenceTests
     [Fact]
     public async Task Postgres_Schema_And_Hybrid_Search_Works()
     {
-        if (!PgAvailable()) { _output.WriteLine("SKIPPED: 未配置可用的 ASTRALPATH_PG_CONN"); return; }
+        if (!PgAvailable(out var conn)) { _output.WriteLine("SKIPPED: 未配置可用的 ASTRALPATH_PG_CONN"); return; }
 
         var options = new PersistenceOptions
         {
             Mode = "postgres",
-            ConnectionString = PgConn,
+            ConnectionString = conn,
             VectorDimensions = 64,          // 集成测试用小维度，加快建索引
             RrfK = 60,
             AutoMigrate = true
@@ -146,8 +147,8 @@ public class PersistenceTests
     [Fact]
     public async Task Postgres_Is_Idempotent_On_Repeated_Schema()
     {
-        if (!PgAvailable()) { _output.WriteLine("SKIPPED: 未配置可用的 ASTRALPATH_PG_CONN"); return; }
-        var options = new PersistenceOptions { Mode = "postgres", ConnectionString = PgConn, VectorDimensions = 64 };
+        if (!PgAvailable(out var conn)) { _output.WriteLine("SKIPPED: 未配置可用的 ASTRALPATH_PG_CONN"); return; }
+        var options = new PersistenceOptions { Mode = "postgres", ConnectionString = conn, VectorDimensions = 64 };
         await using var repo = new PostgresKnowledgeRepository(options, new HashingEmbeddingProvider(64));
         await repo.EnsureSchemaAsync();
         await repo.EnsureSchemaAsync();      // 重复建表不能抛错
@@ -160,7 +161,7 @@ public class PersistenceTests
     [Fact]
     public async Task Memory_And_Postgres_Agree_On_Visibility()
     {
-        if (!PgAvailable()) { _output.WriteLine("SKIPPED: 未配置可用的 ASTRALPATH_PG_CONN"); return; }
+        if (!PgAvailable(out var conn)) { _output.WriteLine("SKIPPED: 未配置可用的 ASTRALPATH_PG_CONN"); return; }
 
         // 用本次唯一的关键词与 id：避免与共享容器里其他用例的数据互相干扰，
         // 只判定"这一个文档对不同角色的可见性结论"在两种模式下是否一致。
@@ -170,7 +171,7 @@ public class PersistenceTests
         var mem = new InMemoryKnowledgeRepository();
         await mem.UpsertAsync(uid, "可见性对照文档", "owner-A", "private", "C1", Array.Empty<string>(), $"私有正文 {kw}");
 
-        var pgOptions = new PersistenceOptions { Mode = "postgres", ConnectionString = PgConn, VectorDimensions = 64 };
+        var pgOptions = new PersistenceOptions { Mode = "postgres", ConnectionString = conn, VectorDimensions = 64 };
         await using var pg = new PostgresKnowledgeRepository(pgOptions, new HashingEmbeddingProvider(64));
         await pg.UpsertAsync(uid, "可见性对照文档", "owner-A", "private", "C1", Array.Empty<string>(), $"私有正文 {kw}");
 
