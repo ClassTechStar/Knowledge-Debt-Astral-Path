@@ -9,9 +9,12 @@ Windows.cs 的 Monitor.ScaleX/InverseScaleX（DPI/96），且通过清单显式�
 
 检查：
   ① 所有 net10.0-windows 的 WinExe 项目都要挂载 app.manifest
-  ② manifest 内声明 PerMonitorV2（dpiAware true/pm 也是必需的兼容项）
-  ③ 入口代码调用 Application.SetHighDpiMode(HighDpiMode.PerMonitorV2)
-  ④ 各端声明一致，不允许一端降级为 SystemAware
+  ② PerMonitorV2 必须显式声明，且只使用以下两种等价写法之一：
+     a) 旧写法：manifest 声明 PerMonitorV2 与 dpiAware true/pm，
+        入口调用 SetHighDpiMode(HighDpiMode.PerMonitorV2)
+     b) 新写法：csproj 设置 <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>，
+        manifest 不再声明 DPI（否则 WFO0003），由 ApplicationConfiguration.Initialize() 应用
+  ③ 各端均为 PerMonitorV2，不允许降级为 SystemAware/DpiUnaware
 
 用法：python scripts/verify_dpi.py      退出码 0=全绿 1=有缺口
 """
@@ -58,24 +61,48 @@ def main():
             continue
         mt = manifest.read_text(encoding="utf-8", errors="replace")
 
-        # ② manifest 声明 PerMonitorV2 + dpiAware true/pm
-        if "PerMonitorV2" not in mt:
-            fail(f"[{name}] {manifest.name} 未声明 PerMonitorV2")
-        if not re.search(r"<dpiAware[^>]*>\s*true/pm\s*</dpiAware>", mt):
-            fail(f"[{name}] {manifest.name} 缺 dpiAware true/pm（Win8.1 兼容项）")
-
-        # ③ 入口代码显式设置
+        # ② PerMonitorV2 声明：项目属性（新）或 manifest + 入口 API（旧）二选一
         entries = list(proj.parent.glob("Program.cs"))
-        called = any(
-            "SetHighDpiMode(HighDpiMode.PerMonitorV2)" in e.read_text(encoding="utf-8", errors="replace")
-            for e in entries
+        entry_text = "\n".join(
+            e.read_text(encoding="utf-8", errors="replace") for e in entries
         )
-        if not called:
-            fail(f"[{name}] Program.cs 未调用 SetHighDpiMode(PerMonitorV2)")
-        else:
-            print(f"  OK  {name:22s} manifest 与入口均为 PerMonitorV2")
+        has_api = "SetHighDpiMode(HighDpiMode.PerMonitorV2)" in entry_text
+        has_prop = bool(
+            re.search(
+                r"<ApplicationHighDpiMode>\s*PerMonitorV2\s*</ApplicationHighDpiMode>",
+                text,
+            )
+        )
+        manifest_v2 = "PerMonitorV2" in mt
+        manifest_v1 = bool(
+            re.search(r"<dpiAware[^>]*>\s*true/pm\s*</dpiAware>", mt)
+        )
 
-    # ④ 降级哨兵：任一 Windows 壳不得显式设为 SystemAware/DpiUnaware
+        if has_prop:
+            # 新写法：DPI 交给 WinForms 源生成器；manifest 再写会触发 WFO0003
+            if manifest_v2 or manifest_v1:
+                fail(
+                    f"[{name}] 已用 ApplicationHighDpiMode，"
+                    f"{manifest.name} 不得再声明 dpiAware/dpiAwareness（WFO0003）"
+                )
+            if has_api:
+                fail(
+                    f"[{name}] 已用 ApplicationHighDpiMode，"
+                    f"Program.cs 不应重复调用 SetHighDpiMode"
+                )
+            print(f"  OK  {name:22s} ApplicationHighDpiMode=PerMonitorV2（源生成器）")
+        else:
+            # 旧写法：manifest 与入口都必须显式声明
+            if not manifest_v2:
+                fail(f"[{name}] {manifest.name} 未声明 PerMonitorV2")
+            if not manifest_v1:
+                fail(f"[{name}] {manifest.name} 缺 dpiAware true/pm（Win8.1 兼容项）")
+            if not has_api:
+                fail(f"[{name}] Program.cs 未调用 SetHighDpiMode(PerMonitorV2)")
+            else:
+                print(f"  OK  {name:22s} manifest 与入口均为 PerMonitorV2")
+
+    # ③ 降级哨兵：任一 Windows 壳不得显式设为 SystemAware/DpiUnaware
     for proj, text in shells:
         for entry in proj.parent.glob("Program.cs"):
             t = entry.read_text(encoding="utf-8", errors="replace")
@@ -88,7 +115,7 @@ def main():
         for p in problems:
             print(f"  - {p}")
         return 1
-    print(f"DPI 一致性 ALL GREEN · {len(shells)} 个 Windows 壳均为 PerMonitorV2")
+    print(f"DPI 一致性 ALL GREEN · {len(shells)} 个 Windows 壳均为 PerMonitorV2（项目属性或 manifest+API）")
     return 0
 
 
