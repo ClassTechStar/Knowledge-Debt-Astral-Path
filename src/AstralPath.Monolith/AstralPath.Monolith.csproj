@@ -4,6 +4,9 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- 高 DPI 由 WinForms 源生成器在 ApplicationConfiguration.Initialize() 中配置，
+         不再写在 app.manifest（否则 WFO0003）；与原 manifest 的 PerMonitorV2 等价。 -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyTitle>知债：星穹学途</AssemblyTitle>
@@ -16,7 +19,7 @@
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AstralPath.Infrastructure\AstralPath.Infrastructure.csproj" />
@@ -25,5 +28,16 @@
     <None Update="Resources\index.html" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Resources\astralpath-icon.ico" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <!-- WebView2 的 buildTransitive targets 在 net5+ 无条件引用 WPF 程序集
+       （见包内 build/Common.targets 第 133 行），即使项目只用 WinForms。
+       该 WPF 程序集依赖 WindowsBase 5.0.0.0，与 net10 共享框架的 4.0.0.0 冲突，
+       产生 MSB3277。此处只移除 WPF 托管引用：Core 与 WinForms 引用保持不变，
+       本项目也没有任何 WPF/XAML 代码。 -->
+  <Target Name="RemoveUnusedWebView2WpfReference" AfterTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
 </Project>
 
