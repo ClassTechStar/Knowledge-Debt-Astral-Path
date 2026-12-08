@@ -318,11 +318,14 @@ if (Test-Path node_modules/eslint) {
     Write-Host "[SKIP] 未安装 eslint（npm ci 后可用）" -ForegroundColor Yellow
 }
 
-# 8b) 核心闭环 e2e（审计 P2-5）：作答→销账 / 计划→今日 / 导出→导入 / 返回键
-if (Test-Path node_modules/@playwright/test) {
+# 8b) 核心闭环 e2e（审计 P2-5）：作答→销账 / 计划→今日 / 导出→导入 / 课程包 / 返回键
+#     需要 Playwright 浏览器；CI 的 browser smoke job 已全量跑 e2e，这里没有浏览器就跳过，
+#     避免 build·test·verify job 因缺少 Chromium 误红。
+$pwBrowsers = if ($env:PLAYWRIGHT_BROWSERS_PATH) { $env:PLAYWRIGHT_BROWSERS_PATH } else { Join-Path $env:LOCALAPPDATA 'ms-playwright' }
+if ((Test-Path node_modules/@playwright/test) -and (Test-Path $pwBrowsers)) {
     Step "e2e-flows" { npx --no-install playwright test e2e/flows.spec.js }
 } else {
-    Write-Host "[SKIP] 未安装 Playwright（npm ci 后可用）" -ForegroundColor Yellow
+    Write-Host "[SKIP] 未安装 Playwright 浏览器（npm ci + npx playwright install 后可用；CI 由 browser smoke job 覆盖）" -ForegroundColor Yellow
 }
 
 # 9) 设备端手势回归（识网缩放/拖拽/点选）：有设备才跑，无设备跳过
