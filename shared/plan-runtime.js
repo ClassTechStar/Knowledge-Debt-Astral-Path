@@ -40,6 +40,21 @@
   function overrideAt(overrides, day) { return applyOverrides(overrides, day).paused; }
 
   /**
+   * 作答后把当天的对应任务标记完成（今日任务与练习的闭环）。
+   * @returns {number} 本次翻转的条目数
+   */
+  function markDone(plan, day, kp) {
+    var n = 0;
+    (plan || []).forEach(function (i) {
+      if (i && i.day === day && i.kp === kp && i.st !== "done") {
+        i.st = "done";
+        n++;
+      }
+    });
+    return n;
+  }
+
+  /**
     * 计算快照。
     * @param {Array} plan   计划 items
     * @param {{day:number, overrides?:Array}} ctx
@@ -144,6 +159,7 @@
   return {
     applyOverrides: applyOverrides,
     computeSnapshot: computeSnapshot,
+    markDone: markDone,
     diffSnapshots: diffSnapshots,
     evaluateAutomations: evaluateAutomations,
   };

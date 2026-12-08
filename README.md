@@ -2,7 +2,7 @@
 
 跨课程的知识债诊断与修复智能体。用确定性公式找出你欠了哪门课的先修债，用约束满足生成能做完的还债计划，由受约束智能体陪着销账，教育伦理的红线由代码守。
 
-> 2026 iCAN AI / DuMate 竞赛实现，版本 2.6.0（contract-v2.2.0-algo-v2），支持 Windows 10/11、Android 8.0 以上与鸿蒙（原生 ArkUI）。
+> 2026 iCAN AI / DuMate 竞赛实现，版本 2.7.0（contract-v2.2.0-algo-v2），支持 Windows 10/11、Android 8.0 以上与鸿蒙（原生 ArkUI）。
 >
 > 名称规范：全称「知债：星穹学途（Knowledge Debt: Astral Path）」，中文简称「知债：星穹学途」，代码标识 AstralPath。
 
@@ -41,11 +41,11 @@
 
 | 产物 | 路径 | 说明 |
 |---|---|---|
-| Web 单体版 | `deploy/monolith-web/index.html` | 698,171 字节，浏览器直接打开，全部功能可用 |
-| 自包含单文件 | `deploy/monolith-web/astralpath-monolith.html` | 33,504,858 字节（LF 规范形式；Windows CRLF 检出约 +13KB），OCR 与 ONNX 运行时全栈内联，零外部资源 |
-| Windows 安装包 | `release/AstralPath-Monolith-Setup-2.6.0.exe` | WebView2 壳加载同一份 HTML，本机安装验收通过；二进制只挂 GitHub Release Assets，不进仓库 |
-| Windows 便携版 | `release/AstralPath-Portable-2.6.0/`（及同名 zip） | 免安装解压即用，.NET 10 自包含 |
-| Android APK | `release/AstralPath-Android-2.6.0-Store.apk` | WebView 同构加离线核心，versionCode 36，商店签名 |
+| Web 单体版 | `deploy/monolith-web/index.html` | 727,807 字节，浏览器直接打开，全部功能可用 |
+| 自包含单文件 | `deploy/monolith-web/astralpath-monolith.html` | 33,524,020 字节（LF 规范形式；Windows CRLF 检出约 +13KB），OCR 与 ONNX 运行时全栈内联，零外部资源 |
+| Windows 安装包 | `release/AstralPath-Monolith-Setup-2.7.0.exe` | WebView2 壳加载同一份 HTML，本机安装验收通过；二进制只挂 GitHub Release Assets，不进仓库 |
+| Windows 便携版 | `release/AstralPath-Portable-2.7.0/`（及同名 zip） | 免安装解压即用，.NET 10 自包含 |
+| Android APK | `release/AstralPath-Android-2.7.0-Store.apk` | WebView 同构加离线核心，versionCode 37，商店签名 |
 | 题库 | `eval/question_bank.json` | 100 题，覆盖 34 个知识点，难度 1:21 / 2:51 / 3:28 |
 | 图包 | `graph-packs/astralpath-v2/graph_pack.json` | 34 节点 74 边，先修 50 条加迁移缺口 24 条，无环，涉及三门课 |
 | 教材思维导图 | 不入库（本地保留） | 教材提取物属版权方专有权利，见 `DATA_SOURCES.md`；仓库内置自撰合成样例 `eval/kg-fixtures/` 供门禁与产图包演示 |
@@ -62,15 +62,15 @@
 deploy\monolith-web\index.html
 
 # Windows：安装包或便携版
-release\AstralPath-Monolith-Setup-2.6.0.exe
-# 或者解压 release\AstralPath-Portable-2.6.0.zip 后运行 AstralPath.Monolith.exe
+release\AstralPath-Monolith-Setup-2.7.0.exe
+# 或者解压 release\AstralPath-Portable-2.7.0.zip 后运行 AstralPath.Monolith.exe
 ```
 
 起点、藏书阁、识网、知债、今日、智能体、画像、账户各页的计算都在本机完成，数据存 localStorage，可以导出 JSON。
 
 ### 3.2 Android
 
-安装 `release/AstralPath-Android-2.6.0-Store.apk`，商店签名。没有电脑、没有 adb 也能离线使用核心功能。
+安装 `release/AstralPath-Android-2.7.0-Store.apk`，商店签名。没有电脑、没有 adb 也能离线使用核心功能。
 
 ### 3.3 源码构建
 
@@ -85,6 +85,16 @@ dotnet test tests/AstralPath.Eval.Tests -c Release
 
 `dotnet test` 一次只能接一个项目。
 
+### 3.4 导入自己的课程包（可选）
+
+应用内置示例课程，真实课程可以用本地工具链离线生成后导入，全程不联网、不上传：
+
+1. 准备你合法持有的 PDF（目录用环境变量 `ASTRALPATH_PDF_DIR` 指定），版权数据不入库；
+2. 跑 OCR/章节管线抽文本与章节：`python tools/ocr_pipeline.py`（扫描版自动走离线 OCR）；
+3. 由思维导图生成图包：`python tools/mindmap_to_graphpack.py <mindmap.json> --pack-id my-course`；
+4. 检查产出的 `graph-packs/my-course/graph_pack.json`：`nodes[].kp_id/title` 与 `edges[].from_kp/to_kp/edge_type` 必填；
+5. 打开应用 →「藏书阁」→「导入课程包 JSON」选择该文件（可先点「下载模板」看最小示例），导入后在「识网」查看并按新图谱出题。
+
 ## 4. 功能模块
 
 | 模块 | 做什么 |
@@ -98,7 +108,7 @@ dotnet test tests/AstralPath.Eval.Tests -c Release
 | 试卷作业 | 拍照、截图、图片粘贴、文件导入，识别后自动结构化并生成知识点层级图谱 |
 | 画像 | Brier 信心校准、风格五轴、k-匿名、opt-out |
 | 教师 | 只读学情视图，需学生授权，含薄弱热点、红边清单与近七日趋势 |
-| 账户 | 登录、consent、导出与重置 |
+| 账户 | 登录、consent、数据导出/导入与重置 |
 
 ## 5. 核心公式
 
@@ -123,7 +133,7 @@ AstralPath.Api/           ASP.NET Core（Web 与 Windows 共用）
 AstralPath.Desktop/       WebView2 壳
 AstralPath.Native/        Android WebView 壳（已上架）
 AstralPath.NativeApp/     原生安卓端（Kotlin/View 体系，无 WebView；构建见其 README）
-AstralPath.Monolith/      无微服务 Windows 壳（Setup-2.6.0）
+AstralPath.Monolith/      无微服务 Windows 壳（Setup-2.7.0）
 AstralPath.Persistence/   Postgres（默认）+ memory 回退
 tests/                    Core 114 · Persistence 8 · Desktop 50 · Api 70 · Eval 2（合计见 §7，由 scripts/verify_metrics.py 自动对拍）
 ```
@@ -136,19 +146,19 @@ tests/                    Core 114 · Persistence 8 · Desktop 50 · Api 70 · E
 
 | 套件 | 通过 | 说明 |
 |---|---|---|
-| Core.Tests | <!-- metrics:tests-Core -->136<!-- /metrics:tests-Core -->/136 | score、impact、sale、计划、图谱、走读金样（1e-6）与画像、智能体 v3 回归 |
+| Core.Tests | <!-- metrics:tests-Core -->137<!-- /metrics:tests-Core -->/137 | score、impact、sale、计划、图谱、走读金样（1e-6）与画像、智能体 v3 回归 |
 | Persistence.Tests | <!-- metrics:tests-Persistence -->8<!-- /metrics:tests-Persistence -->/8 | Postgres 与 InMemory 双模式 |
 | Desktop.Tests | <!-- metrics:tests-Desktop -->50<!-- /metrics:tests-Desktop -->/50 | Avalonia 原生 UI 绑定与导航 |
 | Api.Tests | <!-- metrics:tests-Api -->72<!-- /metrics:tests-Api -->/72 | 上传、解析、诊断、计划、agent 与 P0/P1 回归 |
 | Eval.Tests | <!-- metrics:tests-Eval -->10<!-- /metrics:tests-Eval -->/10 | 合成数据回归 + 模拟学习者评测 + 参数标定 |
-| 合计 | <!-- metrics:tests-Total -->276<!-- /metrics:tests-Total -->/276 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
+| 合计 | <!-- metrics:tests-Total -->277<!-- /metrics:tests-Total -->/277 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
 
 表中数字由 `scripts/verify_metrics.py` 从代码与登记表自动对拍（`<!-- metrics:* -->` 标记），漂移即 CI 红。
 
 一键验收：
 
 ```powershell
-pwsh -NoProfile -File scripts\verify_all.ps1     # <!-- metrics:gate-steps -->63<!-- /metrics:gate-steps --> 步 + 2 设备条件步 ALL GREEN
+pwsh -NoProfile -File scripts\verify_all.ps1     # <!-- metrics:gate-steps -->66<!-- /metrics:gate-steps --> 步 + 2 设备条件步 ALL GREEN
 ```
 
 脚本覆盖常量对齐、公式常量生成区（`K` 由 `FormulaConstants.cs` 注入）、意图表六方对拍（<!-- metrics:agent-intents -->26<!-- /metrics:agent-intents --> 意图，危机词 <!-- metrics:crisis-words -->19<!-- /metrics:crisis-words --> 个）、公式跨语言对拍、前端脚本语法、XSS 黄金用例（14 例）、共享内核双跑等价、生成区一致性（9 区）、状态分片黄金用例（10 例）、试卷/教材文本/智能体路由/计划调度黄金用例（29 例）、零空 catch（151 个 .cs 文件）、命名规范扫描、三端 HTML 同源、图谱性能预算、覆盖率阈值与 `dotnet format` / eslint 风格门禁。
@@ -204,10 +214,13 @@ NuGet 报 `path1=null` 时，补齐 `PROGRAMDATA`、`PROGRAMFILES(X86)`、`ALLUS
 
 隐私上，教师侧做 k-匿名，样本少于 3 人一律抑制；危机域与敏感域不进画像；用户随时可以 opt-out（停展示），也可以 purge（画像数据彻底删除，删除彻底性有验证用例证明）。危机词命中时只做安抚与转人工，不评价学生。
 
+AI 是可选增强、默认全本地：发布产物不内置任何密钥，未配置密钥时所有回答由本地公式生成；配置密钥只代表「有通道」，还要在账户页显式同意云端调用才会出网（默认关，fail-closed）。联网检索同样默认关，开启后查询词才会发往第三方搜索/百科；危机词与禁用词即使全开也一律不出设备。
+
 ## 11. 变更记录
 
 | 版本 | 日期 | 要点 |
 |---|---|---|
+| 2.7.0 全链路审计修复 | 2026-12-09 | 按第三方全链路审计方案逐项落地：① 演示密钥出库（源码/三端镜像 `__AP_EMBED__=null`，新增 `scripts/demo_key.py` 与零密钥门禁）；② 计划器跨端契约（`eval/golden/plan-cross.json` + `verify_plan_cross.py` + C# `PlanCrossTests`，并修出 C# 计划器 K4 同日顺序缺陷）；③ README/交付物版本叙事对齐 2.7.0 并入门禁；④ Web 返回键接入 history（`shared/view-history.js`，前进/后退动画方向联动）；⑤ e2e 三条闭环链路 + 返回键（`e2e/flows.spec.js`）纳入 `verify_all`；⑥ 联网检索默认关、与云端授权同粒度并在威胁模型新增 T23；⑦ 课程包 JSON 导入入口与数据导入恢复（`shared/course-import.js` / `shared/data-portability.js`），销账进度提示说人话 |
 | 2.7.0 更新与整治 | 2026-11-21 | 新增全端检查更新（更新源默认 GitHub Release）：Web 检查+跳转、Windows 壳应用内下载并核验 checksums.sha256 后经确认安装、安卓/鸿蒙检查+跳转发布页；页面 AI 味整治（token 化配色、间距栅格、圆角三档、渐变与 emoji 清零）；原生端（安卓/鸿蒙）像素级对齐 Web 设计基准并重构图谱交互；新增 T22 威胁条目与 verify_tokens 门禁 |
 | 2.6.0 字体 | 2026-11-20 | 全项目 HTML 字体栈改用 MiSans 优先：项目实际字符集的 310KB 子集内联进单文件（离线可用），完整 8.2MB 字体外链兜底生僻字；子集生成脚本可复跑；单文件 33,481,690 字节仍在 35MB 预算内 |
 | 2.6.0 OCR 引擎 | 2026-11-19 | 宿主 RapidOCR 3.9.2 → 3.9.3.dev16（本地仓库，含 v3.10.0 修复）；修复两处导致 OCR 脚本无法导入的语法笔误；新增版本与语法门禁；A/B 实测零回归 |

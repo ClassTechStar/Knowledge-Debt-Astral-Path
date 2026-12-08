@@ -245,6 +245,16 @@
     return { items: items, deferred: deferred, rounds: rounds };
   }
 
+  /** 销账进度一句话（数据本来就在状态里，只差呈现） */
+  function saleHint(state, K) {
+    K = K || {};
+    const st = state || { streak: 0, att: 0 };
+    if (st.status === "cleared") return "这条债已销账，保持节奏即可。";
+    const needS = Math.max(0, (K.saleStreak || 0) - (st.streak || 0));
+    return "再" + (needS ? "连续达标 " + needS + " 次" : "达标") +
+      "、累计作答满 " + (K.saleMinAtt || 0) + " 次即结清（当前 " + (st.att || 0) + " 次）";
+  }
+
   /** 超预算减压：先按比例压缩时长，再顺延，最后丢弃。 */
   function reliefDays(items, budget, repairs) {
     const byDay = {};
@@ -286,6 +296,7 @@
     schedule: schedule,
     moveNode: moveNode,
     fixK2: fixK2,
+    saleHint: saleHint,
     reliefDays: reliefDays
   };
 });

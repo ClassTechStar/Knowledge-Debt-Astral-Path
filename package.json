@@ -1,6 +1,6 @@
 {
   "name": "astralpath-gates",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "private": true,
   "description": "知债：星穹学途 门禁与冒烟工具链（CI 用，不属于应用运行时依赖）",
   "scripts": {

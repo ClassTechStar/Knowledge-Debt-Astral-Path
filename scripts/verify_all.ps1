@@ -160,6 +160,11 @@ if (Test-Path scripts/plan_scheduler_runner.js) {
     Step "plan-scheduler-golden" { node scripts/plan_scheduler_runner.js }
 }
 
+# 6j-2) 计划器跨端契约（审计 P1-2）：JS 与 C# 共用 plan-cross 金样，锁共享不变量
+if (Test-Path scripts/verify_plan_cross.py) {
+    Step "plan-cross-contract" { python scripts/verify_plan_cross.py }
+}
+
 # 6k) 通知队列与计划运行时用例（shared/notify.js、shared/plan-runtime.js）
 if (Test-Path scripts/notify_runner.js) {
     Step "notify-golden" { node scripts/notify_runner.js }
@@ -217,6 +222,11 @@ if (Test-Path scripts/verify_threat_model.py) {
 # 6l) 云调用出口守卫（威胁模型 T10：危机词/禁用词在唯一网络出口设卡，逐入口不漏）
 if (Test-Path scripts/verify_cloud_consent.py) {
     Step "cloud-consent" { python scripts/verify_cloud_consent.py }
+}
+
+# 6l-2) 发布产物零内置密钥（审计 P1-1 / 威胁模型 T8）
+if (Test-Path scripts/verify_no_embedded_key.py) {
+    Step "no-embedded-key" { python scripts/verify_no_embedded_key.py }
 }
 
 # 6m) 模型输出守卫（威胁模型 T13：注入形态拦截 + 模型返回不回喂执行路径）
@@ -306,6 +316,13 @@ if (Test-Path node_modules/eslint) {
     Step "eslint" { npx --no-install eslint . }
 } else {
     Write-Host "[SKIP] 未安装 eslint（npm ci 后可用）" -ForegroundColor Yellow
+}
+
+# 8b) 核心闭环 e2e（审计 P2-5）：作答→销账 / 计划→今日 / 导出→导入 / 返回键
+if (Test-Path node_modules/@playwright/test) {
+    Step "e2e-flows" { npx --no-install playwright test e2e/flows.spec.js }
+} else {
+    Write-Host "[SKIP] 未安装 Playwright（npm ci 后可用）" -ForegroundColor Yellow
 }
 
 # 9) 设备端手势回归（识网缩放/拖拽/点选）：有设备才跑，无设备跳过

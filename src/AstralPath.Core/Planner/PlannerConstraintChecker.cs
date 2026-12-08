@@ -178,9 +178,16 @@ public static class PlannerConstraintChecker
             if (dayIdx >= days.Count) break;
 
             var day = dayIdx;
-            days[day].Add(new PlanItemInput(
+            var conceptItem = new PlanItemInput(
                 Guid.NewGuid().ToString(), debt.FromKp, fromName, "concept", 2, conceptMin, why,
-                new[] { debt.FromKp, debt.ToKp }, fromName));
+                new[] { debt.FromKp, debt.ToKp }, fromName);
+            // K4：同一 KP 的 concept 必须排在同日 drill/quiz 之前。
+            // 链式债务（A→B 后再 B→C）可能把 B 的 concept 排到 B 的 quiz 之后同一天，
+            // 这里插到该 KP 现有的 drill/quiz 之前，只调整同日顺序，不改排程结果。
+            var bucket = days[day];
+            var firstNonConcept = bucket.FindIndex(x => x.KpId == debt.FromKp && x.Type is "drill" or "quiz");
+            if (firstNonConcept >= 0) bucket.Insert(firstNonConcept, conceptItem);
+            else bucket.Add(conceptItem);
             dayMinutes += conceptMin;
 
             while (dayIdx < days.Count && dayMinutes + drillMin > dayBudgetMin)

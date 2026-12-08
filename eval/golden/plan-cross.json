@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "purpose": "计划器跨端契约金样（审计 P1-2）。JS shared/plan-scheduler.js 与 C# PlannerConstraintChecker.TryGeneratePlan 消费同一组债务输入。",
+    "scope": "锁共享不变量：14 天视野、日预算不超、同日同 KP 不重复、债边覆盖或显式延期、各自确定性；并钉住 JS 侧当前行为（条数/延期数）。",
+    "not_claimed": "不承诺逐日逐条全等。两端排程算法不同（JS v2 含 K2 先修重排与预算装箱；C# baseline 为顺序装箱+自修复），逐日全等需先统一实现，属行为变更，另行立项。",
+    "consumers": [
+      "scripts/verify_plan_cross.py",
+      "tests/AstralPath.Core.Tests/PlanCrossTests.cs"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "single-debt",
+      "budget": 40,
+      "horizon": 14,
+      "nodes": [
+        { "id": "A", "title": "会计要素" },
+        { "id": "B", "title": "借贷记账法" }
+      ],
+      "edges": [{ "from": "A", "to": "B", "tg": 0 }],
+      "debts": [{ "from": "A", "to": "B", "fromName": "会计要素", "toName": "借贷记账法", "imp": 0.82 }],
+      "expect": { "js": { "items": 6, "deferred": 0 }, "csharp": { "coverAll": true } }
+    },
+    {
+      "id": "two-chain",
+      "budget": 40,
+      "horizon": 14,
+      "nodes": [
+        { "id": "A", "title": "变量" },
+        { "id": "B", "title": "循环" },
+        { "id": "C", "title": "函数" }
+      ],
+      "edges": [
+        { "from": "A", "to": "B", "tg": 0 },
+        { "from": "B", "to": "C", "tg": 0 }
+      ],
+      "debts": [
+        { "from": "A", "to": "B", "fromName": "变量", "toName": "循环", "imp": 0.71 },
+        { "from": "B", "to": "C", "fromName": "循环", "toName": "函数", "imp": 0.63 }
+      ],
+      "expect": { "js": { "items": 12, "deferred": 0 }, "csharp": { "coverAll": true } }
+    },
+    {
+      "id": "fanout",
+      "budget": 40,
+      "horizon": 14,
+      "nodes": [
+        { "id": "A", "title": "损失函数" },
+        { "id": "B", "title": "梯度下降" },
+        { "id": "C", "title": "反向传播" },
+        { "id": "D", "title": "卷积网络" }
+      ],
+      "edges": [
+        { "from": "A", "to": "B", "tg": 0 },
+        { "from": "A", "to": "C", "tg": 0 },
+        { "from": "B", "to": "D", "tg": 0 }
+      ],
+      "debts": [
+        { "from": "A", "to": "B", "fromName": "损失函数", "toName": "梯度下降", "imp": 0.8 },
+        { "from": "A", "to": "C", "fromName": "损失函数", "toName": "反向传播", "imp": 0.74 },
+        { "from": "B", "to": "D", "fromName": "梯度下降", "toName": "卷积网络", "imp": 0.69 }
+      ],
+      "expect": { "js": { "items": 18, "deferred": 0 }, "csharp": { "coverAll": true } }
+    },
+    {
+      "id": "tight-budget",
+      "budget": 30,
+      "horizon": 14,
+      "nodes": [
+        { "id": "A", "title": "概念一" },
+        { "id": "B", "title": "概念二" },
+        { "id": "C", "title": "概念三" },
+        { "id": "D", "title": "概念四" },
+        { "id": "E", "title": "概念五" },
+        { "id": "F", "title": "概念六" }
+      ],
+      "edges": [
+        { "from": "A", "to": "B", "tg": 0 },
+        { "from": "C", "to": "D", "tg": 0 },
+        { "from": "E", "to": "F", "tg": 0 }
+      ],
+      "debts": [
+        { "from": "A", "to": "B", "fromName": "概念一", "toName": "概念二", "imp": 0.7 },
+        { "from": "C", "to": "D", "fromName": "概念三", "toName": "概念四", "imp": 0.6 },
+        { "from": "E", "to": "F", "fromName": "概念五", "toName": "概念六", "imp": 0.5 }
+      ],
+      "expect": { "js": { "items": 18, "deferred": 0 }, "csharp": { "coverAll": true } }
+    },
+    {
+      "id": "overflow",
+      "budget": 24,
+      "horizon": 14,
+      "nodes": [
+        { "id": "A", "title": "点一" },
+        { "id": "B", "title": "点二" },
+        { "id": "C", "title": "点三" },
+        { "id": "D", "title": "点四" },
+        { "id": "E", "title": "点五" },
+        { "id": "F", "title": "点六" },
+        { "id": "G", "title": "点七" },
+        { "id": "H", "title": "点八" }
+      ],
+      "edges": [
+        { "from": "A", "to": "B", "tg": 0 },
+        { "from": "C", "to": "D", "tg": 0 },
+        { "from": "E", "to": "F", "tg": 0 },
+        { "from": "G", "to": "H", "tg": 0 }
+      ],
+      "debts": [
+        { "from": "A", "to": "B", "fromName": "点一", "toName": "点二", "imp": 0.9 },
+        { "from": "C", "to": "D", "fromName": "点三", "toName": "点四", "imp": 0.8 },
+        { "from": "E", "to": "F", "fromName": "点五", "toName": "点六", "imp": 0.7 },
+        { "from": "G", "to": "H", "fromName": "点七", "toName": "点八", "imp": 0.6 },
+        { "from": "A", "to": "D", "fromName": "点一", "toName": "点四", "imp": 0.5 },
+        { "from": "C", "to": "F", "fromName": "点三", "toName": "点六", "imp": 0.4 },
+        { "from": "E", "to": "H", "fromName": "点五", "toName": "点八", "imp": 0.3 },
+        { "from": "G", "to": "B", "fromName": "点七", "toName": "点二", "imp": 0.2 }
+      ],
+      "expect": { "js": { "items": 0, "deferred": 0, "deferredMin": 1 }, "csharp": { "coverAll": false } }
+    }
+  ]
+}

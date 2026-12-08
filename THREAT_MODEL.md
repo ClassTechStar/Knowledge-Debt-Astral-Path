@@ -68,7 +68,7 @@
 | T5 | 未授权时教师侧看到学生学情 | `src/AstralPath.Harmony/entry/src/main/ets/pages/AccountPage.ets:121` 授权开关默认不可见；`shared/agent-router.js:92` 撤销优先于授予；`src/AstralPath.Harmony/entry/src/main/ets/pages/TeacherPage.ets:23` k=5、样本少于 3 人只显示「样本不足」 | 已覆盖 |
 | T6 | 从聚合结果反推个体 | 教师视图只消费聚合行，不产出个体明细、不排名（`src/AstralPath.Harmony/entry/src/main/ets/pages/TeacherPage.ets` 文件头红线）；但**服务端聚合口径不在本仓库**，客户端只做展示与抑制 | 部分 |
 | T7 | 自定义密钥明文落盘 | `deploy/monolith-web/index.html:7314` 起：明文只在输入框内存，落盘前 AES-GCM-256 加密，解密用 IndexedDB 中不可导出的 CryptoKey | 已覆盖 |
-| T8 | 密钥信封被盗/误发后无法吊销；内置演示密钥被解出滥用 | 吊销清单**可离线更新**：`shared/app-glue.js` 的 `APRevoked` 把内置 `__AP_REVOKED__` 与用户导入清单（localStorage）合并，账户页「密钥吊销清单」粘贴 JSON 即生效，无需重新构建；`index.html` 的 `__apEnvRevoked` 按 `env.kid` 命中后删除信封并回退。须明确：内置演示密钥与解密材料都在客户端，**任何人都可还原**，它不是保密资产，仅用于免配置体验 | 部分（吊销已可离线更新；演示密钥可还原属不可证） |
+| T8 | 密钥信封被盗/误发后无法吊销；内置演示密钥被解出滥用 | **发布产物不内置任何密钥**：`window.__AP_EMBED__` 在源码与三端镜像中置空，`scripts/verify_no_embedded_key.py` 拦截带密文的产物；开发/竞赛联调用 `scripts/demo_key.py` 注入，提交与发布前必须 `--strip`。自定义信封可离线吊销：`shared/app-glue.js` 的 `APRevoked` 把内置 `__AP_REVOKED__` 与用户导入清单（localStorage）合并，账户页粘贴 JSON 即生效，无需重新构建；`index.html` 的 `__apEnvRevoked` 按 `env.kid` 命中后删除信封并回退本地公式 | 已覆盖（演示密钥已出库；自定义信封可吊销） |
 | T9 | 本机 localStorage 被直接改写以伪造掌握度 | `shared/store.js:43` 分片 schema 版本、`scripts/verify_store.py` 与 `scripts/store_runner.js` 校验迁移与残缺分片合并；但**无签名/无防篡改**，本机操作者可任意改写 | 不可证 |
 | T10 | 资料在用户未同意时被上传到云模型 / 危机词或禁用词被送出设备 | 危机词、禁用词拦截下沉到**唯一网络出口**：`shared/integrations/p0-ai-integration.js:121` 的 `complete()` 调用 `__AP_EGRESS_GUARD__` 拒绝出网；守卫在 `shared/app-glue.js` 装配，词表取自 `shared/core.js` 生成区（CRISIS/BANNED）。**授权粒度**：守卫先查 `__AP_CLOUD_OPTIN__`（默认 false，fail-closed），账户页「云端调用授权」显式开启才出网，「配了密钥」不等于「同意出网」；`scripts/verify_cloud_consent.py` 六条断言锁死 | 已覆盖 |
 | T21 | opt-out 后画像数据仍留存、可被恢复展示 | opt-out 只停展示（§46.3）；**彻底删除**走 `POST /v1/profile/{studentId}/purge`（`src/AstralPath.Infrastructure/AstralPathModules.cs` 的 `PurgeProfile` 连标签带 opt-out 标记整条删除，运行时快照随之不含该生数据），删除彻底性由 `tests/AstralPath.Api.Tests/AgentKbProfileTests.cs` 的 `Profile_Purge_*` 用例证明（无残留、旧标签不复活、二次 purge 幂等） | 已覆盖 |
@@ -92,6 +92,7 @@
 | T18 | 空 catch 吞掉异常，故障无声 | `scripts/verify_no_empty_catch.py` 全量扫描 C#；`src/AstralPath.Core/Diagnostics/Diag.cs` 环形缓冲 | 已覆盖 |
 | T19 | 发布包被替换后无校验 | **哈希清单**：`release/manifest.json` + `checksums.sha256` 记录每个产物的 sha256，`scripts/verify_release_manifest.py` 校验哈希一致 + 防遗漏 + 版本对齐；`release/build-release.ps1` 打包后自动生成。产物自 2026-11-17 起只挂 GitHub Release Assets（仓库不再留二进制副本），本地无副本时跳过该产物哈希核验并如实报告，文件在则全量核验。**清单签名**：HMAC-SHA256（`ASTRALPATH_MANIFEST_KEY`），防清单本身被改；密钥缺失时如实标注未签名。局限：HMAC 是对称的，属「检测替换」而非「不可否认签名」；要不可否认需 Ed25519 + 密钥托管 | 部分（哈希已覆盖替换检测；清单签名需密钥，默认未启用） |
 | T22 | 更新链路被投毒/降级：假 Release、被替换的安装包、恶意 checksums | 更新源唯一（GitHub Releases over HTTPS）；Web/鸿蒙/安卓只「检查 + 跳转发布页」，不自动安装；Windows 壳应用内下载后**必须**用同一 Release 的 `checksums.sha256` 核验（复用 T19 清单），不一致即删包报错，清单缺失时如实标注「未校验哈希」由用户决定；安装前二次确认对话框；启动静默检查失败不重试不阻塞（离线优先不惩罚）；匿名 api.github.com 查询（限流 60/小时），无遥测。局限：SHA256 是完整性校验而非来源签名；Release 账号被盗仍可发假包（与 T19 同根，需 Ed25519 签名升级） | 部分（Windows 应用内自动更新已核验哈希；移动端为跳转式，无自装链路） |
+| T23 | 智能体联网检索把查询词发往第三方（DuckDuckGo / 维基百科） | 开关默认关（账户页「联网检索」不勾选不出网）；与云端调用同一授权粒度：`__AP_CLOUD_OPTIN__ !== true` 时检索桥直接返回空，查询词不离开设备；开启文案明示查询词去向；不可达/超时（8s）静默降级，不影响回答 | 已覆盖 |
 | T20 | 宿主运行时、浏览器扩展或操作系统被替换 | 无 | 不可证 |
 
 ## 5. 门禁与证据对应
@@ -112,6 +113,8 @@
 | `scripts/verify_release_manifest.py`、`scripts/gen_release_manifest.py`、`src/AstralPath.Monolith/UpdateService.cs`（下载后 SHA256 对 checksums.sha256 核验） | T22（更新包完整性，复用 T19 清单） |
 | `scripts/verify_threat_model.py` | 本文件自身的结构与证据路径 |
 | `tests/AstralPath.Api.Tests/AgentKbProfileTests.cs`（`Profile_Purge_*`） | T21 |
+| `scripts/verify_no_embedded_key.py` | T8（发布产物零密钥） |
+| `scripts/verify_plan_cross.py`、`tests/AstralPath.Core.Tests/PlanCrossTests.cs` | T11、T15（计划器跨端契约：约束不变量而非逐日全等） |
 
 ## 6. 变更记录
 
@@ -125,6 +128,9 @@
 | 2026-11-11 | T13 从「部分」升「已覆盖」：输出侧加注入形态拦截（伪造指令/覆写规则/角色伪装/模板标记），并用门禁锁死「模型返回不回喂执行路径」的架构不变量 | T13 |
 | 2026-11-11 | T19 从「未覆盖」升「部分」：发布哈希清单 + 校验门禁生效，HMAC 清单签名可选启用；Ed25519 不可否认签名未纳入（需密钥托管） | T19 |
 | 2026-11-17 | T21 新增并「已覆盖」：opt-out 仅停展示，画像彻底删除走 `/v1/profile/{id}/purge`，删除彻底性（无残留 / 旧标签不复活 / 幂等）由验证用例证明 | T21 |
+| 2026-12-09 | T8 升「已覆盖」：内置演示密钥出库（源码与三端镜像 `__AP_EMBED__=null`），新增 `scripts/demo_key.py`（dev 注入/剥离）与 `scripts/verify_no_embedded_key.py` 门禁；release 产物零密钥 | T8 |
+| 2026-12-09 | 新增 T23：联网检索开关默认关、与云端授权同粒度（未同意不出网）、文案明示查询词去向 | T23 |
+| 2026-12-09 | 新增计划器跨端契约门禁：`eval/golden/plan-cross.json` + `scripts/verify_plan_cross.py` + C# 同源断言，锁 K1 日预算 / 14 天视野 / 覆盖或显式延期等不变量 | T11、T15 |
 | 2026-11-20 | T22 新增并「部分」：更新源默认 GitHub Release；Web（shared/updater.js + APUpdater.check）与鸿蒙/安卓为「检查 + 跳转发布页」，Windows 壳应用内下载 Setup 并以 T19 checksums.sha256 核验后经用户确认运行安装器；版本比较纯函数下沉 Core（UpdateComparer）+ shared/updater.js 双端金样；Web 页面挂 AP_VERSION 常量并入 verify_release_version.py 对拍 | T22、T19 |
 | 2026-11-17 | T19 口径同步仓库瘦身：发布二进制只挂 GitHub Release Assets，仓库不再留副本；`scripts/verify_release_manifest.py` 对无本地副本的产物跳过哈希核验并如实报告，文件在则全量核验（防替换语义不变） | T19 |
 | 2026-11-17 | T12/T14 危机词表 11→19（补「想死/死了算了/活着没意思/结束这一切/割腕/suicidal」等委婉与变体），六方对拍全量同步；红队集（536 条）入回归并抓出真 bug——多词英文危机短语（kill myself / end my life）因词侧未过口语归一从未命中，已修（`shared/agent-router.js` R0 词句同管线归一） | T12、T13、T14 |

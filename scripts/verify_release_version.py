@@ -123,6 +123,27 @@ def main():
         else:
             print(f"  OK  {'文档口径':14s} README §11 含 {version}")
 
+    # ⑥ README 当前态（§11 之前）的版本叙事必须与基线一致
+    #    审计 P2-3：代码 2.7.0 而 README 首段与交付物名停在 2.6.0。
+    #    只查当前态段落；§11 的历史值（"2.6.0 OCR 引擎"等）是历史事实，不在此列。
+    if readme is not None:
+        head = readme.split("## 11. 变更记录", 1)[0]
+        cur = re.search(r"版本\s*([0-9]+\.[0-9]+\.[0-9]+)", head)
+        if not cur:
+            fail("[文档口径] README 首段缺少「版本 X.Y.Z」当前态声明")
+        elif cur.group(1) != version:
+            fail(f"[文档口径] README 当前态版本 {cur.group(1)} ≠ 基线 {version}（改文档，不要改代码迁就）")
+        else:
+            print(f"  OK  {'当前态版本':14s} README 首段 = {cur.group(1)}")
+
+        # 交付物名里的版本号也必须同代（AstralPath-*-2.6.0.exe 这类残留直接判红）
+        names = set(re.findall(r"AstralPath-[A-Za-z0-9-]*?([0-9]+\.[0-9]+\.[0-9]+)", head))
+        stale = sorted(v for v in names if v != version)
+        if stale:
+            fail(f"[文档口径] README 交付物名含旧版本 {stale}（应为 {version}）")
+        elif names:
+            print(f"  OK  {'交付物版本':14s} README 交付物名 = {', '.join(sorted(names))}")
+
     print()
     if problems:
         print(f"版本一致性 FAILED：{len(problems)} 处漂移")
