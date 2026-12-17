@@ -5,9 +5,10 @@
     "tests-Core": 137,
     "tests-Persistence": 8,
     "tests-Desktop": 50,
-    "tests-Api": 72,
-    "tests-Eval": 10
+    "tests-Api": 83,
+    "tests-Eval": 10,
+    "tests-Mcp": 25
   },
-  "testsTotal": 277,
-  "gateSteps": 66
+  "testsTotal": 313,
+  "gateSteps": 71
 }

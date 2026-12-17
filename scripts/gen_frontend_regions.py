@@ -39,6 +39,7 @@ REGIONS = [
     ("shared/camera-quality.js", None, "shared/camera-quality.js"),
     ("shared/kg-text.js", None, "shared/kg-text.js"),
     ("shared/agent-router.js", None, "shared/agent-router.js"),
+    ("shared/untrusted.js", None, "shared/untrusted.js"),
     ("shared/plan-scheduler.js", None, "shared/plan-scheduler.js"),
     ("shared/notify.js", None, "shared/notify.js"),
     ("shared/stream-ui.js", None, "shared/stream-ui.js"),

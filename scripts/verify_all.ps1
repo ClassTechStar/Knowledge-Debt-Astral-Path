@@ -73,6 +73,7 @@ Step "test-Persistence" { dotnet test tests/AstralPath.Persistence.Tests -c Rele
 Step "test-Desktop"     { dotnet test tests/AstralPath.Desktop.Tests -c Release }
 Step "test-Api"         { dotnet test tests/AstralPath.Api.Tests -c Release }
 Step "test-Eval"        { dotnet test tests/AstralPath.Eval.Tests -c Release }
+Step "test-Mcp"         { dotnet test tests/AstralPath.Mcp.Tests -c Release }
 # （原 test-MobileCore 已随 Mobile.Offline 归档移除：其 84 个测试跑的是陈旧 Core 分叉，见 attic/）
 
 # 4a) 覆盖率阈值：低于行/分支阈值就判红
@@ -278,6 +279,26 @@ if (Test-Path scripts/verify_docs_consistency.py) {
 # 6v) 测试项目布局纪律（迁移自 ReciteHelper 测试项目命名错位的反面教材）
 if (Test-Path scripts/verify_test_layout.py) {
     Step "test-layout" { python scripts/verify_test_layout.py }
+}
+
+# 6v2) 复杂度棘轮：基线函数只许降不许涨，新函数硬上限 复杂度≤15 / 长度≤80
+if (Test-Path scripts/verify_complexity_budget.py) {
+    Step "complexity-budget" { python scripts/verify_complexity_budget.py }
+}
+
+# 6v3) 四端能力矩阵：每个「可用」标记都要有代码证据路径
+if (Test-Path scripts/verify_capability_matrix.py) {
+    Step "capability-matrix" { python scripts/verify_capability_matrix.py }
+}
+
+# 6v4) 作业系统（SSE 进度 / 取消 / 断点续跑 / 持久化）
+if (Test-Path scripts/verify_jobs.py) {
+    Step "jobs" { python scripts/verify_jobs.py }
+}
+
+# 6v5) CI 成本治理：路径过滤 + run-ci 标签 + 测试项目不漏跑
+if (Test-Path scripts/verify_ci_paths.py) {
+    Step "ci-paths" { python scripts/verify_ci_paths.py }
 }
 
 # 6w) 图谱结构三级校验（迁移自 knowledge-spaces validate_graph 分层法）

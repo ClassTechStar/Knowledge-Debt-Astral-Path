@@ -256,10 +256,11 @@ public sealed class ApiBootstrapper
         }
         builder.Services.AddSingleton<IAstralPathStore>(store); // 2.3-②：控制器面向仓储契约
         builder.Services.AddSingleton(snapshot);
-        builder.Services.AddSingleton(snapshotOptions);
+        builder.Services.AddSingleton(snapshotOptions); AddJobs(builder.Services, builder.Configuration); // 作业系统（S1）注册见 AddJobs
 
         var app = builder.Build();
         app.Lifetime.ApplicationStopping.Register(() => snapshot.Flush());
+        _ = app.Services.GetRequiredService<AstralPath.Api.Jobs.JobRunner>(); // 启动即恢复中断作业（RecoverInterrupted），不能等第一个 /v1/jobs 请求
 
         // 启动自检：如实说明「数据到底存在哪」，避免静默降级
         ReportPersistenceHealth(builder.Configuration, snapshotOptions, snapshotLoad);
@@ -599,13 +600,14 @@ public sealed class ApiBootstrapper
             var hydrated = MaterialRegistry.HydrateFromDirectory(materialsDir);
             var mats = MaterialRegistry.ListMaterials();
             var graphs = MaterialRegistry.ListGraphs();
+            var apiUrl = app.Urls.FirstOrDefault() ?? "http://127.0.0.1";
             return Results.Json(new
             {
                 status = "ready",
                 startedAt = DateTime.UtcNow,
                 services = new Dictionary<string, object>
                 {
-                    ["api"] = new { ok = true, url = $"{app.Urls.FirstOrDefault() ?? "http://127.0.0.1"}" },
+                    ["api"] = new { ok = true, url = apiUrl },
                     ["graph"] = new { ok = store.Graph.Validate().Ok, version = store.Graph.GraphVersion, packId = store.PackId },
                     ["students"] = new { ok = store.Students.Count > 0, count = store.Students.Count },
                     ["ocr"] = new
@@ -695,6 +697,17 @@ public sealed class ApiBootstrapper
         });
 
         return app;
+    }
+
+    /// <summary>作业系统（S1）注册：长任务进度 / 取消 / 断点续跑，状态落 &lt;数据目录&gt;/jobs。</summary>
+    private static void AddJobs(IServiceCollection services, IConfiguration config)
+    {
+        var jobOptions = new AstralPath.Api.Jobs.JobRunnerOptions();
+        services.AddSingleton(jobOptions);
+        services.AddSingleton(_ => new AstralPath.Api.Jobs.JobRunner(
+            new AstralPath.Api.Jobs.FileJobStore(Path.Combine(ResolveDataRoot(config), "jobs")),
+            new AstralPath.Api.Jobs.IJobHandler[] { new AstralPath.Api.Jobs.OcrMaterialJobHandler() },
+            jobOptions));
     }
 
     /// <summary>

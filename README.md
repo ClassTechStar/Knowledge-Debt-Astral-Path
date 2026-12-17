@@ -149,16 +149,17 @@ tests/                    Core 114 · Persistence 8 · Desktop 50 · Api 70 · E
 | Core.Tests | <!-- metrics:tests-Core -->137<!-- /metrics:tests-Core -->/137 | score、impact、sale、计划、图谱、走读金样（1e-6）与画像、智能体 v3 回归 |
 | Persistence.Tests | <!-- metrics:tests-Persistence -->8<!-- /metrics:tests-Persistence -->/8 | Postgres 与 InMemory 双模式 |
 | Desktop.Tests | <!-- metrics:tests-Desktop -->50<!-- /metrics:tests-Desktop -->/50 | Avalonia 原生 UI 绑定与导航 |
-| Api.Tests | <!-- metrics:tests-Api -->72<!-- /metrics:tests-Api -->/72 | 上传、解析、诊断、计划、agent 与 P0/P1 回归 |
+| Api.Tests | <!-- metrics:tests-Api -->83<!-- /metrics:tests-Api -->/72 | 上传、解析、诊断、计划、agent 与 P0/P1 回归 |
 | Eval.Tests | <!-- metrics:tests-Eval -->10<!-- /metrics:tests-Eval -->/10 | 合成数据回归 + 模拟学习者评测 + 参数标定 |
-| 合计 | <!-- metrics:tests-Total -->277<!-- /metrics:tests-Total -->/277 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
+| Mcp.Tests | <!-- metrics:tests-Mcp -->25<!-- /metrics:tests-Mcp -->/25 | 本地 MCP 协议、10 工具、同意门与审计日志 |
+| 合计 | <!-- metrics:tests-Total -->313<!-- /metrics:tests-Total -->/277 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
 
 表中数字由 `scripts/verify_metrics.py` 从代码与登记表自动对拍（`<!-- metrics:* -->` 标记），漂移即 CI 红。
 
 一键验收：
 
 ```powershell
-pwsh -NoProfile -File scripts\verify_all.ps1     # <!-- metrics:gate-steps -->66<!-- /metrics:gate-steps --> 步 + 2 设备条件步 ALL GREEN
+pwsh -NoProfile -File scripts\verify_all.ps1     # <!-- metrics:gate-steps -->71<!-- /metrics:gate-steps --> 步 + 2 设备条件步 ALL GREEN
 ```
 
 脚本覆盖常量对齐、公式常量生成区（`K` 由 `FormulaConstants.cs` 注入）、意图表六方对拍（<!-- metrics:agent-intents -->26<!-- /metrics:agent-intents --> 意图，危机词 <!-- metrics:crisis-words -->19<!-- /metrics:crisis-words --> 个）、公式跨语言对拍、前端脚本语法、XSS 黄金用例（14 例）、共享内核双跑等价、生成区一致性（9 区）、状态分片黄金用例（10 例）、试卷/教材文本/智能体路由/计划调度黄金用例（29 例）、零空 catch（151 个 .cs 文件）、命名规范扫描、三端 HTML 同源、图谱性能预算、覆盖率阈值与 `dotnet format` / eslint 风格门禁。
@@ -218,8 +219,16 @@ AI 是可选增强、默认全本地：发布产物不内置任何密钥，未�
 
 ## 11. 变更记录
 
+每条变更的四要素（默认值 / 迁移影响 / 回滚 / 平台可用性）记在 [CHANGELOG.md](CHANGELOG.md)；下表只保留近三版摘要。
+
+**近三版摘要**（详细见 [CHANGELOG.md](CHANGELOG.md)）
+- 未发布（2026-12-18）：本地 MCP 服务器（10 工具 + 同意门 + 审计 + 不出网）、作业系统 JobRunner（SSE 进度 / 取消 / 断点续跑）、不可信内容边界（威胁模型 T24）、复杂度棘轮、四端能力矩阵、CI 路径过滤 + `run-ci` 标签门控。
+- 2.7.0（2026-12-09）：全链路审计修复（演示密钥出库、计划器跨端契约、Web 返回键、联网检索默认关）。
+- 2.7.0（2026-11-21）：全端检查更新（GitHub Release）与页面 AI 味整治。
+
 | 版本 | 日期 | 要点 |
 |---|---|---|
+| 2.7.0 深度优化（借鉴 Panache 方案） | 2026-12-18 | 按《知债星穹学途-深度优化方案》落地：① 本地 MCP 服务器 `src/AstralPath.Mcp`（stdio、10 工具、consent_token 门、审计日志、无 set_cleared、不出网，`tests/AstralPath.Mcp.Tests` 25 条，壳 `--mcp`）；② 作业系统 `src/AstralPath.Api.Core/Jobs`（`POST /v1/jobs`、`GET /v1/jobs/{id}/events` SSE 心跳、cancel / resume、FileJobStore 原子落盘、检查点续跑，`scripts/verify_jobs.py` + 11 条测试）；③ 不可信内容边界 `shared/untrusted.js`（UNTRUSTED 分隔包裹 + GUARD_RULE + 叙事引用闸，红队 RT-06）；④ 复杂度棘轮（`scripts/code_metrics.py` + 基线 + 门禁）；⑤ CI 路径过滤 + `run-ci` 标签 + docs 作业（`scripts/verify_ci_paths.py`）；⑥ CHANGELOG / 发布说明模板 / 能力矩阵 / 威胁模型 T24–T27 |
 | 2.7.0 全链路审计修复 | 2026-12-09 | 按第三方全链路审计方案逐项落地：① 演示密钥出库（源码/三端镜像 `__AP_EMBED__=null`，新增 `scripts/demo_key.py` 与零密钥门禁）；② 计划器跨端契约（`eval/golden/plan-cross.json` + `verify_plan_cross.py` + C# `PlanCrossTests`，并修出 C# 计划器 K4 同日顺序缺陷）；③ README/交付物版本叙事对齐 2.7.0 并入门禁；④ Web 返回键接入 history（`shared/view-history.js`，前进/后退动画方向联动）；⑤ e2e 三条闭环链路 + 返回键（`e2e/flows.spec.js`）纳入 `verify_all`；⑥ 联网检索默认关、与云端授权同粒度并在威胁模型新增 T23；⑦ 课程包 JSON 导入入口与数据导入恢复（`shared/course-import.js` / `shared/data-portability.js`），销账进度提示说人话 |
 | 2.7.0 更新与整治 | 2026-11-21 | 新增全端检查更新（更新源默认 GitHub Release）：Web 检查+跳转、Windows 壳应用内下载并核验 checksums.sha256 后经确认安装、安卓/鸿蒙检查+跳转发布页；页面 AI 味整治（token 化配色、间距栅格、圆角三档、渐变与 emoji 清零）；原生端（安卓/鸿蒙）像素级对齐 Web 设计基准并重构图谱交互；新增 T22 威胁条目与 verify_tokens 门禁 |
 | 2.6.0 字体 | 2026-11-20 | 全项目 HTML 字体栈改用 MiSans 优先：项目实际字符集的 310KB 子集内联进单文件（离线可用），完整 8.2MB 字体外链兜底生僻字；子集生成脚本可复跑；单文件 33,481,690 字节仍在 35MB 预算内 |

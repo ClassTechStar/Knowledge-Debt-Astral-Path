@@ -1,0 +1,6006 @@
+{
+  "schema": 1,
+  "summary": {
+    "files": 154,
+    "functions": 1199,
+    "maxComplexity": 129,
+    "maxLength": 750
+  },
+  "entries": {
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::ExtractRouteStudentId": {
+      "complexity": 4,
+      "length": 14,
+      "line": 35
+    },
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::FirstSegment": {
+      "complexity": 3,
+      "length": 6,
+      "line": 50
+    },
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::ResolveDataRoot": {
+      "complexity": 2,
+      "length": 8,
+      "line": 58
+    },
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::Build": {
+      "complexity": 129,
+      "length": 750,
+      "line": 73
+    },
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::ResolveSnapshotOptions": {
+      "complexity": 7,
+      "length": 21,
+      "line": 708
+    },
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::ReportPersistenceHealth": {
+      "complexity": 13,
+      "length": 40,
+      "line": 734
+    },
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::TryTcpProbe": {
+      "complexity": 3,
+      "length": 12,
+      "line": 796
+    },
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::EnsureApplicationPart": {
+      "complexity": 2,
+      "length": 12,
+      "line": 810
+    },
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::AppServices": {
+      "complexity": 1,
+      "length": 1,
+      "line": 829
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::AgentKbProfileController": {
+      "complexity": 1,
+      "length": 5,
+      "line": 26
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::IsValidRole": {
+      "complexity": 1,
+      "length": 2,
+      "line": 32
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::ProjectRoot": {
+      "complexity": 3,
+      "length": 10,
+      "line": 36
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Turn": {
+      "complexity": 7,
+      "length": 19,
+      "line": 50
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Session": {
+      "complexity": 2,
+      "length": 7,
+      "line": 71
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::EndSession": {
+      "complexity": 2,
+      "length": 2,
+      "line": 80
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Tools": {
+      "complexity": 2,
+      "length": 6,
+      "line": 84
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Golden": {
+      "complexity": 8,
+      "length": 25,
+      "line": 93
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::CreateDocument": {
+      "complexity": 10,
+      "length": 24,
+      "line": 122
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::GetDocument": {
+      "complexity": 2,
+      "length": 8,
+      "line": 148
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::PatchDocument": {
+      "complexity": 2,
+      "length": 7,
+      "line": 158
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::SetTags": {
+      "complexity": 2,
+      "length": 7,
+      "line": 167
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::CreateVersion": {
+      "complexity": 6,
+      "length": 9,
+      "line": 176
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::ListVersions": {
+      "complexity": 3,
+      "length": 8,
+      "line": 187
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Publish": {
+      "complexity": 2,
+      "length": 13,
+      "line": 197
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Rollback": {
+      "complexity": 4,
+      "length": 13,
+      "line": 212
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Archive": {
+      "complexity": 3,
+      "length": 8,
+      "line": 227
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::TagTree": {
+      "complexity": 1,
+      "length": 5,
+      "line": 237
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Search": {
+      "complexity": 3,
+      "length": 6,
+      "line": 245
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::UploadTicket": {
+      "complexity": 7,
+      "length": 15,
+      "line": 256
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::UploadCommit": {
+      "complexity": 5,
+      "length": 14,
+      "line": 274
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Chunk": {
+      "complexity": 2,
+      "length": 16,
+      "line": 291
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::InternalImport": {
+      "complexity": 9,
+      "length": 7,
+      "line": 310
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Profile": {
+      "complexity": 2,
+      "length": 8,
+      "line": 321
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Features": {
+      "complexity": 2,
+      "length": 8,
+      "line": 331
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Tags": {
+      "complexity": 2,
+      "length": 7,
+      "line": 341
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Radar": {
+      "complexity": 2,
+      "length": 8,
+      "line": 350
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Timeline": {
+      "complexity": 2,
+      "length": 8,
+      "line": 360
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::UpsertTag": {
+      "complexity": 6,
+      "length": 18,
+      "line": 371
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::OptOut": {
+      "complexity": 2,
+      "length": 7,
+      "line": 392
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Purge": {
+      "complexity": 2,
+      "length": 7,
+      "line": 402
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::ModuleStatus": {
+      "complexity": 1,
+      "length": 1,
+      "line": 413
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::Csr": {
+      "complexity": 4,
+      "length": 44,
+      "line": 417
+    },
+    "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::MapKb": {
+      "complexity": 1,
+      "length": 8,
+      "line": 466
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::AuthController": {
+      "complexity": 1,
+      "length": 5,
+      "line": 17
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::Bearer": {
+      "complexity": 3,
+      "length": 7,
+      "line": 23
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::CurrentUser": {
+      "complexity": 1,
+      "length": 1,
+      "line": 31
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::Register": {
+      "complexity": 6,
+      "length": 44,
+      "line": 34
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::Login": {
+      "complexity": 6,
+      "length": 34,
+      "line": 80
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::Me": {
+      "complexity": 2,
+      "length": 8,
+      "line": 116
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::UpdateProfile": {
+      "complexity": 5,
+      "length": 15,
+      "line": 126
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::ChangePassword": {
+      "complexity": 4,
+      "length": 11,
+      "line": 143
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::Logout": {
+      "complexity": 3,
+      "length": 9,
+      "line": 156
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::DeleteSession": {
+      "complexity": 3,
+      "length": 8,
+      "line": 167
+    },
+    "src/AstralPath.Api.Core/Controllers/AuthController.cs::MaterialToday": {
+      "complexity": 8,
+      "length": 45,
+      "line": 178
+    },
+    "src/AstralPath.Api.Core/Controllers/CoachProgressController.cs::CoachProgressController": {
+      "complexity": 1,
+      "length": 1,
+      "line": 17
+    },
+    "src/AstralPath.Api.Core/Controllers/CoachProgressController.cs::Today": {
+      "complexity": 21,
+      "length": 99,
+      "line": 20
+    },
+    "src/AstralPath.Api.Core/Controllers/CoachProgressController.cs::PickQuestion": {
+      "complexity": 2,
+      "length": 7,
+      "line": 120
+    },
+    "src/AstralPath.Api.Core/Controllers/CoachProgressController.cs::CreateAttempt": {
+      "complexity": 31,
+      "length": 126,
+      "line": 129
+    },
+    "src/AstralPath.Api.Core/Controllers/CoachProgressController.cs::SaleCheck": {
+      "complexity": 12,
+      "length": 45,
+      "line": 257
+    },
+    "src/AstralPath.Api.Core/Controllers/CoachProgressController.cs::Advance": {
+      "complexity": 10,
+      "length": 52,
+      "line": 304
+    },
+    "src/AstralPath.Api.Core/Controllers/CoachProgressController.cs::Question": {
+      "complexity": 2,
+      "length": 16,
+      "line": 358
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::MaterialsController": {
+      "complexity": 1,
+      "length": 1,
+      "line": 14
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::ConfigureStorage": {
+      "complexity": 1,
+      "length": 1,
+      "line": 24
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::MigrateLegacyUploads": {
+      "complexity": 8,
+      "length": 28,
+      "line": 56
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::ListMaterials": {
+      "complexity": 1,
+      "length": 5,
+      "line": 86
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::Upload": {
+      "complexity": 10,
+      "length": 41,
+      "line": 99
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::UploadBatch": {
+      "complexity": 9,
+      "length": 28,
+      "line": 146
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::SaveUploadedFilesAsync": {
+      "complexity": 20,
+      "length": 93,
+      "line": 178
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::Parse": {
+      "complexity": 4,
+      "length": 19,
+      "line": 273
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::ParseAndRegisterAsync": {
+      "complexity": 1,
+      "length": 12,
+      "line": 293
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::ParseAndRegisterCoreAsync": {
+      "complexity": 18,
+      "length": 48,
+      "line": 306
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::Get": {
+      "complexity": 2,
+      "length": 7,
+      "line": 356
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::MaterialTasks": {
+      "complexity": 5,
+      "length": 17,
+      "line": 365
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::GenerateGraph": {
+      "complexity": 4,
+      "length": 37,
+      "line": 384
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::ListGraphs": {
+      "complexity": 1,
+      "length": 18,
+      "line": 423
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::GetGraph": {
+      "complexity": 2,
+      "length": 32,
+      "line": 443
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::PreviewDebts": {
+      "complexity": 11,
+      "length": 42,
+      "line": 477
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::SeedSamples": {
+      "complexity": 13,
+      "length": 71,
+      "line": 521
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::ParseAll": {
+      "complexity": 8,
+      "length": 37,
+      "line": 595
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::TodayFromBooks": {
+      "complexity": 7,
+      "length": 61,
+      "line": 636
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::ListQuestionBanks": {
+      "complexity": 1,
+      "length": 1,
+      "line": 699
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::TextbookQuestions": {
+      "complexity": 4,
+      "length": 23,
+      "line": 702
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::ParseNodeFreq": {
+      "complexity": 3,
+      "length": 6,
+      "line": 726
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::IsNoisyNodeName": {
+      "complexity": 14,
+      "length": 21,
+      "line": 733
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::MaterialChapters": {
+      "complexity": 5,
+      "length": 48,
+      "line": 756
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::MaterialChapterDetail": {
+      "complexity": 4,
+      "length": 24,
+      "line": 806
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::MaterialChapterQuestions": {
+      "complexity": 5,
+      "length": 27,
+      "line": 832
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::AllChapterQuestions": {
+      "complexity": 2,
+      "length": 17,
+      "line": 861
+    },
+    "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::SanitizeFileName": {
+      "complexity": 5,
+      "length": 21,
+      "line": 879
+    },
+    "src/AstralPath.Api.Core/Controllers/PlansController.cs::PlansController": {
+      "complexity": 1,
+      "length": 1,
+      "line": 13
+    },
+    "src/AstralPath.Api.Core/Controllers/PlansController.cs::Create": {
+      "complexity": 38,
+      "length": 179,
+      "line": 16
+    },
+    "src/AstralPath.Api.Core/Controllers/PlansController.cs::Get": {
+      "complexity": 3,
+      "length": 23,
+      "line": 197
+    },
+    "src/AstralPath.Api.Core/Controllers/PlansController.cs::Rebalance": {
+      "complexity": 5,
+      "length": 50,
+      "line": 222
+    },
+    "src/AstralPath.Api.Core/Controllers/PlansController.cs::BuildBalancedPlan": {
+      "complexity": 5,
+      "length": 43,
+      "line": 273
+    },
+    "src/AstralPath.Api.Core/Controllers/PlansController.cs::Place": {
+      "complexity": 3,
+      "length": 13,
+      "line": 285
+    },
+    "src/AstralPath.Api.Core/Controllers/PlansController.cs::NormalizeDayOrder": {
+      "complexity": 5,
+      "length": 16,
+      "line": 318
+    },
+    "src/AstralPath.Api.Core/Controllers/StudentsController.cs::StudentsController": {
+      "complexity": 1,
+      "length": 5,
+      "line": 15
+    },
+    "src/AstralPath.Api.Core/Controllers/StudentsController.cs::Ingest": {
+      "complexity": 9,
+      "length": 46,
+      "line": 22
+    },
+    "src/AstralPath.Api.Core/Controllers/StudentsController.cs::Mastery": {
+      "complexity": 3,
+      "length": 22,
+      "line": 157
+    },
+    "src/AstralPath.Api.Core/Controllers/TeacherConsentGraphController.cs::TeacherConsentGraphController": {
+      "complexity": 1,
+      "length": 1,
+      "line": 13
+    },
+    "src/AstralPath.Api.Core/Controllers/TeacherConsentGraphController.cs::ResolveActor": {
+      "complexity": 4,
+      "length": 9,
+      "line": 20
+    },
+    "src/AstralPath.Api.Core/Controllers/TeacherConsentGraphController.cs::Grant": {
+      "complexity": 3,
+      "length": 23,
+      "line": 66
+    },
+    "src/AstralPath.Api.Core/Controllers/TeacherConsentGraphController.cs::Revoke": {
+      "complexity": 4,
+      "length": 28,
+      "line": 91
+    },
+    "src/AstralPath.Api.Core/Controllers/TeacherConsentGraphController.cs::Get": {
+      "complexity": 1,
+      "length": 12,
+      "line": 121
+    },
+    "src/AstralPath.Api.Core/Controllers/TeacherConsentGraphController.cs::Validate": {
+      "complexity": 4,
+      "length": 15,
+      "line": 135
+    },
+    "src/AstralPath.Api.Core/Controllers/TeacherConsentGraphController.cs::Publish": {
+      "complexity": 2,
+      "length": 13,
+      "line": 152
+    },
+    "src/AstralPath.Api.Core/Controllers/TeacherConsentGraphController.cs::WhatIf": {
+      "complexity": 18,
+      "length": 25,
+      "line": 167
+    },
+    "src/AstralPath.Api.Core/LocalApiHost.cs::Start": {
+      "complexity": 6,
+      "length": 39,
+      "line": 27
+    },
+    "src/AstralPath.Api.Core/LocalApiHost.cs::WaitReadyAsync": {
+      "complexity": 5,
+      "length": 26,
+      "line": 68
+    },
+    "src/AstralPath.Api.Core/LocalApiHost.cs::Stop": {
+      "complexity": 3,
+      "length": 19,
+      "line": 96
+    },
+    "src/AstralPath.Api.Core/LocalApiHost.cs::FreeLoopbackPort": {
+      "complexity": 1,
+      "length": 9,
+      "line": 116
+    },
+    "src/AstralPath.Contracts/Dtos.cs::FormulaInfo": {
+      "complexity": 1,
+      "length": 6,
+      "line": 71
+    },
+    "src/AstralPath.Contracts/Dtos.cs::Fail": {
+      "complexity": 2,
+      "length": 4,
+      "line": 235
+    },
+    "src/AstralPath.Core/Agent/AgentRouter.cs::AgentRouter": {
+      "complexity": 4,
+      "length": 25,
+      "line": 28
+    },
+    "src/AstralPath.Core/Agent/AgentRouter.cs::Allows": {
+      "complexity": 2,
+      "length": 2,
+      "line": 54
+    },
+    "src/AstralPath.Core/Agent/AgentRouter.cs::Score": {
+      "complexity": 12,
+      "length": 40,
+      "line": 58
+    },
+    "src/AstralPath.Core/Agent/AgentRouter.cs::Classify": {
+      "complexity": 28,
+      "length": 97,
+      "line": 104
+    },
+    "src/AstralPath.Core/Agent/AgentRouter.cs::Decide": {
+      "complexity": 3,
+      "length": 7,
+      "line": 202
+    },
+    "src/AstralPath.Core/Agent/AgentRouter.cs::ExtractProvidedSlots": {
+      "complexity": 12,
+      "length": 26,
+      "line": 225
+    },
+    "src/AstralPath.Core/Agent/AgentRouter.cs::IsBanned": {
+      "complexity": 1,
+      "length": 1,
+      "line": 252
+    },
+    "src/AstralPath.Core/Agent/AgentRouter.cs::CreateDefault": {
+      "complexity": 1,
+      "length": 5,
+      "line": 254
+    },
+    "src/AstralPath.Core/Agent/AgentRouter.cs::DefaultIntents": {
+      "complexity": 1,
+      "length": 1,
+      "line": 266
+    },
+    "src/AstralPath.Core/Agent/DemoKeyProvider.cs::Resolve": {
+      "complexity": 2,
+      "length": 10,
+      "line": 24
+    },
+    "src/AstralPath.Core/Agent/DemoKeyProvider.cs::Decrypt": {
+      "complexity": 9,
+      "length": 31,
+      "line": 35
+    },
+    "src/AstralPath.Core/Agent/FaultCooldown.cs::IsTransportError": {
+      "complexity": 3,
+      "length": 2,
+      "line": 19
+    },
+    "src/AstralPath.Core/Agent/FaultCooldown.cs::IsTransportMessage": {
+      "complexity": 2,
+      "length": 5,
+      "line": 22
+    },
+    "src/AstralPath.Core/Agent/JsonLoose.cs::Parse": {
+      "complexity": 9,
+      "length": 22,
+      "line": 11
+    },
+    "src/AstralPath.Core/Agent/JsonLoose.cs::TryParse": {
+      "complexity": 3,
+      "length": 13,
+      "line": 34
+    },
+    "src/AstralPath.Core/Agent/KeyEnvelope.cs::Seal": {
+      "complexity": 2,
+      "length": 22,
+      "line": 50
+    },
+    "src/AstralPath.Core/Agent/KeyEnvelope.cs::Fingerprint": {
+      "complexity": 2,
+      "length": 5,
+      "line": 74
+    },
+    "src/AstralPath.Core/Agent/KeyEnvelope.cs::Rotate": {
+      "complexity": 2,
+      "length": 6,
+      "line": 84
+    },
+    "src/AstralPath.Core/Agent/KeyEnvelope.cs::Open": {
+      "complexity": 3,
+      "length": 24,
+      "line": 91
+    },
+    "src/AstralPath.Core/Agent/KeyEnvelope.cs::InMemoryKeyRevocationList": {
+      "complexity": 4,
+      "length": 8,
+      "line": 128
+    },
+    "src/AstralPath.Core/Agent/KeyEnvelope.cs::Revoke": {
+      "complexity": 2,
+      "length": 4,
+      "line": 139
+    },
+    "src/AstralPath.Core/Agent/KeyEnvelope.cs::IsRevoked": {
+      "complexity": 2,
+      "length": 5,
+      "line": 144
+    },
+    "src/AstralPath.Core/Agent/MimoClient.cs::MimoRawResponse": {
+      "complexity": 1,
+      "length": 8,
+      "line": 21
+    },
+    "src/AstralPath.Core/Agent/MimoClient.cs::Json": {
+      "complexity": 1,
+      "length": 2,
+      "line": 23
+    },
+    "src/AstralPath.Core/Agent/MimoClient.cs::Sse": {
+      "complexity": 1,
+      "length": 2,
+      "line": 26
+    },
+    "src/AstralPath.Core/Agent/MimoClient.cs::MimoClient": {
+      "complexity": 2,
+      "length": 5,
+      "line": 47
+    },
+    "src/AstralPath.Core/Agent/MimoClient.cs::CompleteAsync": {
+      "complexity": 41,
+      "length": 113,
+      "line": 53
+    },
+    "src/AstralPath.Core/Agent/MimoClient.cs::TryConsumeChunk": {
+      "complexity": 19,
+      "length": 29,
+      "line": 167
+    },
+    "src/AstralPath.Core/Agent/MimoClient.cs::SafeDelta": {
+      "complexity": 2,
+      "length": 8,
+      "line": 197
+    },
+    "src/AstralPath.Core/Agent/MimoClient.cs::Limit": {
+      "complexity": 2,
+      "length": 1,
+      "line": 206
+    },
+    "src/AstralPath.Core/Agent/MimoClient.cs::MimoConfig": {
+      "complexity": 1,
+      "length": 5,
+      "line": 210
+    },
+    "src/AstralPath.Core/Agent/MimoConfigResolver.cs::Resolve": {
+      "complexity": 7,
+      "length": 51,
+      "line": 26
+    },
+    "src/AstralPath.Core/Agent/NarrativeAssembler.cs::BuildDebtStory": {
+      "complexity": 1,
+      "length": 5,
+      "line": 6
+    },
+    "src/AstralPath.Core/Agent/NarrativeAssembler.cs::BuildPlanCoach": {
+      "complexity": 1,
+      "length": 2,
+      "line": 12
+    },
+    "src/AstralPath.Core/Agent/NarrativeAssembler.cs::Sanitize": {
+      "complexity": 2,
+      "length": 5,
+      "line": 15
+    },
+    "src/AstralPath.Core/Agent/PatternSet.cs::PatternSet": {
+      "complexity": 7,
+      "length": 18,
+      "line": 18
+    },
+    "src/AstralPath.Core/Agent/PatternSet.cs::Normalize": {
+      "complexity": 8,
+      "length": 15,
+      "line": 38
+    },
+    "src/AstralPath.Core/Agent/PatternSet.cs::ContainsAny": {
+      "complexity": 9,
+      "length": 18,
+      "line": 54
+    },
+    "src/AstralPath.Core/Agent/PatternSet.cs::LongestMatchLength": {
+      "complexity": 7,
+      "length": 20,
+      "line": 94
+    },
+    "src/AstralPath.Core/Algorithms/CoachRules.cs::Decide": {
+      "complexity": 5,
+      "length": 28,
+      "line": 12
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::CrossFactor": {
+      "complexity": 2,
+      "length": 4,
+      "line": 26
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::Readiness": {
+      "complexity": 1,
+      "length": 2,
+      "line": 32
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::Gap": {
+      "complexity": 1,
+      "length": 2,
+      "line": 36
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::Cascade": {
+      "complexity": 1,
+      "length": 2,
+      "line": 40
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::Volume": {
+      "complexity": 1,
+      "length": 2,
+      "line": 44
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::ComputeImpact": {
+      "complexity": 2,
+      "length": 12,
+      "line": 47
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::IsHit": {
+      "complexity": 2,
+      "length": 2,
+      "line": 61
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::IsHit#2": {
+      "complexity": 1,
+      "length": 2,
+      "line": 65
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::ComputeImpact#2": {
+      "complexity": 1,
+      "length": 2,
+      "line": 68
+    },
+    "src/AstralPath.Core/Algorithms/DebtScanner.cs::ComputeImpactV1": {
+      "complexity": 4,
+      "length": 8,
+      "line": 84
+    },
+    "src/AstralPath.Core/Algorithms/GraphTopology.cs::node_add": {
+      "complexity": 1,
+      "length": 1,
+      "line": 42
+    },
+    "src/AstralPath.Core/Algorithms/GraphTopology.cs::Reachable": {
+      "complexity": 7,
+      "length": 15,
+      "line": 115
+    },
+    "src/AstralPath.Core/Algorithms/GraphTopology.cs::Visit": {
+      "complexity": 5,
+      "length": 15,
+      "line": 150
+    },
+    "src/AstralPath.Core/Algorithms/IngestHealth.cs::Validate": {
+      "complexity": 11,
+      "length": 54,
+      "line": 11
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::Clamp01": {
+      "complexity": 3,
+      "length": 1,
+      "line": 20
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::Recency": {
+      "complexity": 1,
+      "length": 2,
+      "line": 23
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::Sigmoid": {
+      "complexity": 1,
+      "length": 1,
+      "line": 27
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::Empirical": {
+      "complexity": 1,
+      "length": 7,
+      "line": 30
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::Stability": {
+      "complexity": 1,
+      "length": 8,
+      "line": 42
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::Retention": {
+      "complexity": 1,
+      "length": 6,
+      "line": 52
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::PrereqSupport": {
+      "complexity": 2,
+      "length": 8,
+      "line": 60
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::PrereqCeiling": {
+      "complexity": 2,
+      "length": 5,
+      "line": 70
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::ComputeScore": {
+      "complexity": 1,
+      "length": 16,
+      "line": 76
+    },
+    "src/AstralPath.Core/Algorithms/MasteryCalculator.cs::ComputeScore#2": {
+      "complexity": 1,
+      "length": 9,
+      "line": 95
+    },
+    "src/AstralPath.Core/Algorithms/PlannerBuilder.cs::Build": {
+      "complexity": 23,
+      "length": 53,
+      "line": 14
+    },
+    "src/AstralPath.Core/Algorithms/PlannerBuilder.cs::Fits": {
+      "complexity": 3,
+      "length": 2,
+      "line": 24
+    },
+    "src/AstralPath.Core/Algorithms/PlannerBuilder.cs::Place": {
+      "complexity": 11,
+      "length": 24,
+      "line": 27
+    },
+    "src/AstralPath.Core/Algorithms/QuestionScheduler.cs::TargetDifficulty": {
+      "complexity": 1,
+      "length": 2,
+      "line": 15
+    },
+    "src/AstralPath.Core/Algorithms/QuestionScheduler.cs::DifficultyFit": {
+      "complexity": 1,
+      "length": 6,
+      "line": 19
+    },
+    "src/AstralPath.Core/Algorithms/QuestionScheduler.cs::Priority": {
+      "complexity": 1,
+      "length": 8,
+      "line": 27
+    },
+    "src/AstralPath.Core/Algorithms/QuestionScheduler.cs::Pick": {
+      "complexity": 2,
+      "length": 5,
+      "line": 37
+    },
+    "src/AstralPath.Core/Algorithms/SaleStateMachine.cs::Create": {
+      "complexity": 1,
+      "length": 1,
+      "line": 24
+    },
+    "src/AstralPath.Core/Algorithms/SaleStateMachine.cs::Weighted": {
+      "complexity": 1,
+      "length": 3,
+      "line": 26
+    },
+    "src/AstralPath.Core/Algorithms/SaleStateMachine.cs::MeetsBar": {
+      "complexity": 3,
+      "length": 4,
+      "line": 30
+    },
+    "src/AstralPath.Core/Algorithms/SaleStateMachine.cs::Transition": {
+      "complexity": 7,
+      "length": 21,
+      "line": 35
+    },
+    "src/AstralPath.Core/Algorithms/SaleStateMachine.cs::IsSaleable": {
+      "complexity": 7,
+      "length": 20,
+      "line": 65
+    },
+    "src/AstralPath.Core/Algorithms/SaleStateMachine.cs::CanWriteCleared": {
+      "complexity": 1,
+      "length": 2,
+      "line": 87
+    },
+    "src/AstralPath.Core/Algorithms/ScoreCalculator.cs::ScoreInput": {
+      "complexity": 1,
+      "length": 4,
+      "line": 5
+    },
+    "src/AstralPath.Core/Algorithms/ScoreCalculator.cs::ScoreResult": {
+      "complexity": 1,
+      "length": 9,
+      "line": 10
+    },
+    "src/AstralPath.Core/Algorithms/ScoreCalculator.cs::Compute": {
+      "complexity": 1,
+      "length": 9,
+      "line": 26
+    },
+    "src/AstralPath.Core/Algorithms/ScoreCalculator.cs::ComputeScore": {
+      "complexity": 1,
+      "length": 2,
+      "line": 36
+    },
+    "src/AstralPath.Core/Algorithms/ScoreCalculator.cs::BandOf": {
+      "complexity": 1,
+      "length": 6,
+      "line": 39
+    },
+    "src/AstralPath.Core/Algorithms/WeightProjector.cs::Project": {
+      "complexity": 3,
+      "length": 18,
+      "line": 8
+    },
+    "src/AstralPath.Core/Diagnostics/Diag.cs::DiagEntry": {
+      "complexity": 1,
+      "length": 6,
+      "line": 13
+    },
+    "src/AstralPath.Core/Diagnostics/Diag.cs::ToString": {
+      "complexity": 1,
+      "length": 2,
+      "line": 16
+    },
+    "src/AstralPath.Core/Diagnostics/Diag.cs::Recover": {
+      "complexity": 1,
+      "length": 6,
+      "line": 41
+    },
+    "src/AstralPath.Core/Diagnostics/Diag.cs::Fail": {
+      "complexity": 1,
+      "length": 6,
+      "line": 49
+    },
+    "src/AstralPath.Core/Diagnostics/Diag.cs::Note": {
+      "complexity": 1,
+      "length": 5,
+      "line": 57
+    },
+    "src/AstralPath.Core/Diagnostics/Diag.cs::Snapshot": {
+      "complexity": 1,
+      "length": 6,
+      "line": 64
+    },
+    "src/AstralPath.Core/Diagnostics/Diag.cs::Clear": {
+      "complexity": 2,
+      "length": 4,
+      "line": 72
+    },
+    "src/AstralPath.Core/Diagnostics/Diag.cs::Record": {
+      "complexity": 7,
+      "length": 18,
+      "line": 77
+    },
+    "src/AstralPath.Core/Diagnostics/Diag.cs::Truncate": {
+      "complexity": 2,
+      "length": 1,
+      "line": 96
+    },
+    "src/AstralPath.Core/Exam/ExamKgBuilder.cs::Build": {
+      "complexity": 53,
+      "length": 152,
+      "line": 51
+    },
+    "src/AstralPath.Core/Exam/ExamKgBuilder.cs::Ek": {
+      "complexity": 1,
+      "length": 6,
+      "line": 65
+    },
+    "src/AstralPath.Core/Exam/ExamKgBuilder.cs::TopicNode": {
+      "complexity": 1,
+      "length": 7,
+      "line": 72
+    },
+    "src/AstralPath.Core/Exam/ExamKgBuilder.cs::TopicFor": {
+      "complexity": 9,
+      "length": 21,
+      "line": 113
+    },
+    "src/AstralPath.Core/Exam/ExamKgBuilder.cs::ToTriples": {
+      "complexity": 3,
+      "length": 18,
+      "line": 205
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::PaperTypeLabel": {
+      "complexity": 3,
+      "length": 2,
+      "line": 32
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::QTypeLabel": {
+      "complexity": 5,
+      "length": 2,
+      "line": 35
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::ExamLines": {
+      "complexity": 2,
+      "length": 7,
+      "line": 39
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::SectionOf": {
+      "complexity": 12,
+      "length": 18,
+      "line": 48
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::QuestionHead": {
+      "complexity": 6,
+      "length": 11,
+      "line": 69
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::AnswerOf": {
+      "complexity": 11,
+      "length": 21,
+      "line": 82
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::InlineOptions": {
+      "complexity": 5,
+      "length": 11,
+      "line": 105
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::QType": {
+      "complexity": 8,
+      "length": 9,
+      "line": 118
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::Structure": {
+      "complexity": 42,
+      "length": 128,
+      "line": 133
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::Flush": {
+      "complexity": 5,
+      "length": 11,
+      "line": 146
+    },
+    "src/AstralPath.Core/Exam/ExamParser.cs::MatchKps": {
+      "complexity": 12,
+      "length": 29,
+      "line": 265
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Run": {
+      "complexity": 25,
+      "length": 79,
+      "line": 34
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::PredictImpact": {
+      "complexity": 9,
+      "length": 24,
+      "line": 115
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Run#2": {
+      "complexity": 6,
+      "length": 31,
+      "line": 156
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Run#3": {
+      "complexity": 3,
+      "length": 21,
+      "line": 199
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Quantile": {
+      "complexity": 2,
+      "length": 8,
+      "line": 207
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Match": {
+      "complexity": 9,
+      "length": 35,
+      "line": 229
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Assemble": {
+      "complexity": 3,
+      "length": 11,
+      "line": 281
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Fit": {
+      "complexity": 7,
+      "length": 21,
+      "line": 301
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Schedule": {
+      "complexity": 4,
+      "length": 16,
+      "line": 333
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Simulate": {
+      "complexity": 2,
+      "length": 15,
+      "line": 364
+    },
+    "src/AstralPath.Core/Extensions/ExtensionServices.cs::Forecast": {
+      "complexity": 2,
+      "length": 17,
+      "line": 392
+    },
+    "src/AstralPath.Core/Filtering/BannedWordFilter.cs::BannedWordFilter": {
+      "complexity": 1,
+      "length": 8,
+      "line": 8
+    },
+    "src/AstralPath.Core/Filtering/BannedWordFilter.cs::ContainsBanned": {
+      "complexity": 2,
+      "length": 5,
+      "line": 19
+    },
+    "src/AstralPath.Core/Filtering/BannedWordFilter.cs::Sanitize": {
+      "complexity": 3,
+      "length": 2,
+      "line": 26
+    },
+    "src/AstralPath.Core/Formatting/NumberFormatter.cs::FormatScore": {
+      "complexity": 1,
+      "length": 1,
+      "line": 6
+    },
+    "src/AstralPath.Core/Formatting/NumberFormatter.cs::FormatImpact": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Core/Formatting/NumberFormatter.cs::FormatPercent": {
+      "complexity": 1,
+      "length": 1,
+      "line": 10
+    },
+    "src/AstralPath.Core/Formatting/NumberFormatter.cs::FormatMinutes": {
+      "complexity": 1,
+      "length": 1,
+      "line": 12
+    },
+    "src/AstralPath.Core/Graph/AiGraphMerger.cs::NormalizeTitle": {
+      "complexity": 6,
+      "length": 13,
+      "line": 32
+    },
+    "src/AstralPath.Core/Graph/AiGraphMerger.cs::Merge": {
+      "complexity": 23,
+      "length": 50,
+      "line": 51
+    },
+    "src/AstralPath.Core/Graph/AiGraphMerger.cs::Parse": {
+      "complexity": 29,
+      "length": 35,
+      "line": 250
+    },
+    "src/AstralPath.Core/Graph/AiGraphMerger.cs::UserPrompt": {
+      "complexity": 3,
+      "length": 2,
+      "line": 292
+    },
+    "src/AstralPath.Core/Graph/AstralPathModules.cs::CsrGraph": {
+      "complexity": 1,
+      "length": 19,
+      "line": 15
+    },
+    "src/AstralPath.Core/Graph/AstralPathModules.cs::Add": {
+      "complexity": 3,
+      "length": 6,
+      "line": 42
+    },
+    "src/AstralPath.Core/Graph/AstralPathModules.cs::TryIndex": {
+      "complexity": 1,
+      "length": 1,
+      "line": 85
+    },
+    "src/AstralPath.Core/Graph/AstralPathModules.cs::Neighbors": {
+      "complexity": 4,
+      "length": 9,
+      "line": 88
+    },
+    "src/AstralPath.Core/Graph/AstralPathModules.cs::NeighborsOfType": {
+      "complexity": 7,
+      "length": 15,
+      "line": 99
+    },
+    "src/AstralPath.Core/Graph/AstralPathModules.cs::TwoHop": {
+      "complexity": 4,
+      "length": 11,
+      "line": 116
+    },
+    "src/AstralPath.Core/Graph/AstralPathModules.cs::LearningProfile": {
+      "complexity": 3,
+      "length": 11,
+      "line": 178
+    },
+    "src/AstralPath.Core/Graph/AstralPathModules.cs::VisibleTags": {
+      "complexity": 3,
+      "length": 4,
+      "line": 184
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::Tokenize": {
+      "complexity": 1,
+      "length": 2,
+      "line": 26
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::TextRank": {
+      "complexity": 19,
+      "length": 67,
+      "line": 34
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::Pmi": {
+      "complexity": 5,
+      "length": 6,
+      "line": 104
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::PmiSmoothed": {
+      "complexity": 5,
+      "length": 9,
+      "line": 114
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::NormalizedPmi": {
+      "complexity": 10,
+      "length": 15,
+      "line": 128
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::MatchConcept": {
+      "complexity": 7,
+      "length": 9,
+      "line": 161
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::DependencyPatterns": {
+      "complexity": 9,
+      "length": 16,
+      "line": 176
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::BuildFromText": {
+      "complexity": 34,
+      "length": 115,
+      "line": 199
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::IsChapterTitle": {
+      "complexity": 2,
+      "length": 3,
+      "line": 219
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::EnsureDag": {
+      "complexity": 3,
+      "length": 16,
+      "line": 319
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::IsDag": {
+      "complexity": 1,
+      "length": 1,
+      "line": 337
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::CycleEdges": {
+      "complexity": 9,
+      "length": 29,
+      "line": 340
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::Dfs": {
+      "complexity": 5,
+      "length": 12,
+      "line": 351
+    },
+    "src/AstralPath.Core/Graph/GraphInference.cs::NodeIdOf": {
+      "complexity": 1,
+      "length": 2,
+      "line": 373
+    },
+    "src/AstralPath.Core/Graph/GraphLayout.cs::TotalCrossings": {
+      "complexity": 5,
+      "length": 16,
+      "line": 59
+    },
+    "src/AstralPath.Core/Graph/GraphLayout.cs::Sweep": {
+      "complexity": 7,
+      "length": 21,
+      "line": 76
+    },
+    "src/AstralPath.Core/Graph/GraphLayout.cs::CountInversions": {
+      "complexity": 2,
+      "length": 7,
+      "line": 167
+    },
+    "src/AstralPath.Core/Graph/GraphLayout.cs::MergeSort": {
+      "complexity": 8,
+      "length": 16,
+      "line": 175
+    },
+    "src/AstralPath.Core/Graph/GraphLayout.cs::SegmentsIntersect": {
+      "complexity": 8,
+      "length": 10,
+      "line": 192
+    },
+    "src/AstralPath.Core/Graph/GraphLayout.cs::d": {
+      "complexity": 1,
+      "length": 1,
+      "line": 194
+    },
+    "src/AstralPath.Core/Graph/GraphMetrics.cs::Density": {
+      "complexity": 2,
+      "length": 2,
+      "line": 44
+    },
+    "src/AstralPath.Core/Graph/WeightedKg.cs::NodeMap": {
+      "complexity": 1,
+      "length": 2,
+      "line": 18
+    },
+    "src/AstralPath.Core/Graph/WeightedKg.cs::AddNode": {
+      "complexity": 2,
+      "length": 5,
+      "line": 21
+    },
+    "src/AstralPath.Core/Graph/WeightedKg.cs::AddEdge": {
+      "complexity": 6,
+      "length": 7,
+      "line": 27
+    },
+    "src/AstralPath.Core/Graph/WeightedKg.cs::Pairs": {
+      "complexity": 1,
+      "length": 2,
+      "line": 35
+    },
+    "src/AstralPath.Core/Narrative/NarrativeGuard.cs::ScanBanned": {
+      "complexity": 3,
+      "length": 10,
+      "line": 26
+    },
+    "src/AstralPath.Core/Narrative/NarrativeGuard.cs::ValidateSlots": {
+      "complexity": 6,
+      "length": 9,
+      "line": 37
+    },
+    "src/AstralPath.Core/Narrative/NarrativeGuard.cs::Build": {
+      "complexity": 8,
+      "length": 25,
+      "line": 47
+    },
+    "src/AstralPath.Core/Narrative/NarrativeGuard.cs::ContainsNumber": {
+      "complexity": 6,
+      "length": 17,
+      "line": 73
+    },
+    "src/AstralPath.Core/Narrative/NarrativeGuard.cs::FormatNum": {
+      "complexity": 1,
+      "length": 2,
+      "line": 91
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::IsIdentifierLike": {
+      "complexity": 7,
+      "length": 10,
+      "line": 30
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::FixConfusions": {
+      "complexity": 7,
+      "length": 26,
+      "line": 41
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::RemoveRepeatedBoilerplate": {
+      "complexity": 18,
+      "length": 42,
+      "line": 76
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::Chunk": {
+      "complexity": 2,
+      "length": 5,
+      "line": 119
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::Dehyphenate": {
+      "complexity": 10,
+      "length": 24,
+      "line": 127
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::IsMostlyCjk": {
+      "complexity": 3,
+      "length": 6,
+      "line": 153
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::EndsSentence": {
+      "complexity": 2,
+      "length": 2,
+      "line": 164
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::ReconstructCjkLines": {
+      "complexity": 19,
+      "length": 43,
+      "line": 173
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::FilterNoise": {
+      "complexity": 16,
+      "length": 23,
+      "line": 225
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::ReconstructFromTsvWords": {
+      "complexity": 5,
+      "length": 28,
+      "line": 257
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::VoteKey": {
+      "complexity": 5,
+      "length": 12,
+      "line": 288
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::VotePasses": {
+      "complexity": 18,
+      "length": 60,
+      "line": 305
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::Keep": {
+      "complexity": 2,
+      "length": 5,
+      "line": 332
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::Best": {
+      "complexity": 2,
+      "length": 6,
+      "line": 338
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::Score": {
+      "complexity": 9,
+      "length": 14,
+      "line": 374
+    },
+    "src/AstralPath.Core/Ocr/OcrTextEngine.cs::Refine": {
+      "complexity": 2,
+      "length": 10,
+      "line": 393
+    },
+    "src/AstralPath.Core/Ocr/ReadingOrder.cs::Sort": {
+      "complexity": 2,
+      "length": 6,
+      "line": 14
+    },
+    "src/AstralPath.Core/Ocr/ReadingOrder.cs::EstimateRowBand": {
+      "complexity": 2,
+      "length": 7,
+      "line": 22
+    },
+    "src/AstralPath.Core/Ocr/ReadingOrder.cs::OrderWithinColumn": {
+      "complexity": 1,
+      "length": 5,
+      "line": 30
+    },
+    "src/AstralPath.Core/Ocr/ReadingOrder.cs::Cut": {
+      "complexity": 17,
+      "length": 67,
+      "line": 36
+    },
+    "src/AstralPath.Core/Ocr/ReadingOrder.cs::Merge": {
+      "complexity": 5,
+      "length": 16,
+      "line": 105
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::ParseDocx": {
+      "complexity": 13,
+      "length": 36,
+      "line": 16
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::ParsePptx": {
+      "complexity": 4,
+      "length": 16,
+      "line": 54
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::SlideNumber": {
+      "complexity": 3,
+      "length": 5,
+      "line": 71
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::ParseEpub": {
+      "complexity": 18,
+      "length": 41,
+      "line": 78
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::ParseLegacyOffice": {
+      "complexity": 25,
+      "length": 43,
+      "line": 122
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::SequentialNoise": {
+      "complexity": 5,
+      "length": 11,
+      "line": 127
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::Flush": {
+      "complexity": 4,
+      "length": 10,
+      "line": 139
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::ParseHtml": {
+      "complexity": 1,
+      "length": 1,
+      "line": 167
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::ParseText": {
+      "complexity": 2,
+      "length": 1,
+      "line": 168
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::Parse": {
+      "complexity": 14,
+      "length": 36,
+      "line": 171
+    },
+    "src/AstralPath.Core/Parsing/DocParsers.cs::CountReadable": {
+      "complexity": 2,
+      "length": 2,
+      "line": 209
+    },
+    "src/AstralPath.Core/Parsing/ZipReader.cs::Read": {
+      "complexity": 10,
+      "length": 28,
+      "line": 13
+    },
+    "src/AstralPath.Core/Parsing/ZipReader.cs::Decode": {
+      "complexity": 8,
+      "length": 14,
+      "line": 43
+    },
+    "src/AstralPath.Core/Parsing/ZipReader.cs::DecodeEntities": {
+      "complexity": 4,
+      "length": 13,
+      "line": 59
+    },
+    "src/AstralPath.Core/Parsing/ZipReader.cs::XmlText": {
+      "complexity": 2,
+      "length": 13,
+      "line": 74
+    },
+    "src/AstralPath.Core/Parsing/ZipReader.cs::HtmlText": {
+      "complexity": 2,
+      "length": 14,
+      "line": 89
+    },
+    "src/AstralPath.Core/Planner/AiPlanOrchestrator.cs::AiPlanOrchestrator": {
+      "complexity": 2,
+      "length": 2,
+      "line": 43
+    },
+    "src/AstralPath.Core/Planner/AiPlanOrchestrator.cs::BuildUserPrompt": {
+      "complexity": 3,
+      "length": 15,
+      "line": 55
+    },
+    "src/AstralPath.Core/Planner/AiPlanOrchestrator.cs::ParseDraft": {
+      "complexity": 36,
+      "length": 29,
+      "line": 72
+    },
+    "src/AstralPath.Core/Planner/AiPlanOrchestrator.cs::OrchestrateAsync": {
+      "complexity": 10,
+      "length": 72,
+      "line": 105
+    },
+    "src/AstralPath.Core/Planner/AiPlanOrchestrator.cs::Materialize": {
+      "complexity": 11,
+      "length": 29,
+      "line": 178
+    },
+    "src/AstralPath.Core/Planner/AiPlanOrchestrator.cs::AutoFix": {
+      "complexity": 17,
+      "length": 61,
+      "line": 209
+    },
+    "src/AstralPath.Core/Planner/AiPlanOrchestrator.cs::BuildLocalPlan": {
+      "complexity": 7,
+      "length": 34,
+      "line": 272
+    },
+    "src/AstralPath.Core/Planner/PlannerConstraintChecker.cs::TryGeneratePlan": {
+      "complexity": 23,
+      "length": 130,
+      "line": 139
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Brier": {
+      "complexity": 3,
+      "length": 11,
+      "line": 36
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::CalibrationBias": {
+      "complexity": 3,
+      "length": 8,
+      "line": 49
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::CalibrationCurve": {
+      "complexity": 3,
+      "length": 15,
+      "line": 70
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Ece": {
+      "complexity": 2,
+      "length": 7,
+      "line": 90
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Extract": {
+      "complexity": 11,
+      "length": 51,
+      "line": 119
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Wm": {
+      "complexity": 2,
+      "length": 2,
+      "line": 131
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Median": {
+      "complexity": 2,
+      "length": 4,
+      "line": 171
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Weights": {
+      "complexity": 6,
+      "length": 15,
+      "line": 176
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Style": {
+      "complexity": 2,
+      "length": 19,
+      "line": 200
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::DiffTol": {
+      "complexity": 2,
+      "length": 3,
+      "line": 203
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Topics": {
+      "complexity": 5,
+      "length": 37,
+      "line": 227
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Smooth": {
+      "complexity": 1,
+      "length": 10,
+      "line": 267
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::M": {
+      "complexity": 1,
+      "length": 1,
+      "line": 269
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::SmoothAdaptive": {
+      "complexity": 1,
+      "length": 6,
+      "line": 282
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::PrivacyNoise": {
+      "complexity": 5,
+      "length": 17,
+      "line": 338
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Uniform": {
+      "complexity": 4,
+      "length": 14,
+      "line": 356
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::SoftNudge": {
+      "complexity": 9,
+      "length": 12,
+      "line": 376
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::Build": {
+      "complexity": 2,
+      "length": 11,
+      "line": 397
+    },
+    "src/AstralPath.Core/Profiling/UserProfiler.cs::IsBannedDomain": {
+      "complexity": 1,
+      "length": 2,
+      "line": 410
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::PickQuizLevel": {
+      "complexity": 1,
+      "length": 2,
+      "line": 23
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::NormalizeStem": {
+      "complexity": 6,
+      "length": 14,
+      "line": 27
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::DedupKey": {
+      "complexity": 2,
+      "length": 5,
+      "line": 43
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::IsDuplicate": {
+      "complexity": 1,
+      "length": 5,
+      "line": 50
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::ParseQuiz": {
+      "complexity": 24,
+      "length": 46,
+      "line": 61
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::TryAddToPool": {
+      "complexity": 3,
+      "length": 7,
+      "line": 112
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::BuildQuizContext": {
+      "complexity": 11,
+      "length": 33,
+      "line": 123
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::Take": {
+      "complexity": 3,
+      "length": 7,
+      "line": 127
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::ChapterOfNode": {
+      "complexity": 8,
+      "length": 11,
+      "line": 158
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::Sanitize": {
+      "complexity": 1,
+      "length": 1,
+      "line": 170
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionGen.cs::Limit": {
+      "complexity": 2,
+      "length": 1,
+      "line": 171
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionOrchestrator.cs::AiQuestionOrchestrator": {
+      "complexity": 2,
+      "length": 2,
+      "line": 14
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionOrchestrator.cs::BuildSystemPrompt": {
+      "complexity": 1,
+      "length": 10,
+      "line": 18
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionOrchestrator.cs::BuildUserPrompt": {
+      "complexity": 2,
+      "length": 7,
+      "line": 30
+    },
+    "src/AstralPath.Core/Quiz/AiQuestionOrchestrator.cs::GenerateAsync": {
+      "complexity": 11,
+      "length": 52,
+      "line": 42
+    },
+    "src/AstralPath.Core/Resources/ErrorCatalog.cs::GetMessage": {
+      "complexity": 2,
+      "length": 2,
+      "line": 31
+    },
+    "src/AstralPath.Core/Resources/ErrorCatalog.cs::TryGetMessage": {
+      "complexity": 2,
+      "length": 6,
+      "line": 34
+    },
+    "src/AstralPath.Core/Updates/UpdateComparer.cs::Segments": {
+      "complexity": 6,
+      "length": 12,
+      "line": 14
+    },
+    "src/AstralPath.Core/Updates/UpdateComparer.cs::CompareVersions": {
+      "complexity": 4,
+      "length": 10,
+      "line": 28
+    },
+    "src/AstralPath.Core/Updates/UpdateComparer.cs::IsNewer": {
+      "complexity": 1,
+      "length": 2,
+      "line": 40
+    },
+    "src/AstralPath.Core/Updates/UpdateComparer.cs::PickAsset": {
+      "complexity": 6,
+      "length": 11,
+      "line": 44
+    },
+    "src/AstralPath.Core/Updates/UpdateComparer.cs::FindChecksum": {
+      "complexity": 7,
+      "length": 17,
+      "line": 60
+    },
+    "src/AstralPath.Desktop/App.axaml.cs::Initialize": {
+      "complexity": 1,
+      "length": 1,
+      "line": 17
+    },
+    "src/AstralPath.Desktop/App.axaml.cs::OnFrameworkInitializationCompleted": {
+      "complexity": 2,
+      "length": 10,
+      "line": 19
+    },
+    "src/AstralPath.Desktop/Demo/DemoRunner.cs::Run": {
+      "complexity": 11,
+      "length": 91,
+      "line": 17
+    },
+    "src/AstralPath.Desktop/Demo/DemoRunner.cs::FindPack": {
+      "complexity": 3,
+      "length": 16,
+      "line": 109
+    },
+    "src/AstralPath.Desktop/Program.cs::MainForm": {
+      "complexity": 5,
+      "length": 47,
+      "line": 25
+    },
+    "src/AstralPath.Desktop/Program.cs::FindFreePort": {
+      "complexity": 1,
+      "length": 6,
+      "line": 73
+    },
+    "src/AstralPath.Desktop/Program.cs::BootAsync": {
+      "complexity": 14,
+      "length": 120,
+      "line": 80
+    },
+    "src/AstralPath.Desktop/Program.cs::ReadLogTail": {
+      "complexity": 4,
+      "length": 10,
+      "line": 201
+    },
+    "src/AstralPath.Desktop/Program.cs::WaitForHealthAsync": {
+      "complexity": 4,
+      "length": 19,
+      "line": 212
+    },
+    "src/AstralPath.Desktop/Program.cs::WarmupServicesAsync": {
+      "complexity": 14,
+      "length": 33,
+      "line": 233
+    },
+    "src/AstralPath.Desktop/Program.cs::StopApi": {
+      "complexity": 3,
+      "length": 17,
+      "line": 267
+    },
+    "src/AstralPath.Desktop/Program.cs::Main": {
+      "complexity": 2,
+      "length": 12,
+      "line": 289
+    },
+    "src/AstralPath.Desktop/Views/MainWindow.axaml.cs::MainWindow": {
+      "complexity": 1,
+      "length": 5,
+      "line": 11
+    },
+    "src/AstralPath.Desktop/Views/MainWindow.axaml.cs::OnSizeChanged": {
+      "complexity": 2,
+      "length": 7,
+      "line": 17
+    },
+    "src/AstralPath.Graph/KnowledgeGraph.cs::KnowledgeGraph": {
+      "complexity": 5,
+      "length": 17,
+      "line": 40
+    },
+    "src/AstralPath.Graph/KnowledgeGraph.cs::TryGetNode": {
+      "complexity": 1,
+      "length": 1,
+      "line": 60
+    },
+    "src/AstralPath.Graph/KnowledgeGraph.cs::OutNeighbors": {
+      "complexity": 2,
+      "length": 1,
+      "line": 61
+    },
+    "src/AstralPath.Graph/KnowledgeGraph.cs::EdgesOfNode": {
+      "complexity": 2,
+      "length": 2,
+      "line": 63
+    },
+    "src/AstralPath.Graph/KnowledgeGraph.cs::Validate": {
+      "complexity": 11,
+      "length": 26,
+      "line": 66
+    },
+    "src/AstralPath.Graph/KnowledgeGraph.cs::FindCycles": {
+      "complexity": 9,
+      "length": 35,
+      "line": 93
+    },
+    "src/AstralPath.Graph/KnowledgeGraph.cs::Dfs": {
+      "complexity": 6,
+      "length": 18,
+      "line": 102
+    },
+    "src/AstralPath.Graph/KnowledgeGraph.cs::LoadFromDirectory": {
+      "complexity": 6,
+      "length": 16,
+      "line": 129
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::GetOrBuildCsr": {
+      "complexity": 3,
+      "length": 13,
+      "line": 23
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::AgentConverse": {
+      "complexity": 8,
+      "length": 54,
+      "line": 37
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildExecuteResponse": {
+      "complexity": 1,
+      "length": 25,
+      "line": 92
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildDebtDiagnose": {
+      "complexity": 7,
+      "length": 32,
+      "line": 118
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildDebtExplain": {
+      "complexity": 4,
+      "length": 15,
+      "line": 151
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildPlanCreate": {
+      "complexity": 13,
+      "length": 41,
+      "line": 167
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildTodayTasks": {
+      "complexity": 7,
+      "length": 24,
+      "line": 209
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildPractice": {
+      "complexity": 4,
+      "length": 8,
+      "line": 234
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildProgress": {
+      "complexity": 4,
+      "length": 18,
+      "line": 243
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildGraphView": {
+      "complexity": 2,
+      "length": 9,
+      "line": 262
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildMaterialParse": {
+      "complexity": 2,
+      "length": 13,
+      "line": 272
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildProfile": {
+      "complexity": 1,
+      "length": 7,
+      "line": 286
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildSaleCheck": {
+      "complexity": 4,
+      "length": 16,
+      "line": 294
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::Trunc": {
+      "complexity": 2,
+      "length": 1,
+      "line": 311
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::IngestKb": {
+      "complexity": 5,
+      "length": 20,
+      "line": 316
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::SearchKb": {
+      "complexity": 13,
+      "length": 42,
+      "line": 338
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::SearchKb#2": {
+      "complexity": 1,
+      "length": 1,
+      "line": 382
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::Visible": {
+      "complexity": 4,
+      "length": 12,
+      "line": 391
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::HasConsent": {
+      "complexity": 5,
+      "length": 9,
+      "line": 404
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::UpsertProfile": {
+      "complexity": 4,
+      "length": 21,
+      "line": 414
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::GetProfile": {
+      "complexity": 6,
+      "length": 26,
+      "line": 436
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::OptOutProfile": {
+      "complexity": 1,
+      "length": 1,
+      "line": 464
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::PurgeProfile": {
+      "complexity": 2,
+      "length": 9,
+      "line": 471
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::SetProfileOptOut": {
+      "complexity": 2,
+      "length": 12,
+      "line": 485
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::AgentTurns": {
+      "complexity": 1,
+      "length": 1,
+      "line": 498
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::AgentTurn": {
+      "complexity": 5,
+      "length": 42,
+      "line": 507
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::GetAgentSession": {
+      "complexity": 2,
+      "length": 4,
+      "line": 550
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::EndAgentSession": {
+      "complexity": 1,
+      "length": 4,
+      "line": 555
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::AgentTools": {
+      "complexity": 1,
+      "length": 20,
+      "line": 561
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::RoleAllows": {
+      "complexity": 3,
+      "length": 4,
+      "line": 582
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::TryGetKb": {
+      "complexity": 1,
+      "length": 4,
+      "line": 595
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::GetKbDocument": {
+      "complexity": 4,
+      "length": 15,
+      "line": 600
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::PatchKbDocument": {
+      "complexity": 10,
+      "length": 23,
+      "line": 616
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::SetKbTags": {
+      "complexity": 1,
+      "length": 5,
+      "line": 640
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::KbTagTree": {
+      "complexity": 2,
+      "length": 21,
+      "line": 647
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::CreateKbVersion": {
+      "complexity": 9,
+      "length": 18,
+      "line": 669
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::ListKbVersions": {
+      "complexity": 4,
+      "length": 15,
+      "line": 688
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::PublishKb": {
+      "complexity": 8,
+      "length": 17,
+      "line": 704
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::RollbackKb": {
+      "complexity": 5,
+      "length": 14,
+      "line": 722
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::ArchiveKb": {
+      "complexity": 3,
+      "length": 12,
+      "line": 737
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::CanEdit": {
+      "complexity": 2,
+      "length": 2,
+      "line": 750
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::CreateUploadTicket": {
+      "complexity": 3,
+      "length": 14,
+      "line": 759
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::CommitUpload": {
+      "complexity": 5,
+      "length": 17,
+      "line": 775
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::GetChunk": {
+      "complexity": 7,
+      "length": 20,
+      "line": 794
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::BuildChunks": {
+      "complexity": 3,
+      "length": 14,
+      "line": 832
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::ProfileOverview": {
+      "complexity": 3,
+      "length": 11,
+      "line": 854
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::ProfileFeatures": {
+      "complexity": 23,
+      "length": 41,
+      "line": 866
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::ProfileRadar": {
+      "complexity": 7,
+      "length": 22,
+      "line": 909
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::pct": {
+      "complexity": 1,
+      "length": 1,
+      "line": 917
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::ProfileTimeline": {
+      "complexity": 11,
+      "length": 56,
+      "line": 933
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::ModuleStatus": {
+      "complexity": 1,
+      "length": 24,
+      "line": 990
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::ExportState": {
+      "complexity": 1,
+      "length": 17,
+      "line": 1023
+    },
+    "src/AstralPath.Infrastructure/AstralPathModules.cs::ImportState": {
+      "complexity": 9,
+      "length": 19,
+      "line": 1042
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::AstralPathStore": {
+      "complexity": 2,
+      "length": 9,
+      "line": 48
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::FindGraphPack": {
+      "complexity": 5,
+      "length": 15,
+      "line": 58
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::Lock": {
+      "complexity": 1,
+      "length": 5,
+      "line": 80
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::ExportState": {
+      "complexity": 1,
+      "length": 20,
+      "line": 99
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::ImportState": {
+      "complexity": 10,
+      "length": 38,
+      "line": 124
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::ConsentKey": {
+      "complexity": 1,
+      "length": 2,
+      "line": 164
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::RecomputeMastery": {
+      "complexity": 3,
+      "length": 17,
+      "line": 167
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::ScanDebts": {
+      "complexity": 17,
+      "length": 54,
+      "line": 185
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::EnsureStudent": {
+      "complexity": 2,
+      "length": 12,
+      "line": 240
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::SeedQuestions": {
+      "complexity": 2,
+      "length": 25,
+      "line": 253
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::SeedDemoStudents": {
+      "complexity": 5,
+      "length": 69,
+      "line": 279
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::RebuildTeacherCache": {
+      "complexity": 7,
+      "length": 25,
+      "line": 349
+    },
+    "src/AstralPath.Infrastructure/AstralPathStore.cs::PurgeTeacherCacheForStudent": {
+      "complexity": 2,
+      "length": 5,
+      "line": 375
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::AuthSession": {
+      "complexity": 3,
+      "length": 14,
+      "line": 16
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::Register": {
+      "complexity": 13,
+      "length": 34,
+      "line": 46
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::Login": {
+      "complexity": 4,
+      "length": 23,
+      "line": 81
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::FindByAccessToken": {
+      "complexity": 5,
+      "length": 12,
+      "line": 105
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::FindById": {
+      "complexity": 1,
+      "length": 4,
+      "line": 118
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::GetProfile": {
+      "complexity": 2,
+      "length": 7,
+      "line": 123
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::UpdateProfile": {
+      "complexity": 4,
+      "length": 16,
+      "line": 131
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::Logout": {
+      "complexity": 4,
+      "length": 10,
+      "line": 148
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::ChangePassword": {
+      "complexity": 7,
+      "length": 17,
+      "line": 159
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::SeedDemoUsers": {
+      "complexity": 4,
+      "length": 18,
+      "line": 178
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::FindByEmail": {
+      "complexity": 2,
+      "length": 5,
+      "line": 197
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::HashPassword": {
+      "complexity": 1,
+      "length": 6,
+      "line": 203
+    },
+    "src/AstralPath.Infrastructure/AuthStore.cs::VerifyPassword": {
+      "complexity": 5,
+      "length": 17,
+      "line": 210
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ResolveOcrScript": {
+      "complexity": 3,
+      "length": 14,
+      "line": 47
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ResolvePython": {
+      "complexity": 10,
+      "length": 26,
+      "line": 62
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ResolveTesseract": {
+      "complexity": 3,
+      "length": 11,
+      "line": 90
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ResolveTessdata": {
+      "complexity": 7,
+      "length": 17,
+      "line": 102
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ResolveTimeoutMinutes": {
+      "complexity": 3,
+      "length": 12,
+      "line": 122
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::RunOcrAsync": {
+      "complexity": 3,
+      "length": 17,
+      "line": 138
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::RunOcrCoreAsync": {
+      "complexity": 11,
+      "length": 78,
+      "line": 156
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::Truncate": {
+      "complexity": 3,
+      "length": 5,
+      "line": 235
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ToGraph": {
+      "complexity": 22,
+      "length": 49,
+      "line": 241
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ValidateGenerated": {
+      "complexity": 15,
+      "length": 58,
+      "line": 291
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ExportGraphExtras": {
+      "complexity": 11,
+      "length": 59,
+      "line": 351
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::Walk": {
+      "complexity": 3,
+      "length": 5,
+      "line": 401
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::MindNode": {
+      "complexity": 1,
+      "length": 8,
+      "line": 411
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ToJson": {
+      "complexity": 1,
+      "length": 5,
+      "line": 413
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::BuildMindNode": {
+      "complexity": 4,
+      "length": 14,
+      "line": 420
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::IsTreeEdge": {
+      "complexity": 7,
+      "length": 5,
+      "line": 435
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::PredicateOf": {
+      "complexity": 10,
+      "length": 8,
+      "line": 441
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::LabelOf": {
+      "complexity": 7,
+      "length": 9,
+      "line": 450
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::SanitizeCourse": {
+      "complexity": 6,
+      "length": 12,
+      "line": 460
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::NormalizeCourseLabel": {
+      "complexity": 6,
+      "length": 10,
+      "line": 473
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ToDto": {
+      "complexity": 14,
+      "length": 19,
+      "line": 484
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ParseChapterBundle": {
+      "complexity": 43,
+      "length": 55,
+      "line": 504
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ReadQs": {
+      "complexity": 21,
+      "length": 25,
+      "line": 509
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ReadBody": {
+      "complexity": 15,
+      "length": 10,
+      "line": 535
+    },
+    "src/AstralPath.Infrastructure/MaterialPipeline.cs::ChapterQuestionsToTasks": {
+      "complexity": 5,
+      "length": 25,
+      "line": 560
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::UpsertMaterial": {
+      "complexity": 1,
+      "length": 4,
+      "line": 47
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::HydrateFromDirectory": {
+      "complexity": 15,
+      "length": 58,
+      "line": 53
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::UpsertGraph": {
+      "complexity": 2,
+      "length": 13,
+      "line": 112
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::UpsertChapters": {
+      "complexity": 1,
+      "length": 4,
+      "line": 126
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::GetChapters": {
+      "complexity": 1,
+      "length": 4,
+      "line": 131
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::ListMaterials": {
+      "complexity": 1,
+      "length": 4,
+      "line": 136
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::GetMaterial": {
+      "complexity": 1,
+      "length": 4,
+      "line": 141
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::ListGraphs": {
+      "complexity": 1,
+      "length": 4,
+      "line": 146
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::GetGraph": {
+      "complexity": 1,
+      "length": 4,
+      "line": 151
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::GetTasksForGraph": {
+      "complexity": 2,
+      "length": 4,
+      "line": 156
+    },
+    "src/AstralPath.Infrastructure/MaterialRegistry.cs::MergeLatestTasks": {
+      "complexity": 2,
+      "length": 9,
+      "line": 166
+    },
+    "src/AstralPath.Infrastructure/MaterialTaskGenerator.cs::GenerateFromGraph": {
+      "complexity": 12,
+      "length": 63,
+      "line": 22
+    },
+    "src/AstralPath.Infrastructure/MaterialTaskGenerator.cs::BuildDayBrief": {
+      "complexity": 3,
+      "length": 16,
+      "line": 86
+    },
+    "src/AstralPath.Infrastructure/MaterialTaskGenerator.cs::NameOf": {
+      "complexity": 2,
+      "length": 2,
+      "line": 161
+    },
+    "src/AstralPath.Infrastructure/MaterialTaskGenerator.cs::ParseFreq": {
+      "complexity": 3,
+      "length": 6,
+      "line": 164
+    },
+    "src/AstralPath.Infrastructure/MaterialTaskGenerator.cs::Truncate": {
+      "complexity": 3,
+      "length": 5,
+      "line": 171
+    },
+    "src/AstralPath.Infrastructure/MaterialTaskGenerator.cs::SerializeTasks": {
+      "complexity": 1,
+      "length": 2,
+      "line": 177
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::WalkUp": {
+      "complexity": 3,
+      "length": 9,
+      "line": 18
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::FindTool": {
+      "complexity": 1,
+      "length": 2,
+      "line": 29
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::FindToolDir": {
+      "complexity": 1,
+      "length": 2,
+      "line": 32
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::ResolveScript": {
+      "complexity": 3,
+      "length": 6,
+      "line": 36
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::ResolveTimeoutMinutes": {
+      "complexity": 3,
+      "length": 12,
+      "line": 46
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::ResolvePython": {
+      "complexity": 4,
+      "length": 8,
+      "line": 60
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::ResolveTesseract": {
+      "complexity": 3,
+      "length": 11,
+      "line": 70
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::ResolveTessdata": {
+      "complexity": 5,
+      "length": 8,
+      "line": 85
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::RunAsync": {
+      "complexity": 21,
+      "length": 100,
+      "line": 99
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::Start": {
+      "complexity": 3,
+      "length": 8,
+      "line": 200
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::ClearOcrCache": {
+      "complexity": 4,
+      "length": 15,
+      "line": 210
+    },
+    "src/AstralPath.Infrastructure/OcrHost.cs::Truncate": {
+      "complexity": 3,
+      "length": 5,
+      "line": 226
+    },
+    "src/AstralPath.Infrastructure/RequestLimits.cs::FirstOverflow": {
+      "complexity": 2,
+      "length": 2,
+      "line": 34
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::RuntimeSnapshotStore": {
+      "complexity": 3,
+      "length": 10,
+      "line": 126
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::OpenConnection": {
+      "complexity": 1,
+      "length": 17,
+      "line": 140
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::EnsureSchema": {
+      "complexity": 1,
+      "length": 14,
+      "line": 158
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::Load": {
+      "complexity": 17,
+      "length": 86,
+      "line": 174
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::MarkDirty": {
+      "complexity": 4,
+      "length": 9,
+      "line": 262
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::StartPeriodicSweep": {
+      "complexity": 4,
+      "length": 9,
+      "line": 276
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::Save": {
+      "complexity": 6,
+      "length": 29,
+      "line": 287
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::WriteSnapshotLocked": {
+      "complexity": 2,
+      "length": 17,
+      "line": 318
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::HashOf": {
+      "complexity": 1,
+      "length": 2,
+      "line": 336
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::Flush": {
+      "complexity": 1,
+      "length": 1,
+      "line": 340
+    },
+    "src/AstralPath.Infrastructure/RuntimeSnapshot.cs::Dispose": {
+      "complexity": 3,
+      "length": 19,
+      "line": 342
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::ResolveBankPath": {
+      "complexity": 5,
+      "length": 16,
+      "line": 28
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::EnsureLoaded": {
+      "complexity": 25,
+      "length": 57,
+      "line": 45
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::MatchBankKey": {
+      "complexity": 17,
+      "length": 28,
+      "line": 103
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::Has": {
+      "complexity": 2,
+      "length": 1,
+      "line": 127
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::ContainsAny": {
+      "complexity": 1,
+      "length": 2,
+      "line": 128
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::GetQuestions": {
+      "complexity": 7,
+      "length": 32,
+      "line": 133
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::ToTodayTasks": {
+      "complexity": 3,
+      "length": 24,
+      "line": 166
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::BankStats": {
+      "complexity": 4,
+      "length": 17,
+      "line": 191
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::ListBanks": {
+      "complexity": 1,
+      "length": 15,
+      "line": 209
+    },
+    "src/AstralPath.Infrastructure/TextbookQuestionBank.cs::Short": {
+      "complexity": 3,
+      "length": 5,
+      "line": 225
+    },
+    "src/AstralPath.Infrastructure/UploadGuard.cs::Validate": {
+      "complexity": 9,
+      "length": 37,
+      "line": 31
+    },
+    "src/AstralPath.Infrastructure/UploadGuard.cs::SniffKind": {
+      "complexity": 38,
+      "length": 12,
+      "line": 70
+    },
+    "src/AstralPath.Infrastructure/UploadGuard.cs::IsMostlyText": {
+      "complexity": 10,
+      "length": 12,
+      "line": 84
+    },
+    "src/AstralPath.Infrastructure/UploadGuard.cs::ReadHead": {
+      "complexity": 4,
+      "length": 15,
+      "line": 98
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::ConsentCheck": {
+      "complexity": 1,
+      "length": 4,
+      "line": 35
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::McpConsentStore": {
+      "complexity": 1,
+      "length": 4,
+      "line": 45
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::HashToken": {
+      "complexity": 1,
+      "length": 2,
+      "line": 50
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::GenerateToken": {
+      "complexity": 1,
+      "length": 3,
+      "line": 53
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::Issue": {
+      "complexity": 1,
+      "length": 17,
+      "line": 58
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::Revoke": {
+      "complexity": 4,
+      "length": 13,
+      "line": 77
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::Check": {
+      "complexity": 5,
+      "length": 12,
+      "line": 91
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::Load": {
+      "complexity": 4,
+      "length": 13,
+      "line": 104
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::Save": {
+      "complexity": 2,
+      "length": 8,
+      "line": 118
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::McpAuditLog": {
+      "complexity": 1,
+      "length": 4,
+      "line": 134
+    },
+    "src/AstralPath.Mcp/McpConsent.cs::Write": {
+      "complexity": 2,
+      "length": 18,
+      "line": 139
+    },
+    "src/AstralPath.Mcp/McpServer.cs::McpServer": {
+      "complexity": 3,
+      "length": 7,
+      "line": 19
+    },
+    "src/AstralPath.Mcp/McpServer.cs::HandleLineAsync": {
+      "complexity": 18,
+      "length": 43,
+      "line": 27
+    },
+    "src/AstralPath.Mcp/McpServer.cs::HandleToolCallAsync": {
+      "complexity": 10,
+      "length": 21,
+      "line": 71
+    },
+    "src/AstralPath.Mcp/McpServer.cs::InitializeResult": {
+      "complexity": 6,
+      "length": 16,
+      "line": 93
+    },
+    "src/AstralPath.Mcp/McpServer.cs::ToWire": {
+      "complexity": 1,
+      "length": 13,
+      "line": 110
+    },
+    "src/AstralPath.Mcp/McpServer.cs::ResultResponse": {
+      "complexity": 2,
+      "length": 10,
+      "line": 124
+    },
+    "src/AstralPath.Mcp/McpServer.cs::ErrorResponse": {
+      "complexity": 2,
+      "length": 10,
+      "line": 135
+    },
+    "src/AstralPath.Mcp/McpSnapshot.cs::Serialize": {
+      "complexity": 1,
+      "length": 1,
+      "line": 136
+    },
+    "src/AstralPath.Mcp/McpSnapshot.cs::InDirectory": {
+      "complexity": 1,
+      "length": 10,
+      "line": 146
+    },
+    "src/AstralPath.Mcp/McpSnapshot.cs::Default": {
+      "complexity": 2,
+      "length": 8,
+      "line": 157
+    },
+    "src/AstralPath.Mcp/McpStdioHost.cs::Run": {
+      "complexity": 2,
+      "length": 9,
+      "line": 11
+    },
+    "src/AstralPath.Mcp/McpStdioHost.cs::RunAsync": {
+      "complexity": 7,
+      "length": 22,
+      "line": 21
+    },
+    "src/AstralPath.Mcp/McpToolCatalog.cs::Find": {
+      "complexity": 1,
+      "length": 2,
+      "line": 92
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::McpToolHandler": {
+      "complexity": 2,
+      "length": 7,
+      "line": 34
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::InvokeAsync": {
+      "complexity": 5,
+      "length": 40,
+      "line": 44
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::MutatingDeniedMessage": {
+      "complexity": 1,
+      "length": 7,
+      "line": 85
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::Error": {
+      "complexity": 1,
+      "length": 1,
+      "line": 93
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::Dispatch": {
+      "complexity": 1,
+      "length": 14,
+      "line": 95
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::Diagnose": {
+      "complexity": 1,
+      "length": 32,
+      "line": 112
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::ExplainEdge": {
+      "complexity": 7,
+      "length": 41,
+      "line": 145
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::Today": {
+      "complexity": 9,
+      "length": 41,
+      "line": 187
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::Report": {
+      "complexity": 5,
+      "length": 47,
+      "line": 229
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::TeacherView": {
+      "complexity": 3,
+      "length": 33,
+      "line": 277
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::ExportState": {
+      "complexity": 1,
+      "length": 10,
+      "line": 311
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::Handoff": {
+      "complexity": 4,
+      "length": 30,
+      "line": 322
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::Capabilities": {
+      "complexity": 1,
+      "length": 21,
+      "line": 353
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::BuildPlan": {
+      "complexity": 6,
+      "length": 70,
+      "line": 377
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::RecordAttempt": {
+      "complexity": 18,
+      "length": 70,
+      "line": 448
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::LoadSnapshot": {
+      "complexity": 6,
+      "length": 17,
+      "line": 521
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::LoadStateRequired": {
+      "complexity": 4,
+      "length": 14,
+      "line": 539
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::SaveState": {
+      "complexity": 2,
+      "length": 8,
+      "line": 554
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::ComputeHits": {
+      "complexity": 4,
+      "length": 13,
+      "line": 565
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::ToInput": {
+      "complexity": 6,
+      "length": 9,
+      "line": 579
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::ToSaleState": {
+      "complexity": 1,
+      "length": 8,
+      "line": 589
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::KpMap": {
+      "complexity": 2,
+      "length": 6,
+      "line": 598
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::NameOf": {
+      "complexity": 4,
+      "length": 5,
+      "line": 605
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::EstMin": {
+      "complexity": 1,
+      "length": 1,
+      "line": 611
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::ParseTime": {
+      "complexity": 2,
+      "length": 4,
+      "line": 613
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::Round": {
+      "complexity": 1,
+      "length": 1,
+      "line": 618
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::Clamp": {
+      "complexity": 1,
+      "length": 1,
+      "line": 620
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::GetString": {
+      "complexity": 4,
+      "length": 6,
+      "line": 622
+    },
+    "src/AstralPath.Mcp/McpToolHandler.cs::GetInt": {
+      "complexity": 5,
+      "length": 7,
+      "line": 629
+    },
+    "src/AstralPath.Monolith/Program.cs::Main": {
+      "complexity": 9,
+      "length": 57,
+      "line": 28
+    },
+    "src/AstralPath.Monolith/Program.cs::GetDataDir": {
+      "complexity": 1,
+      "length": 2,
+      "line": 86
+    },
+    "src/AstralPath.Monolith/Program.cs::CountFile": {
+      "complexity": 1,
+      "length": 1,
+      "line": 89
+    },
+    "src/AstralPath.Monolith/Program.cs::ReadFailCount": {
+      "complexity": 3,
+      "length": 5,
+      "line": 91
+    },
+    "src/AstralPath.Monolith/Program.cs::WriteFailCount": {
+      "complexity": 2,
+      "length": 5,
+      "line": 97
+    },
+    "src/AstralPath.Monolith/Program.cs::BumpFailCount": {
+      "complexity": 2,
+      "length": 6,
+      "line": 103
+    },
+    "src/AstralPath.Monolith/Program.cs::MainForm": {
+      "complexity": 3,
+      "length": 23,
+      "line": 121
+    },
+    "src/AstralPath.Monolith/Program.cs::ShowFromSecondInstance": {
+      "complexity": 1,
+      "length": 6,
+      "line": 145
+    },
+    "src/AstralPath.Monolith/Program.cs::OnKeyDown": {
+      "complexity": 3,
+      "length": 15,
+      "line": 152
+    },
+    "src/AstralPath.Monolith/Program.cs::BootAsync": {
+      "complexity": 7,
+      "length": 56,
+      "line": 168
+    },
+    "src/AstralPath.Monolith/Program.cs::RunUpdateFlowAsync": {
+      "complexity": 13,
+      "length": 49,
+      "line": 227
+    },
+    "src/AstralPath.Monolith/Program.cs::BadgeIcon": {
+      "complexity": 5,
+      "length": 24,
+      "line": 279
+    },
+    "src/AstralPath.Monolith/Program.cs::InitTray": {
+      "complexity": 5,
+      "length": 41,
+      "line": 304
+    },
+    "src/AstralPath.Monolith/Program.cs::StartBadgeTimer": {
+      "complexity": 1,
+      "length": 7,
+      "line": 346
+    },
+    "src/AstralPath.Monolith/Program.cs::RefreshBadgeAsync": {
+      "complexity": 8,
+      "length": 23,
+      "line": 354
+    },
+    "src/AstralPath.Monolith/Program.cs::OnFormClosing": {
+      "complexity": 5,
+      "length": 12,
+      "line": 378
+    },
+    "src/AstralPath.Monolith/Program.cs::OnWebMessage": {
+      "complexity": 11,
+      "length": 26,
+      "line": 396
+    },
+    "src/AstralPath.Monolith/Program.cs::RunOcrAndReplyAsync": {
+      "complexity": 6,
+      "length": 30,
+      "line": 423
+    },
+    "src/AstralPath.Monolith/Program.cs::Post": {
+      "complexity": 2,
+      "length": 8,
+      "line": 439
+    },
+    "src/AstralPath.Monolith/Program.cs::Reply": {
+      "complexity": 6,
+      "length": 23,
+      "line": 454
+    },
+    "src/AstralPath.Monolith/Program.cs::Post#2": {
+      "complexity": 2,
+      "length": 8,
+      "line": 467
+    },
+    "src/AstralPath.Monolith/UpdateService.cs::CurrentVersion": {
+      "complexity": 4,
+      "length": 9,
+      "line": 34
+    },
+    "src/AstralPath.Monolith/UpdateService.cs::CheckSilentlyAsync": {
+      "complexity": 2,
+      "length": 5,
+      "line": 45
+    },
+    "src/AstralPath.Monolith/UpdateService.cs::CheckAsync": {
+      "complexity": 14,
+      "length": 37,
+      "line": 52
+    },
+    "src/AstralPath.Monolith/UpdateService.cs::DownloadVerifiedAsync": {
+      "complexity": 9,
+      "length": 44,
+      "line": 91
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::PostgresKnowledgeRepository": {
+      "complexity": 2,
+      "length": 5,
+      "line": 25
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::DataSourceAsync": {
+      "complexity": 4,
+      "length": 16,
+      "line": 31
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::NewCommand": {
+      "complexity": 1,
+      "length": 6,
+      "line": 48
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::EnsureSchemaAsync": {
+      "complexity": 3,
+      "length": 16,
+      "line": 55
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::SchemaSql": {
+      "complexity": 1,
+      "length": 49,
+      "line": 73
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::UpsertAsync": {
+      "complexity": 2,
+      "length": 50,
+      "line": 123
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::GetAsync": {
+      "complexity": 2,
+      "length": 18,
+      "line": 174
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::SearchAsync": {
+      "complexity": 5,
+      "length": 76,
+      "line": 197
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::DiagnosticsAsync": {
+      "complexity": 3,
+      "length": 26,
+      "line": 274
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::AddParams": {
+      "complexity": 3,
+      "length": 11,
+      "line": 301
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::Chunk": {
+      "complexity": 3,
+      "length": 8,
+      "line": 313
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::VectorLiteral": {
+      "complexity": 3,
+      "length": 12,
+      "line": 322
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::DisposeAsync": {
+      "complexity": 2,
+      "length": 6,
+      "line": 335
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::InMemoryKnowledgeRepository": {
+      "complexity": 2,
+      "length": 2,
+      "line": 352
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::EnsureSchemaAsync#2": {
+      "complexity": 1,
+      "length": 1,
+      "line": 355
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::UpsertAsync#2": {
+      "complexity": 3,
+      "length": 7,
+      "line": 357
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::GetAsync#2": {
+      "complexity": 2,
+      "length": 2,
+      "line": 365
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::SearchAsync#2": {
+      "complexity": 17,
+      "length": 50,
+      "line": 368
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::Visible": {
+      "complexity": 8,
+      "length": 5,
+      "line": 375
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::DiagnosticsAsync#2": {
+      "complexity": 1,
+      "length": 2,
+      "line": 419
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::Cosine": {
+      "complexity": 4,
+      "length": 8,
+      "line": 422
+    },
+    "src/AstralPath.Persistence/KnowledgeRepository.cs::AddAstralPathPersistence": {
+      "complexity": 2,
+      "length": 23,
+      "line": 435
+    },
+    "src/AstralPath.Persistence/PersistenceAbstractions.cs::HashingEmbeddingProvider": {
+      "complexity": 2,
+      "length": 4,
+      "line": 69
+    },
+    "src/AstralPath.Persistence/PersistenceAbstractions.cs::Embed": {
+      "complexity": 6,
+      "length": 20,
+      "line": 76
+    },
+    "src/AstralPath.Persistence/PersistenceAbstractions.cs::StableHash": {
+      "complexity": 1,
+      "length": 6,
+      "line": 97
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::ExtensionServiceControllerBase": {
+      "complexity": 1,
+      "length": 1,
+      "line": 19
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Prop": {
+      "complexity": 2,
+      "length": 5,
+      "line": 21
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Num": {
+      "complexity": 3,
+      "length": 2,
+      "line": 27
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Int": {
+      "complexity": 3,
+      "length": 2,
+      "line": 30
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Str": {
+      "complexity": 4,
+      "length": 2,
+      "line": 33
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::NotFound": {
+      "complexity": 1,
+      "length": 1,
+      "line": 36
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::BadRequest": {
+      "complexity": 1,
+      "length": 1,
+      "line": 37
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Simulate": {
+      "complexity": 7,
+      "length": 31,
+      "line": 47
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Debts": {
+      "complexity": 3,
+      "length": 10,
+      "line": 88
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Impact": {
+      "complexity": 4,
+      "length": 9,
+      "line": 100
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::PreExamPlan": {
+      "complexity": 8,
+      "length": 25,
+      "line": 111
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Stats": {
+      "complexity": 8,
+      "length": 24,
+      "line": 143
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Prop#2": {
+      "complexity": 2,
+      "length": 5,
+      "line": 168
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Match": {
+      "complexity": 14,
+      "length": 28,
+      "line": 180
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Prop#3": {
+      "complexity": 2,
+      "length": 5,
+      "line": 209
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Str#2": {
+      "complexity": 4,
+      "length": 2,
+      "line": 215
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Assemble": {
+      "complexity": 9,
+      "length": 12,
+      "line": 226
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Draft": {
+      "complexity": 1,
+      "length": 1,
+      "line": 240
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Get": {
+      "complexity": 1,
+      "length": 1,
+      "line": 243
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Fit": {
+      "complexity": 10,
+      "length": 23,
+      "line": 253
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Schedule": {
+      "complexity": 12,
+      "length": 29,
+      "line": 285
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Simulate#2": {
+      "complexity": 4,
+      "length": 16,
+      "line": 323
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Forecast": {
+      "complexity": 6,
+      "length": 27,
+      "line": 348
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Create": {
+      "complexity": 3,
+      "length": 9,
+      "line": 382
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Run": {
+      "complexity": 6,
+      "length": 10,
+      "line": 393
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Report": {
+      "complexity": 1,
+      "length": 6,
+      "line": 405
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Register": {
+      "complexity": 3,
+      "length": 8,
+      "line": 413
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Promote": {
+      "complexity": 3,
+      "length": 7,
+      "line": 423
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Prop#4": {
+      "complexity": 2,
+      "length": 5,
+      "line": 431
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Str#3": {
+      "complexity": 4,
+      "length": 2,
+      "line": 437
+    },
+    "src/AstralPath.Services/ExtensionServiceControllers.cs::Num#2": {
+      "complexity": 3,
+      "length": 2,
+      "line": 440
+    },
+    "src/AstralPath.Services/ServiceHost.cs::SingleControllerFeatureProvider": {
+      "complexity": 1,
+      "length": 1,
+      "line": 76
+    },
+    "src/AstralPath.Services/ServiceHost.cs::PopulateFeature": {
+      "complexity": 2,
+      "length": 5,
+      "line": 78
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::GraphCanvas": {
+      "complexity": 1,
+      "length": 5,
+      "line": 48
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::OnPropertyChanged": {
+      "complexity": 2,
+      "length": 5,
+      "line": 83
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::Render": {
+      "complexity": 7,
+      "length": 29,
+      "line": 89
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::DrawEdges": {
+      "complexity": 6,
+      "length": 21,
+      "line": 119
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::DrawNodes": {
+      "complexity": 5,
+      "length": 29,
+      "line": 141
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::DrawPlaceholder": {
+      "complexity": 1,
+      "length": 9,
+      "line": 171
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::DrawArrowHead": {
+      "complexity": 2,
+      "length": 29,
+      "line": 181
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::OnPointerPressed": {
+      "complexity": 2,
+      "length": 13,
+      "line": 213
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::OnKeyDown": {
+      "complexity": 7,
+      "length": 28,
+      "line": 227
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::NeighborInDirection": {
+      "complexity": 13,
+      "length": 31,
+      "line": 256
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::HitTest": {
+      "complexity": 5,
+      "length": 20,
+      "line": 289
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::UpdateAccessibleName": {
+      "complexity": 2,
+      "length": 7,
+      "line": 310
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::BandColor": {
+      "complexity": 2,
+      "length": 15,
+      "line": 320
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::EdgeColor": {
+      "complexity": 2,
+      "length": 17,
+      "line": 336
+    },
+    "src/AstralPath.Shared/Controls/GraphCanvas.cs::DashFor": {
+      "complexity": 1,
+      "length": 8,
+      "line": 355
+    },
+    "src/AstralPath.Shared/Converters/AppConverters.cs::Lookup": {
+      "complexity": 3,
+      "length": 4,
+      "line": 119
+    },
+    "src/AstralPath.Shared/Converters/AppConverters.cs::Convert": {
+      "complexity": 6,
+      "length": 8,
+      "line": 131
+    },
+    "src/AstralPath.Shared/DemoMeta.cs::BandLabel": {
+      "complexity": 1,
+      "length": 7,
+      "line": 12
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::Normalize": {
+      "complexity": 9,
+      "length": 19,
+      "line": 28
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::Prop": {
+      "complexity": 3,
+      "length": 5,
+      "line": 49
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::IsMissing": {
+      "complexity": 1,
+      "length": 2,
+      "line": 56
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::Str": {
+      "complexity": 1,
+      "length": 10,
+      "line": 59
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::StrAny": {
+      "complexity": 3,
+      "length": 9,
+      "line": 71
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::BoolAny": {
+      "complexity": 3,
+      "length": 9,
+      "line": 89
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::Num": {
+      "complexity": 1,
+      "length": 10,
+      "line": 99
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::Int": {
+      "complexity": 1,
+      "length": 10,
+      "line": 110
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::Bool": {
+      "complexity": 1,
+      "length": 11,
+      "line": 121
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::Arr": {
+      "complexity": 2,
+      "length": 6,
+      "line": 134
+    },
+    "src/AstralPath.Shared/Json/JsonShape.cs::StrArr": {
+      "complexity": 2,
+      "length": 5,
+      "line": 141
+    },
+    "src/AstralPath.Shared/Navigation/INavigationService.cs::Navigate": {
+      "complexity": 1,
+      "length": 6,
+      "line": 41
+    },
+    "src/AstralPath.Shared/Services/AppSettings.cs::Reset": {
+      "complexity": 1,
+      "length": 7,
+      "line": 35
+    },
+    "src/AstralPath.Shared/Services/GraphLayout.cs::GraphScene": {
+      "complexity": 1,
+      "length": 9,
+      "line": 17
+    },
+    "src/AstralPath.Shared/Services/GraphLayout.cs::Build": {
+      "complexity": 21,
+      "length": 69,
+      "line": 46
+    },
+    "src/AstralPath.Shared/Services/GraphLayout.cs::ComputeLayers": {
+      "complexity": 7,
+      "length": 26,
+      "line": 117
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::OfflineDemoDataSource": {
+      "complexity": 2,
+      "length": 4,
+      "line": 31
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::GetGraphView": {
+      "complexity": 9,
+      "length": 38,
+      "line": 54
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::Diagnose": {
+      "complexity": 2,
+      "length": 23,
+      "line": 93
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::GetMastery": {
+      "complexity": 2,
+      "length": 11,
+      "line": 117
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::CreatePlan": {
+      "complexity": 7,
+      "length": 72,
+      "line": 131
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::GetPlan": {
+      "complexity": 2,
+      "length": 23,
+      "line": 204
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::GetToday": {
+      "complexity": 13,
+      "length": 61,
+      "line": 230
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::PickQuestion": {
+      "complexity": 2,
+      "length": 6,
+      "line": 292
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::StemHash": {
+      "complexity": 1,
+      "length": 4,
+      "line": 300
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::SubmitAttempt": {
+      "complexity": 15,
+      "length": 53,
+      "line": 307
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::SaleCheck": {
+      "complexity": 12,
+      "length": 32,
+      "line": 361
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::WhatIf": {
+      "complexity": 13,
+      "length": 20,
+      "line": 396
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::ConsentKey": {
+      "complexity": 1,
+      "length": 2,
+      "line": 419
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::GetHotspots": {
+      "complexity": 8,
+      "length": 31,
+      "line": 422
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::GetConsent": {
+      "complexity": 2,
+      "length": 5,
+      "line": 454
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::Grant": {
+      "complexity": 1,
+      "length": 13,
+      "line": 460
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::Revoke": {
+      "complexity": 2,
+      "length": 18,
+      "line": 474
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::ToDto": {
+      "complexity": 1,
+      "length": 2,
+      "line": 493
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.cs::RequireStudent": {
+      "complexity": 2,
+      "length": 4,
+      "line": 496
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::AgentTurn": {
+      "complexity": 8,
+      "length": 20,
+      "line": 16
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::AgentTools": {
+      "complexity": 4,
+      "length": 10,
+      "line": 37
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::ListKbDocuments": {
+      "complexity": 1,
+      "length": 6,
+      "line": 50
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::KbSearch": {
+      "complexity": 5,
+      "length": 15,
+      "line": 57
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::CreateKbDocument": {
+      "complexity": 1,
+      "length": 5,
+      "line": 73
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::MapKbDoc": {
+      "complexity": 6,
+      "length": 12,
+      "line": 79
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::GetProfile": {
+      "complexity": 8,
+      "length": 25,
+      "line": 94
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::GetProfileRadar": {
+      "complexity": 4,
+      "length": 12,
+      "line": 120
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::GetProfileTags": {
+      "complexity": 4,
+      "length": 16,
+      "line": 133
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::GetProfileTimeline": {
+      "complexity": 4,
+      "length": 15,
+      "line": 150
+    },
+    "src/AstralPath.Shared/Services/OfflineDemoDataSource.Modules.cs::SetProfileOptOut": {
+      "complexity": 4,
+      "length": 15,
+      "line": 166
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::DebtEdgeItem": {
+      "complexity": 1,
+      "length": 31,
+      "line": 11
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::DebtListViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 64
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 5,
+      "line": 103
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::OnSelectedFilterChanged": {
+      "complexity": 1,
+      "length": 1,
+      "line": 109
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::OnStatusMessageChanged": {
+      "complexity": 1,
+      "length": 4,
+      "line": 111
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::OnStatusClearedChanged": {
+      "complexity": 1,
+      "length": 4,
+      "line": 116
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::Reload": {
+      "complexity": 2,
+      "length": 10,
+      "line": 121
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 133
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::OpenGraph": {
+      "complexity": 1,
+      "length": 1,
+      "line": 136
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::CheckSale": {
+      "complexity": 5,
+      "length": 22,
+      "line": 140
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::StatusLabel": {
+      "complexity": 1,
+      "length": 8,
+      "line": 163
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::ApplyFilter": {
+      "complexity": 4,
+      "length": 13,
+      "line": 172
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::FilterToStatus": {
+      "complexity": 1,
+      "length": 7,
+      "line": 186
+    },
+    "src/AstralPath.Shared/ViewModels/DebtListViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 7,
+      "line": 194
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::DebtRow": {
+      "complexity": 2,
+      "length": 19,
+      "line": 11
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::GraphViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 46
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::OnTopNChanged": {
+      "complexity": 1,
+      "length": 1,
+      "line": 93
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 5,
+      "line": 95
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::Reload": {
+      "complexity": 10,
+      "length": 34,
+      "line": 101
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::SelectNode": {
+      "complexity": 9,
+      "length": 40,
+      "line": 138
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::ClearSelection": {
+      "complexity": 1,
+      "length": 1,
+      "line": 180
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 183
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::OpenToday": {
+      "complexity": 2,
+      "length": 5,
+      "line": 187
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::StatusLabel": {
+      "complexity": 1,
+      "length": 8,
+      "line": 193
+    },
+    "src/AstralPath.Shared/ViewModels/GraphViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 5,
+      "line": 202
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::KbDocItem": {
+      "complexity": 3,
+      "length": 40,
+      "line": 10
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::KbHitItem": {
+      "complexity": 1,
+      "length": 26,
+      "line": 52
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::KnowledgeViewModel": {
+      "complexity": 1,
+      "length": 15,
+      "line": 95
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 5,
+      "line": 164
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::Reload": {
+      "complexity": 2,
+      "length": 7,
+      "line": 170
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::Search": {
+      "complexity": 5,
+      "length": 23,
+      "line": 180
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::ClearSearch": {
+      "complexity": 1,
+      "length": 8,
+      "line": 205
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::Create": {
+      "complexity": 2,
+      "length": 10,
+      "line": 216
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 228
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::OnSearchQueryChanged": {
+      "complexity": 1,
+      "length": 1,
+      "line": 230
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::OnNewTitleChanged": {
+      "complexity": 1,
+      "length": 1,
+      "line": 232
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::OnNewTextChanged": {
+      "complexity": 1,
+      "length": 1,
+      "line": 234
+    },
+    "src/AstralPath.Shared/ViewModels/KnowledgeViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 9,
+      "line": 236
+    },
+    "src/AstralPath.Shared/ViewModels/PageContext.cs::PageContext": {
+      "complexity": 1,
+      "length": 15,
+      "line": 7
+    },
+    "src/AstralPath.Shared/ViewModels/PageContext.cs::ForStudent": {
+      "complexity": 1,
+      "length": 2,
+      "line": 15
+    },
+    "src/AstralPath.Shared/ViewModels/PageContext.cs::ForTeacher": {
+      "complexity": 1,
+      "length": 2,
+      "line": 19
+    },
+    "src/AstralPath.Shared/ViewModels/PageFactory.cs::PageFactory": {
+      "complexity": 1,
+      "length": 5,
+      "line": 18
+    },
+    "src/AstralPath.Shared/ViewModels/PageFactory.cs::Create": {
+      "complexity": 1,
+      "length": 15,
+      "line": 24
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::PlanTaskItem": {
+      "complexity": 5,
+      "length": 52,
+      "line": 11
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::PlanDayRow": {
+      "complexity": 2,
+      "length": 16,
+      "line": 65
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::ConstraintViolationRow": {
+      "complexity": 2,
+      "length": 10,
+      "line": 83
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::PlanViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 109
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 5,
+      "line": 160
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::Reload": {
+      "complexity": 1,
+      "length": 1,
+      "line": 166
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 169
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::GeneratePlan": {
+      "complexity": 1,
+      "length": 1,
+      "line": 173
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::OpenGraph": {
+      "complexity": 1,
+      "length": 1,
+      "line": 176
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::ApplyPlan": {
+      "complexity": 4,
+      "length": 20,
+      "line": 178
+    },
+    "src/AstralPath.Shared/ViewModels/PlanViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 14,
+      "line": 199
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::PracticeOption": {
+      "complexity": 1,
+      "length": 6,
+      "line": 16
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::PracticeViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 63
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 5,
+      "line": 181
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::Reload": {
+      "complexity": 5,
+      "length": 20,
+      "line": 187
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::LoadTask": {
+      "complexity": 3,
+      "length": 40,
+      "line": 208
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::ClearTask": {
+      "complexity": 1,
+      "length": 32,
+      "line": 249
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::SelectOption": {
+      "complexity": 5,
+      "length": 8,
+      "line": 284
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::OnConfidenceSliderChanged": {
+      "complexity": 4,
+      "length": 14,
+      "line": 293
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::SetConfidence": {
+      "complexity": 4,
+      "length": 17,
+      "line": 308
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::OnConfidenceChanged": {
+      "complexity": 1,
+      "length": 9,
+      "line": 326
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::Submit": {
+      "complexity": 4,
+      "length": 25,
+      "line": 338
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::CanSubmit": {
+      "complexity": 3,
+      "length": 1,
+      "line": 364
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::NextQuestion": {
+      "complexity": 6,
+      "length": 20,
+      "line": 368
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::GoToday": {
+      "complexity": 1,
+      "length": 1,
+      "line": 390
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::OptionAt": {
+      "complexity": 2,
+      "length": 2,
+      "line": 392
+    },
+    "src/AstralPath.Shared/ViewModels/PracticeViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 12,
+      "line": 395
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::RadarAxisItem": {
+      "complexity": 1,
+      "length": 17,
+      "line": 16
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::TagItem": {
+      "complexity": 1,
+      "length": 7,
+      "line": 35
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::TimelineItem": {
+      "complexity": 1,
+      "length": 11,
+      "line": 44
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::ProfileViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 108
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 6,
+      "line": 168
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::Reload": {
+      "complexity": 6,
+      "length": 30,
+      "line": 175
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::BuildRadar": {
+      "complexity": 5,
+      "length": 27,
+      "line": 206
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::BuildTags": {
+      "complexity": 2,
+      "length": 7,
+      "line": 234
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::BuildTimeline": {
+      "complexity": 2,
+      "length": 7,
+      "line": 242
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::BuildHeatmap": {
+      "complexity": 3,
+      "length": 22,
+      "line": 250
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::ClosePersonalization": {
+      "complexity": 2,
+      "length": 9,
+      "line": 275
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::ReopenPersonalization": {
+      "complexity": 2,
+      "length": 8,
+      "line": 287
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 297
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::OpenToday": {
+      "complexity": 1,
+      "length": 1,
+      "line": 300
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::Normalize": {
+      "complexity": 2,
+      "length": 5,
+      "line": 303
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::HeatBrush": {
+      "complexity": 1,
+      "length": 8,
+      "line": 309
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::ShortDate": {
+      "complexity": 2,
+      "length": 2,
+      "line": 318
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::DomainLabel": {
+      "complexity": 1,
+      "length": 8,
+      "line": 321
+    },
+    "src/AstralPath.Shared/ViewModels/ProfileViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 11,
+      "line": 330
+    },
+    "src/AstralPath.Shared/ViewModels/ProgressViewModel.cs::MasteryRowItem": {
+      "complexity": 1,
+      "length": 23,
+      "line": 10
+    },
+    "src/AstralPath.Shared/ViewModels/ProgressViewModel.cs::ProgressViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 54
+    },
+    "src/AstralPath.Shared/ViewModels/ProgressViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 5,
+      "line": 106
+    },
+    "src/AstralPath.Shared/ViewModels/ProgressViewModel.cs::Reload": {
+      "complexity": 4,
+      "length": 18,
+      "line": 112
+    },
+    "src/AstralPath.Shared/ViewModels/ProgressViewModel.cs::OnSelectedSortChanged": {
+      "complexity": 1,
+      "length": 1,
+      "line": 131
+    },
+    "src/AstralPath.Shared/ViewModels/ProgressViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 134
+    },
+    "src/AstralPath.Shared/ViewModels/ProgressViewModel.cs::OpenDebtList": {
+      "complexity": 1,
+      "length": 1,
+      "line": 137
+    },
+    "src/AstralPath.Shared/ViewModels/ProgressViewModel.cs::ApplySort": {
+      "complexity": 2,
+      "length": 14,
+      "line": 139
+    },
+    "src/AstralPath.Shared/ViewModels/ProgressViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 9,
+      "line": 154
+    },
+    "src/AstralPath.Shared/ViewModels/SettingsViewModel.cs::SettingsViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 24
+    },
+    "src/AstralPath.Shared/ViewModels/SettingsViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 5,
+      "line": 60
+    },
+    "src/AstralPath.Shared/ViewModels/SettingsViewModel.cs::Reload": {
+      "complexity": 1,
+      "length": 8,
+      "line": 66
+    },
+    "src/AstralPath.Shared/ViewModels/SettingsViewModel.cs::ResetSettings": {
+      "complexity": 1,
+      "length": 5,
+      "line": 77
+    },
+    "src/AstralPath.Shared/ViewModels/SettingsViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 84
+    },
+    "src/AstralPath.Shared/ViewModels/SettingsViewModel.cs::OpenGraph": {
+      "complexity": 1,
+      "length": 1,
+      "line": 88
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::NavItem": {
+      "complexity": 1,
+      "length": 8,
+      "line": 12
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::ShellViewModel": {
+      "complexity": 1,
+      "length": 31,
+      "line": 64
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::OnSelectedStudentChanged": {
+      "complexity": 2,
+      "length": 7,
+      "line": 122
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::OnCurrentChanged": {
+      "complexity": 2,
+      "length": 5,
+      "line": 130
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::OnShellWidthChanged": {
+      "complexity": 1,
+      "length": 5,
+      "line": 147
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::Navigate": {
+      "complexity": 1,
+      "length": 1,
+      "line": 156
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::NavigateTo": {
+      "complexity": 2,
+      "length": 7,
+      "line": 159
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::Show": {
+      "complexity": 2,
+      "length": 14,
+      "line": 167
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::RefreshAllPages": {
+      "complexity": 2,
+      "length": 4,
+      "line": 182
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::BuildStudentContext": {
+      "complexity": 3,
+      "length": 6,
+      "line": 187
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::SelectStudent": {
+      "complexity": 4,
+      "length": 11,
+      "line": 197
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::ToggleStudent": {
+      "complexity": 4,
+      "length": 10,
+      "line": 210
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::OpenTeacherView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 222
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::RevokeTeacherConsent": {
+      "complexity": 1,
+      "length": 12,
+      "line": 225
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::GrantTeacherConsent": {
+      "complexity": 1,
+      "length": 11,
+      "line": 239
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::RebuildPlan": {
+      "complexity": 1,
+      "length": 9,
+      "line": 252
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::RefreshConsent": {
+      "complexity": 3,
+      "length": 7,
+      "line": 275
+    },
+    "src/AstralPath.Shared/ViewModels/ShellViewModel.cs::OnConsentAllowTeacherChanged": {
+      "complexity": 1,
+      "length": 1,
+      "line": 283
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::HotspotRow": {
+      "complexity": 1,
+      "length": 20,
+      "line": 16
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::TeacherViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 66
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 5,
+      "line": 133
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::Reload": {
+      "complexity": 2,
+      "length": 17,
+      "line": 139
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::RefreshConsent": {
+      "complexity": 4,
+      "length": 9,
+      "line": 157
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 168
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::GrantConsent": {
+      "complexity": 1,
+      "length": 6,
+      "line": 172
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::RevokeConsent": {
+      "complexity": 1,
+      "length": 6,
+      "line": 181
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::OpenProfile": {
+      "complexity": 1,
+      "length": 1,
+      "line": 190
+    },
+    "src/AstralPath.Shared/ViewModels/TeacherViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 8,
+      "line": 192
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::TodayTaskItem": {
+      "complexity": 1,
+      "length": 29,
+      "line": 11
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::TodayViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 53
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 6,
+      "line": 91
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::Reload": {
+      "complexity": 2,
+      "length": 12,
+      "line": 98
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 113
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::PreviousDay": {
+      "complexity": 1,
+      "length": 5,
+      "line": 116
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::CanGoPreviousDay": {
+      "complexity": 1,
+      "length": 1,
+      "line": 122
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::NextDay": {
+      "complexity": 1,
+      "length": 5,
+      "line": 125
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::CanGoNextDay": {
+      "complexity": 1,
+      "length": 1,
+      "line": 131
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::StartTask": {
+      "complexity": 2,
+      "length": 5,
+      "line": 135
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::GeneratePlan": {
+      "complexity": 1,
+      "length": 1,
+      "line": 143
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::OpenGraph": {
+      "complexity": 1,
+      "length": 1,
+      "line": 146
+    },
+    "src/AstralPath.Shared/ViewModels/TodayViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 10,
+      "line": 148
+    },
+    "src/AstralPath.Shared/ViewModels/ViewModelBase.cs::Load": {
+      "complexity": 1,
+      "length": 1,
+      "line": 27
+    },
+    "src/AstralPath.Shared/ViewModels/ViewModelBase.cs::RunGuardedAsync": {
+      "complexity": 3,
+      "length": 18,
+      "line": 30
+    },
+    "src/AstralPath.Shared/ViewModels/ViewModelBase.cs::RunGuarded": {
+      "complexity": 2,
+      "length": 12,
+      "line": 50
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::WhatIfEdgeItem": {
+      "complexity": 1,
+      "length": 40,
+      "line": 15
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::StatusLabel": {
+      "complexity": 1,
+      "length": 8,
+      "line": 46
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::WhatIfViewModel": {
+      "complexity": 1,
+      "length": 6,
+      "line": 70
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::Load": {
+      "complexity": 1,
+      "length": 5,
+      "line": 173
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::Reload": {
+      "complexity": 6,
+      "length": 21,
+      "line": 179
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::OnSelectedEdgeChanged": {
+      "complexity": 1,
+      "length": 1,
+      "line": 201
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::OnScoreFromSliderChanged": {
+      "complexity": 2,
+      "length": 6,
+      "line": 203
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::OnScoreToSliderChanged": {
+      "complexity": 2,
+      "length": 6,
+      "line": 210
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::OnFreqSliderChanged": {
+      "complexity": 2,
+      "length": 6,
+      "line": 217
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::OnDaysSliderChanged": {
+      "complexity": 2,
+      "length": 6,
+      "line": 224
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::OnFreqChanged": {
+      "complexity": 2,
+      "length": 5,
+      "line": 231
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::OnDaysChanged": {
+      "complexity": 2,
+      "length": 5,
+      "line": 237
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::Recalculate": {
+      "complexity": 2,
+      "length": 34,
+      "line": 244
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::ApplyEdge": {
+      "complexity": 2,
+      "length": 35,
+      "line": 280
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::EstimateDays": {
+      "complexity": 5,
+      "length": 10,
+      "line": 320
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::Refresh": {
+      "complexity": 1,
+      "length": 1,
+      "line": 332
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::GoGraph": {
+      "complexity": 1,
+      "length": 1,
+      "line": 335
+    },
+    "src/AstralPath.Shared/ViewModels/WhatIfViewModel.cs::NotifyDerived": {
+      "complexity": 1,
+      "length": 11,
+      "line": 337
+    },
+    "src/AstralPath.Shared/Views/DebtListView.axaml.cs::DebtListView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Shared/Views/GraphView.axaml.cs::GraphView": {
+      "complexity": 1,
+      "length": 5,
+      "line": 11
+    },
+    "src/AstralPath.Shared/Views/GraphView.axaml.cs::OnSizeChanged": {
+      "complexity": 2,
+      "length": 7,
+      "line": 17
+    },
+    "src/AstralPath.Shared/Views/KnowledgeView.axaml.cs::KnowledgeView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Shared/Views/PlanView.axaml.cs::PlanView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Shared/Views/PracticeView.axaml.cs::PracticeView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Shared/Views/ProfileView.axaml.cs::ProfileView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Shared/Views/ProgressView.axaml.cs::ProgressView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Shared/Views/SettingsView.axaml.cs::SettingsView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Shared/Views/TeacherView.axaml.cs::TeacherView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Shared/Views/TodayView.axaml.cs::TodayView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "src/AstralPath.Shared/Views/ViewLocator.cs::Build": {
+      "complexity": 1,
+      "length": 15,
+      "line": 21
+    },
+    "src/AstralPath.Shared/Views/ViewLocator.cs::Match": {
+      "complexity": 1,
+      "length": 1,
+      "line": 37
+    },
+    "src/AstralPath.Shared/Views/WhatIfView.axaml.cs::WhatIfView": {
+      "complexity": 1,
+      "length": 1,
+      "line": 8
+    },
+    "shared/agent-router.js::baseNormalize": {
+      "complexity": 6,
+      "length": 5,
+      "line": 22
+    },
+    "shared/agent-router.js::normSpoken": {
+      "complexity": 2,
+      "length": 5,
+      "line": 28
+    },
+    "shared/agent-router.js::fuzzyAnchorConfirm": {
+      "complexity": 12,
+      "length": 21,
+      "line": 34
+    },
+    "shared/agent-router.js::sanitize": {
+      "complexity": 7,
+      "length": 8,
+      "line": 56
+    },
+    "shared/agent-router.js::route": {
+      "complexity": 46,
+      "length": 76,
+      "line": 71
+    },
+    "shared/app-glue.js::$": {
+      "complexity": 1,
+      "length": 1,
+      "line": 11
+    },
+    "shared/app-glue.js::get": {
+      "complexity": 2,
+      "length": 3,
+      "line": 48
+    },
+    "shared/app-glue.js::set": {
+      "complexity": 5,
+      "length": 8,
+      "line": 51
+    },
+    "shared/app-glue.js::sync": {
+      "complexity": 1,
+      "length": 1,
+      "line": 59
+    },
+    "shared/app-glue.js::load": {
+      "complexity": 6,
+      "length": 13,
+      "line": 68
+    },
+    "shared/app-glue.js::list": {
+      "complexity": 7,
+      "length": 13,
+      "line": 82
+    },
+    "shared/app-glue.js::push": {
+      "complexity": 3,
+      "length": 5,
+      "line": 86
+    },
+    "shared/app-glue.js::import": {
+      "complexity": 7,
+      "length": 17,
+      "line": 96
+    },
+    "shared/app-glue.js::clear": {
+      "complexity": 3,
+      "length": 4,
+      "line": 113
+    },
+    "shared/app-glue.js::render": {
+      "complexity": 4,
+      "length": 14,
+      "line": 124
+    },
+    "shared/app-glue.js::$#2": {
+      "complexity": 1,
+      "length": 1,
+      "line": 125
+    },
+    "shared/app-glue.js::bind": {
+      "complexity": 8,
+      "length": 24,
+      "line": 138
+    },
+    "shared/app-glue.js::$#3": {
+      "complexity": 1,
+      "length": 1,
+      "line": 140
+    },
+    "shared/app-glue.js::hit": {
+      "complexity": 5,
+      "length": 7,
+      "line": 201
+    },
+    "shared/app-glue.js::statusText": {
+      "complexity": 4,
+      "length": 6,
+      "line": 239
+    },
+    "shared/app-glue.js::paintStatus": {
+      "complexity": 5,
+      "length": 15,
+      "line": 246
+    },
+    "shared/app-glue.js::activeOverrides": {
+      "complexity": 7,
+      "length": 5,
+      "line": 262
+    },
+    "shared/app-glue.js::paintOverrides": {
+      "complexity": 6,
+      "length": 25,
+      "line": 268
+    },
+    "shared/app-glue.js::fireAutomations": {
+      "complexity": 5,
+      "length": 12,
+      "line": 294
+    },
+    "shared/app-glue.js::afterToday": {
+      "complexity": 3,
+      "length": 9,
+      "line": 307
+    },
+    "shared/app-glue.js::addOverride": {
+      "complexity": 3,
+      "length": 21,
+      "line": 330
+    },
+    "shared/app-glue.js::paintUp": {
+      "complexity": 4,
+      "length": 4,
+      "line": 381
+    },
+    "shared/app-glue.js::runUpdateCheck": {
+      "complexity": 9,
+      "length": 18,
+      "line": 392
+    },
+    "shared/app-glue.js::toggleDnd": {
+      "complexity": 2,
+      "length": 5,
+      "line": 420
+    },
+    "shared/app-glue.js::todayRemaining": {
+      "complexity": 3,
+      "length": 7,
+      "line": 425
+    },
+    "shared/app-glue.js::openToday": {
+      "complexity": 3,
+      "length": 4,
+      "line": 432
+    },
+    "shared/camera-quality.js::sharpness": {
+      "complexity": 13,
+      "length": 28,
+      "line": 26
+    },
+    "shared/camera-quality.js::captureBestFrame": {
+      "complexity": 11,
+      "length": 22,
+      "line": 61
+    },
+    "shared/camera-quality.js::qualityHint": {
+      "complexity": 4,
+      "length": 5,
+      "line": 85
+    },
+    "shared/cat-diagnosis.js::stateFrom": {
+      "complexity": 7,
+      "length": 13,
+      "line": 36
+    },
+    "shared/cat-diagnosis.js::information": {
+      "complexity": 1,
+      "length": 4,
+      "line": 51
+    },
+    "shared/cat-diagnosis.js::pickNext": {
+      "complexity": 8,
+      "length": 15,
+      "line": 63
+    },
+    "shared/cat-diagnosis.js::update": {
+      "complexity": 5,
+      "length": 11,
+      "line": 80
+    },
+    "shared/cat-diagnosis.js::shouldStop": {
+      "complexity": 6,
+      "length": 9,
+      "line": 94
+    },
+    "shared/cat-diagnosis.js::diagnose": {
+      "complexity": 2,
+      "length": 5,
+      "line": 105
+    },
+    "shared/core.js::normalize": {
+      "complexity": 2,
+      "length": 8,
+      "line": 30
+    },
+    "shared/core.js::parseJsonLoose": {
+      "complexity": 9,
+      "length": 10,
+      "line": 40
+    },
+    "shared/core.js::removeCyclesTopo": {
+      "complexity": 18,
+      "length": 31,
+      "line": 52
+    },
+    "shared/course-import.js::str": {
+      "complexity": 1,
+      "length": 3,
+      "line": 24
+    },
+    "shared/course-import.js::hash": {
+      "complexity": 2,
+      "length": 5,
+      "line": 28
+    },
+    "shared/course-import.js::parse": {
+      "complexity": 32,
+      "length": 120,
+      "line": 39
+    },
+    "shared/course-import.js::template": {
+      "complexity": 1,
+      "length": 19,
+      "line": 161
+    },
+    "shared/course-import.js::download": {
+      "complexity": 1,
+      "length": 12,
+      "line": 181
+    },
+    "shared/course-import.js::attach": {
+      "complexity": 15,
+      "length": 35,
+      "line": 200
+    },
+    "shared/data-portability.js::sanitize": {
+      "complexity": 7,
+      "length": 18,
+      "line": 25
+    },
+    "shared/data-portability.js::validate": {
+      "complexity": 12,
+      "length": 19,
+      "line": 48
+    },
+    "shared/data-portability.js::attach": {
+      "complexity": 15,
+      "length": 30,
+      "line": 72
+    },
+    "shared/exam.js::t10InflateRaw": {
+      "complexity": 5,
+      "length": 20,
+      "line": 17
+    },
+    "shared/exam.js::attempt": {
+      "complexity": 2,
+      "length": 6,
+      "line": 19
+    },
+    "shared/exam.js::t10Decode": {
+      "complexity": 8,
+      "length": 5,
+      "line": 38
+    },
+    "shared/exam.js::t10Ent": {
+      "complexity": 3,
+      "length": 6,
+      "line": 44
+    },
+    "shared/exam.js::t10XmlText": {
+      "complexity": 2,
+      "length": 10,
+      "line": 51
+    },
+    "shared/exam.js::t10HtmlText": {
+      "complexity": 2,
+      "length": 10,
+      "line": 62
+    },
+    "shared/exam.js::t10PaperTypeLabel": {
+      "complexity": 1,
+      "length": 1,
+      "line": 75
+    },
+    "shared/exam.js::t10QTypeLabel": {
+      "complexity": 1,
+      "length": 3,
+      "line": 77
+    },
+    "shared/exam.js::t10ExamLines": {
+      "complexity": 2,
+      "length": 5,
+      "line": 81
+    },
+    "shared/exam.js::t10SectionOf": {
+      "complexity": 12,
+      "length": 18,
+      "line": 87
+    },
+    "shared/exam.js::t10QuestionHead": {
+      "complexity": 6,
+      "length": 10,
+      "line": 106
+    },
+    "shared/exam.js::t10AnswerOf": {
+      "complexity": 6,
+      "length": 16,
+      "line": 117
+    },
+    "shared/exam.js::t10InlineOptions": {
+      "complexity": 5,
+      "length": 8,
+      "line": 134
+    },
+    "shared/exam.js::t10QType": {
+      "complexity": 10,
+      "length": 8,
+      "line": 143
+    },
+    "shared/exam.js::structureExamText": {
+      "complexity": 31,
+      "length": 59,
+      "line": 152
+    },
+    "shared/exam.js::flush": {
+      "complexity": 5,
+      "length": 5,
+      "line": 155
+    },
+    "shared/exam.js::t10Triples": {
+      "complexity": 6,
+      "length": 9,
+      "line": 212
+    },
+    "shared/graph-cache.js::invalidate": {
+      "complexity": 1,
+      "length": 6,
+      "line": 31
+    },
+    "shared/graph-cache.js::ensureEdges": {
+      "complexity": 5,
+      "length": 9,
+      "line": 39
+    },
+    "shared/graph-cache.js::ensureTitles": {
+      "complexity": 2,
+      "length": 5,
+      "line": 50
+    },
+    "shared/graph-cache.js::scoreOf": {
+      "complexity": 4,
+      "length": 12,
+      "line": 60
+    },
+    "shared/graph-cache.js::downMass": {
+      "complexity": 5,
+      "length": 13,
+      "line": 74
+    },
+    "shared/graph-cache.js::title": {
+      "complexity": 2,
+      "length": 6,
+      "line": 89
+    },
+    "shared/graph-cache.js::prereqs": {
+      "complexity": 2,
+      "length": 4,
+      "line": 97
+    },
+    "shared/graph-cache.js::scanDebts": {
+      "complexity": 6,
+      "length": 14,
+      "line": 107
+    },
+    "shared/graph-cache.js::cs": {
+      "complexity": 1,
+      "length": 1,
+      "line": 112
+    },
+    "shared/integrations/p0-ai-integration.js::jsonLoose": {
+      "complexity": 9,
+      "length": 10,
+      "line": 12
+    },
+    "shared/integrations/p0-ai-integration.js::isTransportError": {
+      "complexity": 3,
+      "length": 4,
+      "line": 24
+    },
+    "shared/integrations/p0-ai-integration.js::b64u8": {
+      "complexity": 2,
+      "length": 1,
+      "line": 36
+    },
+    "shared/integrations/p0-ai-integration.js::u8b64": {
+      "complexity": 2,
+      "length": 1,
+      "line": 37
+    },
+    "shared/integrations/p0-ai-integration.js::getDek": {
+      "complexity": 6,
+      "length": 27,
+      "line": 40
+    },
+    "shared/integrations/p0-ai-integration.js::getBuiltin": {
+      "complexity": 11,
+      "length": 13,
+      "line": 69
+    },
+    "shared/integrations/p0-ai-integration.js::getConfig": {
+      "complexity": 15,
+      "length": 20,
+      "line": 83
+    },
+    "shared/integrations/p0-ai-integration.js::ready": {
+      "complexity": 2,
+      "length": 1,
+      "line": 104
+    },
+    "shared/integrations/p0-ai-integration.js::ensureCfg": {
+      "complexity": 1,
+      "length": 1,
+      "line": 105
+    },
+    "shared/integrations/p0-ai-integration.js::_acquire": {
+      "complexity": 2,
+      "length": 1,
+      "line": 111
+    },
+    "shared/integrations/p0-ai-integration.js::_release": {
+      "complexity": 2,
+      "length": 1,
+      "line": 112
+    },
+    "shared/integrations/p0-ai-integration.js::complete": {
+      "complexity": 63,
+      "length": 99,
+      "line": 114
+    },
+    "shared/integrations/p0-ai-integration.js::safeDelta": {
+      "complexity": 3,
+      "length": 1,
+      "line": 149
+    },
+    "shared/integrations/p0-ai-integration.js::consumeLine": {
+      "complexity": 12,
+      "length": 15,
+      "line": 152
+    },
+    "shared/integrations/p0-ai-integration.js::pump": {
+      "complexity": 6,
+      "length": 11,
+      "line": 167
+    },
+    "shared/integrations/p0-ai-integration.js::cancelActive": {
+      "complexity": 3,
+      "length": 5,
+      "line": 217
+    },
+    "shared/integrations/p0-ai-integration.js::clear": {
+      "complexity": 2,
+      "length": 1,
+      "line": 222
+    },
+    "shared/integrations/p0-ai-integration.js::pickQuizLevel": {
+      "complexity": 2,
+      "length": 4,
+      "line": 227
+    },
+    "shared/integrations/p0-ai-integration.js::normStem": {
+      "complexity": 2,
+      "length": 4,
+      "line": 231
+    },
+    "shared/integrations/p0-ai-integration.js::isDupQ": {
+      "complexity": 2,
+      "length": 4,
+      "line": 235
+    },
+    "shared/integrations/p0-ai-integration.js::chapterOfNode": {
+      "complexity": 14,
+      "length": 9,
+      "line": 241
+    },
+    "shared/integrations/p0-ai-integration.js::buildQuizContext": {
+      "complexity": 8,
+      "length": 17,
+      "line": 251
+    },
+    "shared/integrations/p0-ai-integration.js::take": {
+      "complexity": 2,
+      "length": 1,
+      "line": 253
+    },
+    "shared/integrations/p0-ai-integration.js::resolveQuizNode": {
+      "complexity": 6,
+      "length": 7,
+      "line": 269
+    },
+    "shared/integrations/p0-ai-integration.js::aiGenQuestion": {
+      "complexity": 22,
+      "length": 44,
+      "line": 277
+    },
+    "shared/integrations/p0-ai-integration.js::genOnce": {
+      "complexity": 1,
+      "length": 4,
+      "line": 286
+    },
+    "shared/integrations/p0-ai-integration.js::parseQuiz": {
+      "complexity": 12,
+      "length": 16,
+      "line": 290
+    },
+    "shared/integrations/p0-ai-integration.js::loop": {
+      "complexity": 7,
+      "length": 14,
+      "line": 306
+    },
+    "shared/integrations/p0-ai-integration.js::aiQuiz": {
+      "complexity": 15,
+      "length": 25,
+      "line": 395
+    },
+    "shared/integrations/p0-ai-integration.js::onDelta": {
+      "complexity": 4,
+      "length": 6,
+      "line": 409
+    },
+    "shared/integrations/p1-ai-integration.js::inflateRaw": {
+      "complexity": 5,
+      "length": 20,
+      "line": 15
+    },
+    "shared/integrations/p1-ai-integration.js::readZipEntries": {
+      "complexity": 31,
+      "length": 45,
+      "line": 36
+    },
+    "shared/integrations/p1-ai-integration.js::u16": {
+      "complexity": 1,
+      "length": 1,
+      "line": 39
+    },
+    "shared/integrations/p1-ai-integration.js::u32": {
+      "complexity": 1,
+      "length": 1,
+      "line": 40
+    },
+    "shared/integrations/p1-ai-integration.js::t10Decode": {
+      "complexity": 7,
+      "length": 5,
+      "line": 82
+    },
+    "shared/integrations/p1-ai-integration.js::t10Ent": {
+      "complexity": 3,
+      "length": 6,
+      "line": 87
+    },
+    "shared/integrations/p1-ai-integration.js::t10XmlText": {
+      "complexity": 2,
+      "length": 10,
+      "line": 93
+    },
+    "shared/integrations/p1-ai-integration.js::t10HtmlText": {
+      "complexity": 2,
+      "length": 10,
+      "line": 103
+    },
+    "shared/integrations/p1-ai-integration.js::extractDocxText": {
+      "complexity": 12,
+      "length": 28,
+      "line": 115
+    },
+    "shared/integrations/p1-ai-integration.js::extractPptxText": {
+      "complexity": 10,
+      "length": 10,
+      "line": 145
+    },
+    "shared/integrations/p1-ai-integration.js::extractEpubText": {
+      "complexity": 16,
+      "length": 32,
+      "line": 157
+    },
+    "shared/integrations/p1-ai-integration.js::extractLegacyOfficeText": {
+      "complexity": 24,
+      "length": 27,
+      "line": 191
+    },
+    "shared/integrations/p1-ai-integration.js::sequentialNoise": {
+      "complexity": 5,
+      "length": 6,
+      "line": 193
+    },
+    "shared/integrations/p1-ai-integration.js::flush": {
+      "complexity": 4,
+      "length": 7,
+      "line": 199
+    },
+    "shared/integrations/p1-ai-integration.js::parseMultiFormat": {
+      "complexity": 16,
+      "length": 22,
+      "line": 220
+    },
+    "shared/integrations/p1-ai-integration.js::normTitle": {
+      "complexity": 2,
+      "length": 4,
+      "line": 247
+    },
+    "shared/integrations/p1-ai-integration.js::removeCyclesTopo": {
+      "complexity": 18,
+      "length": 30,
+      "line": 253
+    },
+    "shared/integrations/p1-ai-integration.js::keepAiQuestions": {
+      "complexity": 5,
+      "length": 6,
+      "line": 285
+    },
+    "shared/integrations/p1-ai-integration.js::mergeGraphAI": {
+      "complexity": 25,
+      "length": 40,
+      "line": 293
+    },
+    "shared/integrations/p1-ai-integration.js::demoGraphAI": {
+      "complexity": 5,
+      "length": 10,
+      "line": 335
+    },
+    "shared/integrations/p1-ai-integration.js::parseGraphExtract": {
+      "complexity": 14,
+      "length": 17,
+      "line": 347
+    },
+    "shared/integrations/p1-ai-integration.js::graphAiEnhance": {
+      "complexity": 26,
+      "length": 47,
+      "line": 366
+    },
+    "shared/integrations/p1-ai-integration.js::checkPlanK": {
+      "complexity": 25,
+      "length": 33,
+      "line": 419
+    },
+    "shared/integrations/p1-ai-integration.js::parsePlanDraft": {
+      "complexity": 15,
+      "length": 20,
+      "line": 454
+    },
+    "shared/integrations/p1-ai-integration.js::buildPlanUserPrompt": {
+      "complexity": 12,
+      "length": 17,
+      "line": 476
+    },
+    "shared/integrations/p1-ai-integration.js::aiPlanOrchestrate": {
+      "complexity": 24,
+      "length": 68,
+      "line": 502
+    },
+    "shared/integrations/p1-ai-integration.js::localPlan": {
+      "complexity": 1,
+      "length": 10,
+      "line": 515
+    },
+    "shared/integrations/p2-ai-integration.js::paperTypeLabel": {
+      "complexity": 1,
+      "length": 1,
+      "line": 14
+    },
+    "shared/integrations/p2-ai-integration.js::qTypeLabel": {
+      "complexity": 1,
+      "length": 1,
+      "line": 15
+    },
+    "shared/integrations/p2-ai-integration.js::examLines": {
+      "complexity": 2,
+      "length": 5,
+      "line": 18
+    },
+    "shared/integrations/p2-ai-integration.js::sectionOf": {
+      "complexity": 12,
+      "length": 16,
+      "line": 25
+    },
+    "shared/integrations/p2-ai-integration.js::questionHead": {
+      "complexity": 6,
+      "length": 10,
+      "line": 43
+    },
+    "shared/integrations/p2-ai-integration.js::answerOf": {
+      "complexity": 6,
+      "length": 16,
+      "line": 55
+    },
+    "shared/integrations/p2-ai-integration.js::inlineOptions": {
+      "complexity": 5,
+      "length": 8,
+      "line": 73
+    },
+    "shared/integrations/p2-ai-integration.js::qTypeOf": {
+      "complexity": 10,
+      "length": 8,
+      "line": 83
+    },
+    "shared/integrations/p2-ai-integration.js::structureExamText": {
+      "complexity": 33,
+      "length": 48,
+      "line": 93
+    },
+    "shared/integrations/p2-ai-integration.js::flush": {
+      "complexity": 4,
+      "length": 1,
+      "line": 96
+    },
+    "shared/integrations/p2-ai-integration.js::examKpLexicon": {
+      "complexity": 13,
+      "length": 15,
+      "line": 143
+    },
+    "shared/integrations/p2-ai-integration.js::add": {
+      "complexity": 9,
+      "length": 6,
+      "line": 145
+    },
+    "shared/integrations/p2-ai-integration.js::matchExamKps": {
+      "complexity": 17,
+      "length": 20,
+      "line": 160
+    },
+    "shared/integrations/p2-ai-integration.js::removeCyclesTopo": {
+      "complexity": 18,
+      "length": 26,
+      "line": 182
+    },
+    "shared/integrations/p2-ai-integration.js::examTriples": {
+      "complexity": 6,
+      "length": 11,
+      "line": 209
+    },
+    "shared/integrations/p2-ai-integration.js::buildExamKG": {
+      "complexity": 52,
+      "length": 100,
+      "line": 222
+    },
+    "shared/integrations/p2-ai-integration.js::ek": {
+      "complexity": 1,
+      "length": 1,
+      "line": 225
+    },
+    "shared/integrations/p2-ai-integration.js::topicNode": {
+      "complexity": 1,
+      "length": 6,
+      "line": 226
+    },
+    "shared/integrations/p2-ai-integration.js::topicFor": {
+      "complexity": 10,
+      "length": 11,
+      "line": 255
+    },
+    "shared/integrations/p2-ai-integration.js::addExamPaper": {
+      "complexity": 6,
+      "length": 13,
+      "line": 324
+    },
+    "shared/integrations/p2-ai-integration.js::normalize": {
+      "complexity": 2,
+      "length": 4,
+      "line": 422
+    },
+    "shared/integrations/p2-ai-integration.js::normSpoken": {
+      "complexity": 1,
+      "length": 3,
+      "line": 427
+    },
+    "shared/integrations/p2-ai-integration.js::containsAny": {
+      "complexity": 4,
+      "length": 5,
+      "line": 430
+    },
+    "shared/integrations/p2-ai-integration.js::fuzzyAnchorConfirm": {
+      "complexity": 8,
+      "length": 18,
+      "line": 436
+    },
+    "shared/integrations/p2-ai-integration.js::scoreIntents": {
+      "complexity": 9,
+      "length": 23,
+      "line": 456
+    },
+    "shared/integrations/p2-ai-integration.js::buildNbModel": {
+      "complexity": 7,
+      "length": 20,
+      "line": 483
+    },
+    "shared/integrations/p2-ai-integration.js::mlGuess": {
+      "complexity": 8,
+      "length": 19,
+      "line": 503
+    },
+    "shared/integrations/p2-ai-integration.js::routeWithML": {
+      "complexity": 17,
+      "length": 36,
+      "line": 524
+    },
+    "shared/integrations/p2-ai-integration.js::hasInjection": {
+      "complexity": 3,
+      "length": 4,
+      "line": 576
+    },
+    "shared/integrations/p2-ai-integration.js::sanitizeOutput": {
+      "complexity": 4,
+      "length": 8,
+      "line": 581
+    },
+    "shared/integrations/p2-ai-integration.js::replyAgent": {
+      "complexity": 14,
+      "length": 20,
+      "line": 606
+    },
+    "shared/integrations/p2-ai-integration.js::onDelta": {
+      "complexity": 3,
+      "length": 1,
+      "line": 616
+    },
+    "shared/integrations/p2-ai-integration.js::localReply": {
+      "complexity": 14,
+      "length": 19,
+      "line": 628
+    },
+    "shared/kg-text.js::tokenize": {
+      "complexity": 2,
+      "length": 1,
+      "line": 20
+    },
+    "shared/kg-text.js::textRank": {
+      "complexity": 25,
+      "length": 41,
+      "line": 25
+    },
+    "shared/kg-text.js::link": {
+      "complexity": 2,
+      "length": 1,
+      "line": 33
+    },
+    "shared/kg-text.js::pmi": {
+      "complexity": 5,
+      "length": 1,
+      "line": 66
+    },
+    "shared/kg-text.js::dependencyEdges": {
+      "complexity": 9,
+      "length": 19,
+      "line": 67
+    },
+    "shared/kg-text.js::kgValidTitle": {
+      "complexity": 13,
+      "length": 16,
+      "line": 94
+    },
+    "shared/kg-text.js::kgChunkChapters": {
+      "complexity": 12,
+      "length": 23,
+      "line": 111
+    },
+    "shared/kg-text.js::kgCn2Num": {
+      "complexity": 9,
+      "length": 12,
+      "line": 135
+    },
+    "shared/kg-text.js::extractOutlineV2": {
+      "complexity": 63,
+      "length": 107,
+      "line": 147
+    },
+    "shared/kg-text.js::add": {
+      "complexity": 7,
+      "length": 9,
+      "line": 210
+    },
+    "shared/kg-text.js::extractTermsWeighted": {
+      "complexity": 26,
+      "length": 36,
+      "line": 254
+    },
+    "shared/learn-report.js::dayStart": {
+      "complexity": 1,
+      "length": 1,
+      "line": 17
+    },
+    "shared/learn-report.js::fmt": {
+      "complexity": 1,
+      "length": 5,
+      "line": 18
+    },
+    "shared/learn-report.js::p": {
+      "complexity": 1,
+      "length": 1,
+      "line": 20
+    },
+    "shared/learn-report.js::weekly": {
+      "complexity": 14,
+      "length": 30,
+      "line": 31
+    },
+    "shared/notify.js::dndProvider": {
+      "complexity": 1,
+      "length": 1,
+      "line": 33
+    },
+    "shared/notify.js::hasDOM": {
+      "complexity": 3,
+      "length": 3,
+      "line": 36
+    },
+    "shared/notify.js::ensureContainer": {
+      "complexity": 2,
+      "length": 9,
+      "line": 40
+    },
+    "shared/notify.js::beep": {
+      "complexity": 6,
+      "length": 17,
+      "line": 51
+    },
+    "shared/notify.js::renderCard": {
+      "complexity": 6,
+      "length": 20,
+      "line": 69
+    },
+    "shared/notify.js::pump": {
+      "complexity": 6,
+      "length": 12,
+      "line": 90
+    },
+    "shared/notify.js::dismiss": {
+      "complexity": 7,
+      "length": 7,
+      "line": 103
+    },
+    "shared/notify.js::push": {
+      "complexity": 14,
+      "length": 21,
+      "line": 117
+    },
+    "shared/notify.js::mount": {
+      "complexity": 3,
+      "length": 6,
+      "line": 140
+    },
+    "shared/notify.js::setDndProvider": {
+      "complexity": 1,
+      "length": 1,
+      "line": 147
+    },
+    "shared/notify.js::fn": {
+      "complexity": 1,
+      "length": 1,
+      "line": 147
+    },
+    "shared/notify.js::_reset": {
+      "complexity": 4,
+      "length": 6,
+      "line": 150
+    },
+    "shared/notify.js::_state": {
+      "complexity": 1,
+      "length": 1,
+      "line": 162
+    },
+    "shared/plan-ics.js::pad": {
+      "complexity": 1,
+      "length": 1,
+      "line": 25
+    },
+    "shared/plan-ics.js::escText": {
+      "complexity": 1,
+      "length": 7,
+      "line": 28
+    },
+    "shared/plan-ics.js::fold": {
+      "complexity": 3,
+      "length": 13,
+      "line": 37
+    },
+    "shared/plan-ics.js::encodeLen": {
+      "complexity": 4,
+      "length": 7,
+      "line": 52
+    },
+    "shared/plan-ics.js::parseDate": {
+      "complexity": 3,
+      "length": 5,
+      "line": 61
+    },
+    "shared/plan-ics.js::localStamp": {
+      "complexity": 2,
+      "length": 7,
+      "line": 68
+    },
+    "shared/plan-ics.js::utcStamp": {
+      "complexity": 1,
+      "length": 5,
+      "line": 76
+    },
+    "shared/plan-ics.js::build": {
+      "complexity": 14,
+      "length": 42,
+      "line": 88
+    },
+    "shared/plan-ics.js::download": {
+      "complexity": 15,
+      "length": 28,
+      "line": 136
+    },
+    "shared/plan-runtime.js::applyOverrides": {
+      "complexity": 11,
+      "length": 11,
+      "line": 28
+    },
+    "shared/plan-runtime.js::overrideAt": {
+      "complexity": 1,
+      "length": 1,
+      "line": 40
+    },
+    "shared/plan-runtime.js::markDone": {
+      "complexity": 6,
+      "length": 10,
+      "line": 46
+    },
+    "shared/plan-runtime.js::computeSnapshot": {
+      "complexity": 36,
+      "length": 56,
+      "line": 62
+    },
+    "shared/plan-runtime.js::diffSnapshots": {
+      "complexity": 6,
+      "length": 11,
+      "line": 120
+    },
+    "shared/plan-runtime.js::evaluateAutomations": {
+      "complexity": 10,
+      "length": 22,
+      "line": 136
+    },
+    "shared/plan-scheduler.js::goldenScore": {
+      "complexity": 4,
+      "length": 6,
+      "line": 20
+    },
+    "shared/plan-scheduler.js::checkPlanK": {
+      "complexity": 39,
+      "length": 41,
+      "line": 31
+    },
+    "shared/plan-scheduler.js::moveNode": {
+      "complexity": 18,
+      "length": 40,
+      "line": 73
+    },
+    "shared/plan-scheduler.js::fixK2": {
+      "complexity": 17,
+      "length": 22,
+      "line": 114
+    },
+    "shared/plan-scheduler.js::schedule": {
+      "complexity": 54,
+      "length": 106,
+      "line": 141
+    },
+    "shared/plan-scheduler.js::bin": {
+      "complexity": 2,
+      "length": 1,
+      "line": 157
+    },
+    "shared/plan-scheduler.js::canPlace": {
+      "complexity": 4,
+      "length": 7,
+      "line": 158
+    },
+    "shared/plan-scheduler.js::place": {
+      "complexity": 1,
+      "length": 1,
+      "line": 165
+    },
+    "shared/plan-scheduler.js::findDay": {
+      "complexity": 3,
+      "length": 4,
+      "line": 166
+    },
+    "shared/plan-scheduler.js::saleHint": {
+      "complexity": 8,
+      "length": 8,
+      "line": 249
+    },
+    "shared/plan-scheduler.js::reliefDays": {
+      "complexity": 15,
+      "length": 33,
+      "line": 259
+    },
+    "shared/question-exposure.js::ensure": {
+      "complexity": 9,
+      "length": 9,
+      "line": 35
+    },
+    "shared/question-exposure.js::record": {
+      "complexity": 4,
+      "length": 9,
+      "line": 46
+    },
+    "shared/question-exposure.js::prune": {
+      "complexity": 3,
+      "length": 7,
+      "line": 57
+    },
+    "shared/question-exposure.js::weightOf": {
+      "complexity": 2,
+      "length": 3,
+      "line": 66
+    },
+    "shared/question-exposure.js::pick": {
+      "complexity": 10,
+      "length": 28,
+      "line": 77
+    },
+    "shared/question-exposure.js::idOf": {
+      "complexity": 2,
+      "length": 1,
+      "line": 81
+    },
+    "shared/safe-dom.js::esc": {
+      "complexity": 1,
+      "length": 4,
+      "line": 35
+    },
+    "shared/safe-dom.js::safeRich": {
+      "complexity": 3,
+      "length": 15,
+      "line": 46
+    },
+    "shared/safe-dom.js::setText": {
+      "complexity": 2,
+      "length": 4,
+      "line": 63
+    },
+    "shared/safe-dom.js::setHTML": {
+      "complexity": 2,
+      "length": 4,
+      "line": 69
+    },
+    "shared/safe-dom.js::rich": {
+      "complexity": 1,
+      "length": 1,
+      "line": 75
+    },
+    "shared/safe-dom.js::sanitizeUrl": {
+      "complexity": 3,
+      "length": 6,
+      "line": 78
+    },
+    "shared/sample-book.js::book": {
+      "complexity": 4,
+      "length": 168,
+      "line": 15
+    },
+    "shared/store.js::withDefaults": {
+      "complexity": 9,
+      "length": 10,
+      "line": 61
+    },
+    "shared/store.js::pick": {
+      "complexity": 3,
+      "length": 8,
+      "line": 87
+    },
+    "shared/store.js::merge": {
+      "complexity": 6,
+      "length": 9,
+      "line": 97
+    },
+    "shared/store.js::read": {
+      "complexity": 8,
+      "length": 15,
+      "line": 110
+    },
+    "shared/store.js::write": {
+      "complexity": 5,
+      "length": 20,
+      "line": 133
+    },
+    "shared/store.js::clear": {
+      "complexity": 2,
+      "length": 7,
+      "line": 155
+    },
+    "shared/store.js::backup": {
+      "complexity": 12,
+      "length": 23,
+      "line": 165
+    },
+    "shared/store.js::dropBackups": {
+      "complexity": 7,
+      "length": 12,
+      "line": 190
+    },
+    "shared/store.js::readSchema": {
+      "complexity": 5,
+      "length": 9,
+      "line": 204
+    },
+    "shared/store.js::writeSchema": {
+      "complexity": 2,
+      "length": 3,
+      "line": 214
+    },
+    "shared/store.js::ensureSchema": {
+      "complexity": 5,
+      "length": 6,
+      "line": 225
+    },
+    "shared/store.js::repairIfCorrupt": {
+      "complexity": 9,
+      "length": 18,
+      "line": 233
+    },
+    "shared/store.js::estimate": {
+      "complexity": 10,
+      "length": 11,
+      "line": 253
+    },
+    "shared/stream-ui.js::createTypewriter": {
+      "complexity": 19,
+      "length": 53,
+      "line": 26
+    },
+    "shared/stream-ui.js::paint": {
+      "complexity": 1,
+      "length": 3,
+      "line": 38
+    },
+    "shared/stream-ui.js::tick": {
+      "complexity": 6,
+      "length": 15,
+      "line": 41
+    },
+    "shared/stream-ui.js::schedule": {
+      "complexity": 5,
+      "length": 9,
+      "line": 56
+    },
+    "shared/stream-ui.js::push": {
+      "complexity": 1,
+      "length": 1,
+      "line": 66
+    },
+    "shared/stream-ui.js::thinking": {
+      "complexity": 2,
+      "length": 1,
+      "line": 67
+    },
+    "shared/stream-ui.js::finish": {
+      "complexity": 4,
+      "length": 8,
+      "line": 68
+    },
+    "shared/stream-ui.js::text": {
+      "complexity": 1,
+      "length": 1,
+      "line": 76
+    },
+    "shared/stream-ui.js::splitThink": {
+      "complexity": 8,
+      "length": 18,
+      "line": 84
+    },
+    "shared/stream-ui.js::stripThink": {
+      "complexity": 1,
+      "length": 7,
+      "line": 104
+    },
+    "shared/updater.js::compareVersions": {
+      "complexity": 5,
+      "length": 17,
+      "line": 31
+    },
+    "shared/updater.js::segs": {
+      "complexity": 3,
+      "length": 10,
+      "line": 32
+    },
+    "shared/updater.js::parseLatest": {
+      "complexity": 6,
+      "length": 12,
+      "line": 54
+    },
+    "shared/updater.js::pickAsset": {
+      "complexity": 6,
+      "length": 7,
+      "line": 68
+    },
+    "shared/updater.js::check": {
+      "complexity": 11,
+      "length": 25,
+      "line": 82
+    },
+    "shared/view-history.js::indexOf": {
+      "complexity": 2,
+      "length": 3,
+      "line": 30
+    },
+    "shared/view-history.js::dir": {
+      "complexity": 4,
+      "length": 5,
+      "line": 35
+    },
+    "shared/view-history.js::safeState": {
+      "complexity": 2,
+      "length": 7,
+      "line": 41
+    },
+    "shared/view-history.js::push": {
+      "complexity": 6,
+      "length": 16,
+      "line": 50
+    },
+    "shared/view-history.js::replace": {
+      "complexity": 5,
+      "length": 13,
+      "line": 68
+    },
+    "shared/view-history.js::install": {
+      "complexity": 11,
+      "length": 27,
+      "line": 88
+    },
+    "shared/view-history.js::current": {
+      "complexity": 1,
+      "length": 3,
+      "line": 121
+    },
+    "shared/view-history.js::enabled": {
+      "complexity": 1,
+      "length": 3,
+      "line": 124
+    }
+  }
+}

@@ -286,8 +286,15 @@ public sealed class MainForm : Form
 internal static class Program
 {
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
+        // 本地 MCP（stdio）：AstralPath.Desktop.exe --mcp 由 AI 客户端拉起；不建窗口、不启动本地 API。
+        if (args.Any(a => string.Equals(a, "--mcp", StringComparison.OrdinalIgnoreCase)))
+        {
+            Environment.ExitCode = AstralPath.Mcp.McpStdioHost.Run();
+            return;
+        }
+
         ApplicationConfiguration.Initialize();
         Application.Run(new MainForm());
     }

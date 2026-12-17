@@ -31,6 +31,8 @@
 |---|---|---|
 | `src/AstralPath.Core` | 纯函数域逻辑：公式 / 图 / OCR / 画像 / 销账 / 计划 / 智能体 | 不碰 DOM、不碰 IO；行为由金样（1e-6）锁定 |
 | `src/AstralPath.Api`、`Api.Core` | ASP.NET Core（Web 与 Windows 共用） | — |
+| `src/AstralPath.Api.Core/Jobs` | 作业系统（JobRunner / FileJobStore / OcrMaterialJobHandler） | 命名空间 `AstralPath.Api.Jobs`（别用 `AstralPath.Api.Core.*`，会遮蔽 `AstralPath.Core`）；门禁 `scripts/verify_jobs.py` |
+| `src/AstralPath.Mcp` | 本地 MCP 服务器（stdio，`--mcp` 启动） | 只读 8 工具 + 变更 2 工具（需 consent_token）；无 set_cleared、不出网、调用写审计 |
 | `src/AstralPath.Desktop`、`Monolith` | Windows 壳（WebView2） | 壳只做宿主：窗口 / 托盘 / OCR 桥，业务逻辑不进壳 |
 | `src/AstralPath.Native` | Android 壳（Kotlin + WebView） | 同上 |
 | `src/AstralPath.Shared` | Avalonia 视图层（Desktop.Tests 覆盖） | — |
@@ -123,6 +125,11 @@ python scripts/build-single.py                    # 重建 17MB 单文件产物�
 | 公式真源（C#） | `src/AstralPath.Core/` | 与 `shared/core.js` 双端对拍 |
 | 分层契约 | `scripts/verify_architecture.py` | Core 纯净 / API 不下探宿主 / 壳不做业务 |
 | 威胁模型 | `THREAT_MODEL.md` | 覆盖状态 + 证据路径 + 日期化变更记录 |
+| 不可信内容边界 | `shared/untrusted.js` | 教材 / OCR 文本进 LLM 载荷前 `wrap()` 套 `<<<UNTRUSTED:…>>>`；system 拼 `GUARD_RULE`；叙事用 `hasInjection` 做引用闸（威胁模型 T24，红队 RT-06） |
+| 作业系统 | `src/AstralPath.Api.Core/Jobs/JobRunner.cs`、`Controllers/JobsController.cs` | `POST /v1/jobs`、`GET /v1/jobs/{id}`、`GET /v1/jobs/{id}/events`（SSE）、cancel / resume；检查点续跑；落盘 `<数据目录>/jobs` |
+| 本地 MCP 工具目录 | `src/AstralPath.Mcp/McpToolCatalog.cs`、`McpConsent.cs` | 10 工具固定清单 + consent_token 校验 + 审计日志（T25/T26） |
+| 复杂度棘轮 | `scripts/code_metrics.py`、`eval/code-metrics-baseline.json` | 只许降不许涨；`scripts/verify_complexity_budget.py` 门禁 |
+| 四端能力矩阵 | `docs/capability-matrix.md`、`scripts/verify_capability_matrix.py` | 能力 × 四端（Web / Windows / Android / 鸿蒙）证据路径对拍 |
 | 检查更新（Web/金样） | `shared/updater.js`、`scripts/updater_runner.js` | 更新源默认 GitHub Release；Web 只检查+跳转，纯函数金样 UP-01…UP-10 |
 | 更新器（Windows 壳） | `src/AstralPath.Monolith/UpdateService.cs`、`src/AstralPath.Core/Updates/UpdateComparer.cs` | 应用内下载 Setup 并核验 checksums.sha256 后经确认安装；版本比较纯函数在 Core |
 | 一键门禁 | `scripts/verify_all.ps1` | 本地与 CI 同款；新门禁必须在此登记 |

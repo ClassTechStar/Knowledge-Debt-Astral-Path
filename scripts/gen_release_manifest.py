@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """发布清单生成器（威胁模型 T19：发布包被替换后无校验）。
 
-产出 release/ 下两份文件：
+产出 release/ 下三份文件：
   checksums.sha256   标准 sha256sum 格式（sha256sum -c 可直接验）
   manifest.json      结构化清单：版本 / 时间 / 每个产物的大小与 sha256 / 签名态
+  RELEASE_NOTES.md   从 CHANGELOG.md 的「## 未发布」小节生成的发布说明（四要素缺失即报错）
 
 签名分层（诚实标注，不夸大）：
   - 哈希清单：防「单个产物被替换」——替换后 sha256 对不上
@@ -28,7 +29,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # 发布产物白名单：只认安装包/压缩包/可执行发布物，不含脚本与说明文档
 ARTIFACT_RE = re.compile(r"\.(exe|apk|zip|msi|dmg|AppImage|hap)$", re.I)
 SKIP_NAMES = {"checksums.sha256", "manifest.json", "manifest.sig"}
-
+CHANGELOG = ROOT / "CHANGELOG.md"
+# 发布说明四要素（docs/release-notes-template.md）：缺一不可
+NOTES_SECTIONS = ("新增", "修复", "已知问题", "升级注意")
 
 def sha256_of(path: Path) -> str:
     h = hashlib.sha256()
@@ -59,6 +62,29 @@ def collect(out: Path):
             "sha256": sha256_of(p),
         })
     return items
+
+
+def unreleased_section() -> str:
+    """取 CHANGELOG.md 的「## 未发布」小节正文；没有则返回空串。"""
+    if not CHANGELOG.exists():
+        return ""
+    text = CHANGELOG.read_text(encoding="utf-8")
+    m = re.search(r"^## 未发布\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return m.group(1).strip() if m else ""
+
+
+def write_release_notes(out: Path, version: str) -> list:
+    """把 CHANGELOG「未发布」写成 release/RELEASE_NOTES.md；返回缺失的四要素列表。"""
+    body = unreleased_section()
+    missing = [s for s in NOTES_SECTIONS if not re.search(r"^###\s*" + re.escape(s), body, re.M)]
+    notes = (
+        f"# 知债：星穹学途 v{version} 发布说明\n\n"
+        "> 本文件由 scripts/gen_release_manifest.py 从 CHANGELOG.md「未发布」小节生成；"
+        "发布后请把该小节归档为版本号。\n\n"
+        f"{body}\n"
+    )
+    (out / "RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
+    return missing
 
 
 def main():
@@ -107,6 +133,12 @@ def main():
                                        encoding="utf-8")
     lines = [f"{it['sha256']}  {it['name']}" for it in items]
     (out / "checksums.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    missing_sections = write_release_notes(out, version)
+    if missing_sections:
+        print(f"FAILED：CHANGELOG.md「未发布」缺少发布说明四要素：{missing_sections}")
+        return 1
+    print("发布说明已生成：release/RELEASE_NOTES.md（来自 CHANGELOG.md「未发布」）")
 
     print(f"发布清单已生成：{len(items)} 个产物，版本 {version}")
     for it in items:

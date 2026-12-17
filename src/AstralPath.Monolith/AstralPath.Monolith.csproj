@@ -23,6 +23,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AstralPath.Infrastructure\AstralPath.Infrastructure.csproj" />
+    <ProjectReference Include="..\AstralPath.Mcp\AstralPath.Mcp.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="Resources\index.html" CopyToOutputDirectory="PreserveNewest" />

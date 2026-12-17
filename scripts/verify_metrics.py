@@ -25,6 +25,7 @@ PROJECTS = [
     ("Desktop", "tests-Desktop"),
     ("Api", "tests-Api"),
     ("Eval", "tests-Eval"),
+    ("Mcp", "tests-Mcp"),
 ]
 
 FACT_RE = re.compile(r"\[(?:Avalonia)?Fact\]")

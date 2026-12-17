@@ -66,6 +66,21 @@ def main():
     else:
         print(f"  OK  OCR 引擎版本       当前态与 vendor 一致（{'/'.join(sorted(vendor_ver)) or '未标注'}）")
 
+    # ④ 更新日志四要素：CHANGELOG「## 未发布」必须含 新增/修复/已知问题/升级注意
+    #    （gen_release_manifest.py 依赖它生成 release/RELEASE_NOTES.md，缺则发布失败）
+    changelog = read("CHANGELOG.md")
+    if not changelog:
+        problems.append("缺 CHANGELOG.md（发布说明草稿源，模板见 docs/release-notes-template.md）")
+    else:
+        m = re.search(r"^## 未发布\s*$(.*?)(?=^## |\Z)", changelog, re.M | re.S)
+        body = m.group(1) if m else ""
+        need = ("新增", "修复", "已知问题", "升级注意")
+        miss = [s for s in need if not re.search(r"^###\s*" + re.escape(s), body, re.M)]
+        if miss:
+            problems.append(f"CHANGELOG「未发布」缺四要素：{miss}")
+        else:
+            print("  OK  更新日志           「未发布」四要素齐全")
+
     print()
     if problems:
         print(f"文档一致性 FAILED：{len(problems)} 项（修文档，不要改代码迁就文档）")

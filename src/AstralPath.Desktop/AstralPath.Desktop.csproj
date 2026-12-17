@@ -25,6 +25,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AstralPath.Mcp\AstralPath.Mcp.csproj" />
+  </ItemGroup>
 
   <!-- WebView2 的 buildTransitive targets 在 net5+ 无条件引用 WPF 程序集
        （见包内 build/Common.targets 第 131 行），即使项目只用 WinForms。

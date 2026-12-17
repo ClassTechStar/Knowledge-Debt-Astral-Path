@@ -26,7 +26,7 @@ TESTS = ROOT / "tests"
 problems = []
 
 # 允许的项目域，与 AstralPath.slnx 当前声明一致
-ALLOWED = {"Core", "Api", "Desktop", "Persistence", "Eval"}
+ALLOWED = {"Core", "Api", "Desktop", "Persistence", "Eval", "Mcp"}
 # 关键词 → 应属域（只列明确的，避免误报）
 # 只保留"明确只属于一个域"的关键词；graph/ocr/api 这类多域共有词不列，
 # 否则 GraphLayoutTests（Desktop 布局）、OcrHostTests（Desktop 宿主桥）会被误报

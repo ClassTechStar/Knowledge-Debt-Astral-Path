@@ -25,8 +25,16 @@ internal static class Program
     internal static bool ClearCacheOnBoot;
 
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
+        // 本地 MCP（stdio）：AstralPath.Monolith.exe --mcp 由 AI 客户端拉起。
+        // 不建窗口、不监听端口、不出网；stdout 只输出 JSON-RPC 报文。
+        if (args.Any(a => string.Equals(a, "--mcp", StringComparison.OrdinalIgnoreCase)))
+        {
+            Environment.ExitCode = AstralPath.Mcp.McpStdioHost.Run();
+            return;
+        }
+
         ApplicationConfiguration.Initialize();
         Application.ThreadException += (_, e) => BumpFailCount(e.Exception, "ThreadException");
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
