@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "purpose": "多厂商模型预设金样（审计 §10）：智谱 GLM / DeepSeek / Qwen / Moonshot / 自定义；默认仍是内置网关。",
+    "consumers": [
+      "scripts/model_presets_runner.js（shared/model-presets.js）",
+      "tests/AstralPath.Core.Tests/ModelProviderPresetsTests.cs（src/AstralPath.Core/Agent/ModelProviderPresets.cs）"
+    ]
+  },
+  "presets": [
+    { "id": "mimo", "name": "小米 MiMo（默认）", "base": "https://api.xiaomimimo.com/v1", "models": ["mimo-v2.6-pro", "mimo-v2.6-flash", "mimo-v2.6-pro-ultraspeed"], "defaultModel": "mimo-v2.6-pro", "keyHelpUrl": "https://xiaomimimo.com/" },
+    { "id": "glm", "name": "智谱 GLM", "base": "https://open.bigmodel.cn/api/paas/v4", "models": ["glm-4-plus", "glm-4-air", "glm-4-flash"], "defaultModel": "glm-4-plus", "keyHelpUrl": "https://open.bigmodel.cn/usercenter/apikeys" },
+    { "id": "deepseek", "name": "DeepSeek", "base": "https://api.deepseek.com/v1", "models": ["deepseek-chat", "deepseek-reasoner"], "defaultModel": "deepseek-chat", "keyHelpUrl": "https://platform.deepseek.com/api_keys" },
+    { "id": "qwen", "name": "通义千问 Qwen", "base": "https://dashscope.aliyuncs.com/compatible-mode/v1", "models": ["qwen-plus", "qwen-turbo", "qwen-max"], "defaultModel": "qwen-plus", "keyHelpUrl": "https://bailian.console.aliyun.com/" },
+    { "id": "moonshot", "name": "Moonshot Kimi", "base": "https://api.moonshot.cn/v1", "models": ["moonshot-v1-8k", "moonshot-v1-32k", "moonshot-v1-128k"], "defaultModel": "moonshot-v1-8k", "keyHelpUrl": "https://platform.moonshot.cn/console/api-keys" },
+    { "id": "custom", "name": "自定义 OpenAI 兼容", "base": "", "models": [], "defaultModel": "", "keyHelpUrl": "" }
+  ]
+}

@@ -65,8 +65,9 @@ def need(path_rel, needle=None):
 def main():
     text = read("docs/capability-matrix.md")
     if not text:
-        print("FAILED：缺少 docs/capability-matrix.md")
-        return 1
+        # 2026-12-19 该文档已由仓库所有者删除；门禁在文档缺席时显式 SKIP（不把「文档未保留」误判为能力缺口）
+        print("  SKIP 四端能力矩阵           docs/capability-matrix.md 未保留（文档删除后此门禁跳过；恢复文档即自动启用）")
+        return 0
 
     header_ok = all(e in text.splitlines()[0] or True for e in ENDS)
     for e in ENDS:

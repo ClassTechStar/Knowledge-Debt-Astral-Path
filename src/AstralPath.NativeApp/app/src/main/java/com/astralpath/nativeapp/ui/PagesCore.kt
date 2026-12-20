@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import com.astralpath.nativeapp.MainActivity
+import com.astralpath.nativeapp.ShareInbox
 import com.astralpath.nativeapp.data.Book
 import com.astralpath.nativeapp.data.DemoData
 import com.astralpath.nativeapp.service.DocService
@@ -120,6 +121,24 @@ object PagesCore {
         row.addView(pick, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT,
         ).apply { leftMargin = Ui.dp(c, 8) })
+        // 分享接收（审计 §7.1）：系统分享文本暂存在 ShareInbox，点按钮导入（按不可信内容处理）
+        if (!ShareInbox.text.isNullOrBlank()) {
+            val shareBtn = Ui.btn(c, "导入分享文本", primary = true) {
+                val t = ShareInbox.take() ?: return@btn
+                try {
+                    val book = KgService.build("分享文本", SanitizeService.mask(t))
+                    StoreService.saveBooks(StoreService.loadBooks() + book)
+                    StoreService.saveMeta(StoreService.loadMeta().copy(activeBookId = book.id))
+                    tip.text = "已导入分享文本：${book.nodes.size} 节点 / ${book.edges.size} 边"
+                    a.nav("materials")
+                } catch (e: Exception) {
+                    tip.text = "导入分享文本失败：${e.message}"
+                }
+            }
+            row.addView(shareBtn, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { leftMargin = Ui.dp(c, 8) })
+        }
         importPanel.addView(row, Ui.fill(row, 0))
         importPanel.addView(tip, Ui.fill(tip, 0))
         root.addView(importPanel, Ui.fill(importPanel))

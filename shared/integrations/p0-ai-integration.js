@@ -221,6 +221,9 @@
     },
     clear: function () { _cfg = null; _cfgLoaded = false; try { localStorage.removeItem(MIMO_LS); } catch (e) {} }
   };
+  // 供 shared/ 其它模块经 integrations 层调用补全（走唯一出口与出口守卫；
+  // verify_cloud_consent 门禁禁止 integrations 之外直接调 M.complete / __AP_MIMO__.complete）
+  window.__AP_AI_COMPLETE__ = function (messages, opts) { return complete(messages, opts); };
 
   // 5. AI 出题链路（源 aiGenQuestion L4401-4490 + loadQuiz/paintQuiz）──
   var QUIZ_LEVELS = ["概念理解", "因果分析", "对比辨析", "应用场景", "错误辨析"];

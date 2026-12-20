@@ -54,7 +54,11 @@
     plan: null, sale: {}, day: 1, logs: [], chat: null, planMeta: null,
     debtExplain: {}, papers: [], userName: null, userTag: true,
     chatLog: [], kgMode: "slim", onboard: false, planOverrides: [],
-    dnd: false, autoCheck: true, autoLast: {}, exposure: {}
+    dnd: false, autoCheck: true, autoLast: {}, exposure: {},
+    // 深度优化（duoduo 映射）：激励 / 练习轨 / 候选题 / 显示偏好
+    dailyGoalMin: 20, checkins: {}, mode: "plan", challenge: null,
+    practiceLogs: [], candidates: [], streakShields: {}, celebrate: true,
+    senior: false, planView: "list", scenario: "standard", aiJudgeFill: false
   };
 
   /** 按 DEFAULTS 做并集合并：已有值优先，undefined 不污染默认值。 */
@@ -74,9 +78,9 @@
   // 每个分片「拥有」的状态键；未登记的键一律归 meta（保证新增字段不丢）
   var OWNER = {
     books: ["books"],
-    answers: ["mastery", "logs", "debtExplain", "exposure"],
-    plan: ["plan", "sale"],
-    papers: ["papers"],
+    answers: ["mastery", "logs", "debtExplain", "exposure", "checkins", "practiceLogs", "streakShields"],
+    plan: ["plan", "sale", "challenge"],
+    papers: ["papers", "candidates"],
   };
   var PART_OF = {};
   Object.keys(OWNER).forEach(function (p) {

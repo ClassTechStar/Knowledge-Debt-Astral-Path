@@ -1,10 +1,19 @@
 # -*- coding: utf-8 -*-
-"""题库校验（P3 交付物补位：verify_all 一直挂着的 SKIP 从此关掉）。
+"""题库校验（schema v2：六类题型，P3 交付物补位）。
 对题库 JSON 数组断言：
   ① 规模：题数 ≥ --min（销账要求累计 ≥3 次作答，题库太小会反复曝光同一题）；
   ② 结构：id 唯一、kp_id/stem 非空、difficulty ∈ {1,2,3}；
-  ③ 判分：choice 题 options ≥2 且 correct_index 落在选项内（判分红线不能靠运气）；
-  ④ 可溯源：source 与 why 非空。
+  ③ 题型：answer_kind 必须在 schema 枚举内（choice | multiple_choice | true_false |
+     fill_blank | matching | ordering），每类至少 min_per_kind 题（默认 3）；
+  ④ 判分结构（判分红线不能靠运气）：
+     choice          options ≥2 且 correct_index 落在选项内
+     multiple_choice options ≥2 且 correct 为 ≥2 个互异合法下标
+     true_false      correct 为布尔
+     fill_blank      answers 为非空字符串数组
+     matching        pairs 为非空 [左, 右] 数组，左右各自不重复
+     ordering        items 为 ≥2 个互异非空字符串
+  ⑤ 可溯源：source 与 why 非空；
+  ⑥ 只认已审核题：status / _pending 标记为 pending 的条目不得留在题库。
 用法：python scripts/verify_bank.py <question_bank.json> [--min 100]
 退出码：0 = 全绿；1 = 有缺口
 """
@@ -12,6 +21,70 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+
+SCHEMA_FILE = Path(__file__).resolve().parent.parent / "eval" / "question_bank.schema.json"
+DEFAULT_KINDS = ["choice", "multiple_choice", "true_false", "fill_blank", "matching", "ordering"]
+DEFAULT_MIN_PER_KIND = 3
+
+
+def load_schema():
+    if SCHEMA_FILE.exists():
+        try:
+            s = json.loads(SCHEMA_FILE.read_text(encoding="utf-8"))
+            kinds = s.get("answer_kinds") or DEFAULT_KINDS
+            return kinds, int(s.get("min_per_kind", DEFAULT_MIN_PER_KIND)), int(s.get("schema", 2))
+        except Exception as e:  # noqa: BLE001
+            print(f"[BANK] schema 文件损坏：{e}")
+            return DEFAULT_KINDS, DEFAULT_MIN_PER_KIND, 2
+    return DEFAULT_KINDS, DEFAULT_MIN_PER_KIND, 1
+
+
+def check_kind(q, tag, problems):
+    """按题型校验判分结构；返回该题的 answer_kind。"""
+    kind = q.get("answer_kind") or "choice"
+    opts = q.get("options") or []
+    if kind == "choice":
+        ci = q.get("correct_index")
+        if len(opts) < 2:
+            problems.append(f"{tag} 选项不足 2 个")
+        if not isinstance(ci, int) or not (0 <= ci < len(opts)):
+            problems.append(f"{tag} correct_index 越界：{ci}（选项 {len(opts)} 个）")
+    elif kind == "multiple_choice":
+        cor = q.get("correct")
+        if len(opts) < 2:
+            problems.append(f"{tag} 选项不足 2 个")
+        if (not isinstance(cor, list) or len(cor) < 2 or len(set(cor)) != len(cor)
+                or any(not isinstance(i, int) or not (0 <= i < len(opts)) for i in cor)):
+            problems.append(f"{tag} multiple_choice 的 correct 须为 ≥2 个互异合法下标：{cor}")
+    elif kind == "true_false":
+        if not isinstance(q.get("correct"), bool):
+            problems.append(f"{tag} true_false 的 correct 须为布尔")
+    elif kind == "fill_blank":
+        ans = q.get("answers")
+        if not isinstance(ans, list) or not ans or any(not str(a).strip() for a in ans):
+            problems.append(f"{tag} fill_blank 缺非空 answers 数组")
+    elif kind == "matching":
+        pairs = q.get("pairs")
+        if not isinstance(pairs, list) or not pairs:
+            problems.append(f"{tag} matching 缺 pairs 数组")
+        else:
+            lefts, rights = [], []
+            for p in pairs:
+                if not isinstance(p, list) or len(p) != 2 or not str(p[0]).strip() or not str(p[1]).strip():
+                    problems.append(f"{tag} matching 的 pairs 项须为 [左, 右] 非空：{p}")
+                    continue
+                lefts.append(str(p[0]).strip())
+                rights.append(str(p[1]).strip())
+            if len(set(lefts)) != len(lefts):
+                problems.append(f"{tag} matching 左侧重复")
+            if len(set(rights)) != len(rights):
+                problems.append(f"{tag} matching 右侧重复")
+    elif kind == "ordering":
+        items = q.get("items")
+        if (not isinstance(items, list) or len(items) < 2
+                or any(not str(x).strip() for x in items) or len(set(items)) != len(items)):
+            problems.append(f"{tag} ordering 的 items 须为 ≥2 个互异非空字符串")
+    return kind
 
 
 def main() -> int:
@@ -35,6 +108,7 @@ def main() -> int:
         print("[BANK] 题库应为 JSON 数组")
         return 1
 
+    kinds_allowed, min_per_kind, schema_ver = load_schema()
     problems = []
     if len(qs) < min_count:
         problems.append(f"题量不足：{len(qs)} < {min_count}")
@@ -42,6 +116,7 @@ def main() -> int:
     ids = set()
     kps = Counter()
     diffs = Counter()
+    kinds = Counter()
     for i, q in enumerate(qs):
         tag = q.get("id") or f"#{i}"
         qid = q.get("id")
@@ -61,15 +136,19 @@ def main() -> int:
             problems.append(f"{tag} difficulty 非法：{d}")
         else:
             diffs[d] += 1
-        if q.get("answer_kind") == "choice":
-            opts = q.get("options") or []
-            ci = q.get("correct_index")
-            if len(opts) < 2:
-                problems.append(f"{tag} 选项不足 2 个")
-            if not isinstance(ci, int) or not (0 <= ci < len(opts)):
-                problems.append(f"{tag} correct_index 越界：{ci}（选项 {len(opts)} 个）")
+        kind = q.get("answer_kind") or "choice"
+        if kind not in kinds_allowed:
+            problems.append(f"{tag} answer_kind 非法：{kind}")
+        else:
+            kinds[check_kind(q, tag, problems)] += 1
+        if str(q.get("status") or "accepted") != "accepted" or q.get("_pending"):
+            problems.append(f"{tag} 处于未审核状态（pending 候选不得进入题库）")
         if not str(q.get("source") or "").strip() or not str(q.get("why") or "").strip():
             problems.append(f"{tag} 缺 source/why（不可溯源）")
+
+    for k in kinds_allowed:
+        if kinds[k] < min_per_kind:
+            problems.append(f"题型 {k} 仅 {kinds[k]} 题 < 下限 {min_per_kind}")
 
     if problems:
         print("[BANK]")
@@ -80,10 +159,12 @@ def main() -> int:
         print(f"FAILED: {path.name} 校验未过（{len(problems)} 项）")
         return 1
     per_kp = sorted(kps.values())
+    kind_txt = " / ".join(f"{k}:{kinds[k]}" for k in kinds_allowed)
     print(
-        f"ALL GREEN · {path.name}：{len(qs)} 题 / {len(kps)} 知识点"
+        f"ALL GREEN · {path.name}（schema v{schema_ver}）：{len(qs)} 题 / {len(kps)} 知识点"
         f"（每点 {per_kp[0]}~{per_kp[-1]} 题），难度 "
         + " / ".join(f"{d}:{diffs[d]}" for d in sorted(diffs))
+        + f"，题型 {kind_txt}"
     )
     return 0
 

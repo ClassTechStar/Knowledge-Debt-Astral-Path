@@ -41,12 +41,12 @@
 
 | 产物 | 路径 | 说明 |
 |---|---|---|
-| Web 单体版 | `deploy/monolith-web/index.html` | 727,807 字节，浏览器直接打开，全部功能可用 |
-| 自包含单文件 | `deploy/monolith-web/astralpath-monolith.html` | 33,524,020 字节（LF 规范形式；Windows CRLF 检出约 +13KB），OCR 与 ONNX 运行时全栈内联，零外部资源 |
+| Web 单体版 | `deploy/monolith-web/index.html` | 844,173 字节，浏览器直接打开，全部功能可用 |
+| 自包含单文件 | `deploy/monolith-web/astralpath-monolith.html` | 33,638,034 字节（LF 规范形式；Windows CRLF 检出约 +16KB），OCR 与 ONNX 运行时全栈内联，零外部资源 |
 | Windows 安装包 | `release/AstralPath-Monolith-Setup-2.7.0.exe` | WebView2 壳加载同一份 HTML，本机安装验收通过；二进制只挂 GitHub Release Assets，不进仓库 |
 | Windows 便携版 | `release/AstralPath-Portable-2.7.0/`（及同名 zip） | 免安装解压即用，.NET 10 自包含 |
 | Android APK | `release/AstralPath-Android-2.7.0-Store.apk` | WebView 同构加离线核心，versionCode 37，商店签名 |
-| 题库 | `eval/question_bank.json` | 100 题，覆盖 34 个知识点，难度 1:21 / 2:51 / 3:28 |
+| 题库 | `eval/question_bank.json` | 115 题（schema v2：choice 100 + 多选/判断/填空/匹配/排序各 3），覆盖 34 个知识点，难度 1:26 / 2:61 / 3:28 |
 | 图包 | `graph-packs/astralpath-v2/graph_pack.json` | 34 节点 74 边，先修 50 条加迁移缺口 24 条，无环，涉及三门课 |
 | 教材思维导图 | 不入库（本地保留） | 教材提取物属版权方专有权利，见 `DATA_SOURCES.md`；仓库内置自撰合成样例 `eval/kg-fixtures/` 供门禁与产图包演示 |
 | 工具链 | `tools/*.py` | OCR、章节、构图、思维导图全链路；输入目录用 `ASTRALPATH_PDF_DIR` 指定 |
@@ -99,16 +99,31 @@ dotnet test tests/AstralPath.Eval.Tests -c Release
 
 | 模块 | 做什么 |
 |---|---|
-| 起点 | 总览、快捷入口、资料数与开放债边统计 |
-| 藏书阁 | PDF 与文本本机解析，转章节、关键词并出题；扫描版走离线 OCR |
+| 起点 | 总览、快捷入口、资料数与开放债边统计；计划 / 星穹挑战模式切换；每日目标与学途里程 |
+| 藏书阁 | PDF 与文本本机解析，转章节、关键词并出题；扫描版走离线 OCR；分享文本接收；待审核候选题入口 |
 | 识网 | 知识图谱 DAG（TextRank、PMI、依赖句式），瓶颈与关键路径，分层布局 |
-| 知债 | impact-v2 红边、What-if 模拟、14 天计划（K1 至 K5 合约） |
-| 今日 | 每天不超过 3 项任务，真题、信心 1 至 5、判分 |
-| 智能体 | 意图路由、危机转人工、敏感词脱敏、读真实学情 |
-| 试卷作业 | 拍照、截图、图片粘贴、文件导入，识别后自动结构化并生成知识点层级图谱 |
-| 画像 | Brier 信心校准、风格五轴、k-匿名、opt-out |
+| 知债 | impact-v2 红边、What-if 模拟、14 天计划（K1 至 K5 合约）；列表 / 路径双视图（done / current / open） |
+| 今日 | 每天不超过 3 项任务，真题（六类题型）、信心 1 至 5、确定性判题、即时反馈面板；星穹挑战练习轨 |
+| 智能体 | 意图路由、危机转人工、敏感词脱敏、读真实学情；多厂商模型预设与严格 JSON 出题协议 |
+| 试卷作业 | 拍照、截图、图片粘贴、文件导入，识别后自动结构化并生成知识点层级图谱；一键生成候选题预览 |
+| 画像 | Brier 信心校准、风格五轴、k-匿名、opt-out；打卡月历（满 20 天勋章）与 12 项成就徽章墙 |
 | 教师 | 只读学情视图，需学生授权，含薄弱热点、红边清单与近七日趋势 |
-| 账户 | 登录、consent、数据导出/导入与重置 |
+| 账户 | 登录、consent、数据导出/导入与重置；庆祝动效与长辈模式开关 |
+
+### 4.1 学习循环深度优化（2026-12-20）
+
+- **六类题型**：`choice / multiple_choice / true_false / fill_blank / matching / ordering`（题库 schema v2，115 题）；
+  判题纯函数 `QuestionJudge`（Core + `shared/question-judge.js`）共用 `eval/golden/question-judge.json`，未知题型 fail-closed。
+- **激励**：学途里程（完成分钟 + 任务数，10 分钟 1 格）、每日目标（10–40 分钟）、连续推进 + 断签保护 1 次/月、
+  打卡月历与满 20 天勋章、12 项由现有指标推导的成就；全部只读派生（`shared/selectors.js`），不扣心、不改分数与销账。
+- **星穹挑战（练习轨）**：跨知识点随机 10 题一局，复用曝光降温；记录进 `practiceLogs`（`track=practice`），不进销账公式。
+- **导入体验**：Android/鸿蒙 `ACTION_SEND`/`ACTION_SEND_MULTIPLE` 分享接收（MIME 白名单 `text/plain`/`image/*`/`application/pdf`），
+  分享/拍照文本标 `untrusted_ingest`；AI 出题/拍照出题先进候选题（pending），预览编辑页逐题改/删/重生成，「一键全收」才入库。
+- **多厂商与出题协议**：内置 MiMo / 智谱 GLM / DeepSeek / Qwen / Moonshot / 自定义预设（默认 MiMo），密钥仍走 KeyEnvelope v2 与显式云授权；
+  出题严格 JSON 协议（`shared/question-gen.js` + Core `QuestionGenProtocol`）解析失败返回 `code/message/hint` 且不入库。
+- **UI**：硬底边主按钮令牌（4px 底边 + 50ms 按压）、即时反馈面板、计划路径视图、首页模式 segmented、长辈模式 1.4×、深色主题 token 覆盖。
+- **安全与场景**：填空 AI 辅助判默认关、仅练习轨、结果标「AI 判定」，销账轨与 `SaleStateMachine` 永不读取；
+  场景配置（`shared/scenarios.js`）支持标准 / 考前冲刺 / 课堂 / 通勤 / 家长只读 / 长辈低配，仅组合既有配置、不改公式与销账口径。
 
 ## 5. 核心公式
 
@@ -146,23 +161,23 @@ tests/                    Core 114 · Persistence 8 · Desktop 50 · Api 70 · E
 
 | 套件 | 通过 | 说明 |
 |---|---|---|
-| Core.Tests | <!-- metrics:tests-Core -->137<!-- /metrics:tests-Core -->/137 | score、impact、sale、计划、图谱、走读金样（1e-6）与画像、智能体 v3 回归 |
+| Core.Tests | <!-- metrics:tests-Core -->145<!-- /metrics:tests-Core -->/145 | score、impact、sale、计划、图谱、走读金样（1e-6）与画像、智能体 v3、六类判题与出题协议回归 |
 | Persistence.Tests | <!-- metrics:tests-Persistence -->8<!-- /metrics:tests-Persistence -->/8 | Postgres 与 InMemory 双模式 |
 | Desktop.Tests | <!-- metrics:tests-Desktop -->50<!-- /metrics:tests-Desktop -->/50 | Avalonia 原生 UI 绑定与导航 |
-| Api.Tests | <!-- metrics:tests-Api -->83<!-- /metrics:tests-Api -->/72 | 上传、解析、诊断、计划、agent 与 P0/P1 回归 |
+| Api.Tests | <!-- metrics:tests-Api -->83<!-- /metrics:tests-Api -->/83 | 上传、解析、诊断、计划、agent 与 P0/P1 回归 |
 | Eval.Tests | <!-- metrics:tests-Eval -->10<!-- /metrics:tests-Eval -->/10 | 合成数据回归 + 模拟学习者评测 + 参数标定 |
 | Mcp.Tests | <!-- metrics:tests-Mcp -->25<!-- /metrics:tests-Mcp -->/25 | 本地 MCP 协议、10 工具、同意门与审计日志 |
-| 合计 | <!-- metrics:tests-Total -->313<!-- /metrics:tests-Total -->/277 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
+| 合计 | <!-- metrics:tests-Total -->321<!-- /metrics:tests-Total -->/321 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
 
 表中数字由 `scripts/verify_metrics.py` 从代码与登记表自动对拍（`<!-- metrics:* -->` 标记），漂移即 CI 红。
 
 一键验收：
 
 ```powershell
-pwsh -NoProfile -File scripts\verify_all.ps1     # <!-- metrics:gate-steps -->71<!-- /metrics:gate-steps --> 步 + 2 设备条件步 ALL GREEN
+pwsh -NoProfile -File scripts\verify_all.ps1     # <!-- metrics:gate-steps -->78<!-- /metrics:gate-steps --> 步 + 2 设备条件步 ALL GREEN
 ```
 
-脚本覆盖常量对齐、公式常量生成区（`K` 由 `FormulaConstants.cs` 注入）、意图表六方对拍（<!-- metrics:agent-intents -->26<!-- /metrics:agent-intents --> 意图，危机词 <!-- metrics:crisis-words -->19<!-- /metrics:crisis-words --> 个）、公式跨语言对拍、前端脚本语法、XSS 黄金用例（14 例）、共享内核双跑等价、生成区一致性（9 区）、状态分片黄金用例（10 例）、试卷/教材文本/智能体路由/计划调度黄金用例（29 例）、零空 catch（151 个 .cs 文件）、命名规范扫描、三端 HTML 同源、图谱性能预算、覆盖率阈值与 `dotnet format` / eslint 风格门禁。
+脚本覆盖常量对齐、公式常量生成区（`K` 由 `FormulaConstants.cs` 注入）、意图表六方对拍（<!-- metrics:agent-intents -->26<!-- /metrics:agent-intents --> 意图，危机词 <!-- metrics:crisis-words -->19<!-- /metrics:crisis-words --> 个）、公式跨语言对拍、前端脚本语法、XSS 黄金用例（14 例）、共享内核双跑等价、生成区一致性（39 区）、状态分片黄金用例（10 例）、试卷/教材文本/智能体路由/计划调度黄金用例（29 例）、零空 catch（151 个 .cs 文件）、命名规范扫描、三端 HTML 同源、图谱性能预算、覆盖率阈值与 `dotnet format` / eslint 风格门禁。
 
 持续集成在 `.github/workflows/ci.yml`，每次 push 与 PR 自动跑构建、测试与上述门禁；覆盖率已是硬门禁（行 ≥50% / 分支 ≥40%，低于阈值即红），另有两个独立作业：Android 打包验证与 Playwright 浏览器冒烟。首次启用时 CI 红了三处，均已修复：OcrHost 的 tessdata 兜底路径缺存在性检查、Windows runner 控制台 cp1252 导致中文输出崩溃、生成块比对未归一换行。
 
@@ -219,12 +234,12 @@ AI 是可选增强、默认全本地：发布产物不内置任何密钥，未�
 
 ## 11. 变更记录
 
-每条变更的四要素（默认值 / 迁移影响 / 回滚 / 平台可用性）记在 [CHANGELOG.md](CHANGELOG.md)；下表只保留近三版摘要。
+每条变更的四要素（默认值 / 迁移影响 / 回滚 / 平台可用性）以本表为准（独立 CHANGELOG 文档已随仓库文档精简移除）；下表只保留近三版摘要。
 
-**近三版摘要**（详细见 [CHANGELOG.md](CHANGELOG.md)）
-- 未发布（2026-12-18）：本地 MCP 服务器（10 工具 + 同意门 + 审计 + 不出网）、作业系统 JobRunner（SSE 进度 / 取消 / 断点续跑）、不可信内容边界（威胁模型 T24）、复杂度棘轮、四端能力矩阵、CI 路径过滤 + `run-ci` 标签门控。
+**近三版摘要**
+- 2.7.0（2026-12-20）：学习循环深度优化（六类题型 + 确定性判题、学途里程 / 每日目标 / 月历 / 12 成就、星穹挑战练习轨、计划路径视图、分享接收 + 拍照直入 + 候选题先看再存、多厂商模型预设 + 严格 JSON 出题协议）。
+- 2.7.0（2026-12-18）：本地 MCP 服务器（10 工具 + 同意门 + 审计 + 不出网）、作业系统 JobRunner（SSE 进度 / 取消 / 断点续跑）、不可信内容边界（威胁模型 T24）、复杂度棘轮、CI 路径过滤 + `run-ci` 标签门控。
 - 2.7.0（2026-12-09）：全链路审计修复（演示密钥出库、计划器跨端契约、Web 返回键、联网检索默认关）。
-- 2.7.0（2026-11-21）：全端检查更新（GitHub Release）与页面 AI 味整治。
 
 | 版本 | 日期 | 要点 |
 |---|---|---|

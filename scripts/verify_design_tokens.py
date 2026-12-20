@@ -169,6 +169,38 @@ def check_legacy_aliases():
         print("  OK  Harmony 旧名        与九档等值")
 
 
+def check_hard_button_and_themes():
+    """深度优化（审计 §8）：硬底边按钮令牌、长辈模式 1.4×、深浅双主题。"""
+    s = WEB.read_text(encoding="utf-8", errors="replace")
+    root = re.search(r":root\{([^}]*)\}", s)
+    body = root.group(1) if root else ""
+    if "--btn-hard-bottom:4px" not in body:
+        problems.append("Web 缺硬底边令牌 --btn-hard-bottom:4px")
+    if "--btn-hard-press:50ms" not in body:
+        problems.append("Web 缺硬底边按压令牌 --btn-hard-press:50ms")
+    if "--btn-hard-edge" not in body:
+        problems.append("Web 缺硬底边颜色令牌 --btn-hard-edge")
+    m = re.search(r"\.btn\.hard\{([^}]*)\}", s)
+    if not m or "var(--btn-hard-bottom)" not in m.group(1) or "var(--btn-hard-press)" not in m.group(1):
+        problems.append("Web .btn.hard 未使用硬底边令牌（4px 底边 + 50ms 按压）")
+    else:
+        print("  OK  硬底边主按钮         4px 底边 + 50ms 按压（令牌化）")
+    dark = re.search(r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{([\s\S]*?)\n\}", s)
+    if not dark or not all(k in dark.group(1) for k in ("--canvas", "--surface", "--ink")):
+        problems.append("Web 缺深色主题 token 覆盖（@media prefers-color-scheme:dark 需覆盖 canvas/surface/ink）")
+    else:
+        print("  OK  深浅双主题           深色覆盖 canvas/surface/ink")
+    senior = re.search(r"body\.senior\s+\.btn\.hard\{[^}]*min-height:\s*(\d+)px", s)
+    if not senior or int(senior.group(1)) < 62:
+        problems.append("Web 长辈模式硬底边按钮未按 1.4× 放大（需 ≥62px）")
+    else:
+        print("  OK  长辈模式             硬底边按钮 62px（44×1.4）")
+    if not re.search(r"prefers-reduced-motion:reduce\)\{[^}]*feedback-panel", s):
+        problems.append("Web 反馈面板/庆祝动效缺 prefers-reduced-motion 降级")
+    else:
+        print("  OK  新动效降级           反馈面板/庆祝尊重减少动效")
+
+
 def main():
     for p in (WEB, HARMONY, AVALONIA):
         if not p.exists():
@@ -178,6 +210,7 @@ def main():
     check_harmony()
     check_avalonia()
     check_legacy_aliases()
+    check_hard_button_and_themes()
 
     print()
     if problems:

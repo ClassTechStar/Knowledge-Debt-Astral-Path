@@ -28,6 +28,15 @@
           {
             "entities": ["entity.system.home"],
             "actions": ["ohos.want.action.home"]
+          },
+          {
+            "entities": ["entity.system.default"],
+            "actions": ["ohos.want.action.sendData", "ohos.want.action.viewData"],
+            "uris": [
+              { "type": "text/plain" },
+              { "type": "image/*" },
+              { "type": "application/pdf" }
+            ]
           }
         ]
       }

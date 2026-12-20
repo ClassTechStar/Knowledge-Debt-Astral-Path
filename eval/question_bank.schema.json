@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "answer_kinds": [
+    "choice",
+    "multiple_choice",
+    "true_false",
+    "fill_blank",
+    "matching",
+    "ordering"
+  ],
+  "min_per_kind": 3,
+  "notes": "v2：在既有 choice 基础上新增五类题型；旧 100 题保持 choice 不变，判题纯函数见 src/AstralPath.Core/Quiz/QuestionJudge.cs 与 shared/question-judge.js（同一份 eval/golden/question-judge.json）。"
+}

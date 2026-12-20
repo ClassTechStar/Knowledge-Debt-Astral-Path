@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "purpose": "六类题型确定性判题金样（题库 schema v2）。",
+    "consumers": [
+      "scripts/question_judge_runner.js（shared/question-judge.js）",
+      "tests/AstralPath.Core.Tests/QuestionJudgeTests.cs（src/AstralPath.Core/Quiz/QuestionJudge.cs）"
+    ]
+  },
+  "normalize": [
+    { "input": "Ａ Ｂ　Ｃ", "expect": "a b c" },
+    { "input": "  借贷  ", "expect": "借贷" },
+    { "input": "借贷。", "expect": "借贷" },
+    { "input": "Elif", "expect": "elif" },
+    { "input": "", "expect": "" }
+  ],
+  "cases": [
+    { "id": "C-01", "question": { "id": "Q001", "answer_kind": "choice", "options": ["A", "B", "C", "D"], "correct_index": 0 }, "answer": 0, "expect": true },
+    { "id": "C-02", "question": { "id": "Q001", "answer_kind": "choice", "options": ["A", "B", "C", "D"], "correct_index": 0 }, "answer": 1, "expect": false },
+    { "id": "C-03", "question": { "id": "Q001", "options": ["A", "B"], "ci": 1 }, "answer": "1", "expect": true },
+    { "id": "C-04", "question": { "id": "Q001", "answer_kind": "choice", "options": ["A", "B"], "correct_index": 1 }, "answer": true, "expect": false },
+    { "id": "M-01", "question": { "id": "Q101", "answer_kind": "multiple_choice", "options": ["A", "B", "C", "D"], "correct": [0, 1] }, "answer": [1, 0], "expect": true },
+    { "id": "M-02", "question": { "id": "Q101", "answer_kind": "multiple_choice", "options": ["A", "B", "C", "D"], "correct": [0, 1, 2] }, "answer": [0, 0, 1, 2], "expect": true },
+    { "id": "M-03", "question": { "id": "Q101", "answer_kind": "multiple_choice", "options": ["A", "B", "C", "D"], "correct": [0, 1] }, "answer": [0], "expect": false },
+    { "id": "M-04", "question": { "id": "Q101", "answer_kind": "multiple_choice", "options": ["A", "B", "C", "D"], "correct": [0, 1] }, "answer": [0, 1, 2], "expect": false },
+    { "id": "T-01", "question": { "id": "Q104", "answer_kind": "true_false", "correct": true }, "answer": true, "expect": true },
+    { "id": "T-02", "question": { "id": "Q104", "answer_kind": "true_false", "correct": true }, "answer": false, "expect": false },
+    { "id": "T-03", "question": { "id": "Q105", "answer_kind": "true_false", "correct": false }, "answer": "false", "expect": true },
+    { "id": "T-04", "question": { "id": "Q105", "answer_kind": "true_false", "correct": false }, "answer": 1, "expect": false },
+    { "id": "F-01", "question": { "id": "Q107", "answer_kind": "fill_blank", "answers": ["借贷"] }, "answer": " 借贷。", "expect": true },
+    { "id": "F-02", "question": { "id": "Q108", "answer_kind": "fill_blank", "answers": ["elif"] }, "answer": "ＥＬＩＦ", "expect": true },
+    { "id": "F-03", "question": { "id": "Q109", "answer_kind": "fill_blank", "answers": ["注意力", "注意力机制"] }, "answer": "注意力机制", "expect": true },
+    { "id": "F-04", "question": { "id": "Q107", "answer_kind": "fill_blank", "answers": ["借贷"] }, "answer": "借", "expect": false },
+    { "id": "F-05", "question": { "id": "Q107", "answer_kind": "fill_blank", "answers": ["借贷"] }, "answer": "", "expect": false },
+    { "id": "P-01", "question": { "id": "Q110", "answer_kind": "matching", "pairs": [["银行存款", "资产类"], ["实收资本", "所有者权益类"]] }, "answer": { "银行存款": "资产类", "实收资本": "所有者权益类" }, "expect": true },
+    { "id": "P-02", "question": { "id": "Q110", "answer_kind": "matching", "pairs": [["银行存款", "资产类"], ["实收资本", "所有者权益类"]] }, "answer": [["实收资本", "所有者权益类"], ["银行存款", "资产类"]], "expect": true },
+    { "id": "P-03", "question": { "id": "Q110", "answer_kind": "matching", "pairs": [["银行存款", "资产类"], ["实收资本", "所有者权益类"]] }, "answer": { "银行存款": "所有者权益类", "实收资本": "资产类" }, "expect": false },
+    { "id": "P-04", "question": { "id": "Q110", "answer_kind": "matching", "pairs": [["银行存款", "资产类"], ["实收资本", "所有者权益类"]] }, "answer": { "银行存款": "资产类" }, "expect": false },
+    { "id": "O-01", "question": { "id": "Q113", "answer_kind": "ordering", "items": ["原始凭证", "记账凭证", "账簿登记", "财务报表"] }, "answer": ["原始凭证", "记账凭证", "账簿登记", "财务报表"], "expect": true },
+    { "id": "O-02", "question": { "id": "Q113", "answer_kind": "ordering", "items": ["原始凭证", "记账凭证", "账簿登记", "财务报表"] }, "answer": [0, 1, 2, 3], "expect": true },
+    { "id": "O-03", "question": { "id": "Q113", "answer_kind": "ordering", "items": ["原始凭证", "记账凭证", "账簿登记", "财务报表"] }, "answer": ["记账凭证", "原始凭证", "账簿登记", "财务报表"], "expect": false },
+    { "id": "O-04", "question": { "id": "Q113", "answer_kind": "ordering", "items": ["原始凭证", "记账凭证", "账簿登记", "财务报表"] }, "answer": ["原始凭证", "记账凭证"], "expect": false },
+    { "id": "U-01", "question": { "id": "X1", "answer_kind": "essay" }, "answer": "anything", "expect": false }
+  ]
+}

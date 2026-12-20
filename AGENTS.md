@@ -16,8 +16,8 @@
 
 ## UI 设计约束（四端统一）
 
-- **唯一规范**：`docs/设计规范-MD3-Mochi对齐.md`（Material Design 3 × Mochi Compose）。
-  新建页面/组件前先读它，不凭感觉定圆角和动效。
+- **唯一规范**：`scripts/verify_design_tokens.py`（Material Design 3 × Mochi Compose 的机器可判形式；
+  独立设计规范文档已随仓库文档精简移除，门禁即事实源）。新建页面/组件前先读它，不凭感觉定圆角和动效。
 - **形状**：只允许九档 `4/8/12/16/20/28/32/48/胶囊`；卡片 16、面板 28、外壳 32；
   容器内元素同心（内圆角 = 外圆角 − 内边距）。禁止 10/18/36 这类档间值。
 - **动效**：只从八档取（page/present/pop/control/settle/bounce/press/fade），
@@ -129,7 +129,7 @@ python scripts/build-single.py                    # 重建 17MB 单文件产物�
 | 作业系统 | `src/AstralPath.Api.Core/Jobs/JobRunner.cs`、`Controllers/JobsController.cs` | `POST /v1/jobs`、`GET /v1/jobs/{id}`、`GET /v1/jobs/{id}/events`（SSE）、cancel / resume；检查点续跑；落盘 `<数据目录>/jobs` |
 | 本地 MCP 工具目录 | `src/AstralPath.Mcp/McpToolCatalog.cs`、`McpConsent.cs` | 10 工具固定清单 + consent_token 校验 + 审计日志（T25/T26） |
 | 复杂度棘轮 | `scripts/code_metrics.py`、`eval/code-metrics-baseline.json` | 只许降不许涨；`scripts/verify_complexity_budget.py` 门禁 |
-| 四端能力矩阵 | `docs/capability-matrix.md`、`scripts/verify_capability_matrix.py` | 能力 × 四端（Web / Windows / Android / 鸿蒙）证据路径对拍 |
+| 四端能力矩阵 | `scripts/verify_capability_matrix.py` | 文档 `docs/capability-matrix.md` 已移除；文档缺席时门禁显式 SKIP，恢复文档即自动启用 |
 | 检查更新（Web/金样） | `shared/updater.js`、`scripts/updater_runner.js` | 更新源默认 GitHub Release；Web 只检查+跳转，纯函数金样 UP-01…UP-10 |
 | 更新器（Windows 壳） | `src/AstralPath.Monolith/UpdateService.cs`、`src/AstralPath.Core/Updates/UpdateComparer.cs` | 应用内下载 Setup 并核验 checksums.sha256 后经确认安装；版本比较纯函数在 Core |
 | 一键门禁 | `scripts/verify_all.ps1` | 本地与 CI 同款；新门禁必须在此登记 |

@@ -68,9 +68,10 @@ def main():
 
     # ④ 更新日志四要素：CHANGELOG「## 未发布」必须含 新增/修复/已知问题/升级注意
     #    （gen_release_manifest.py 依赖它生成 release/RELEASE_NOTES.md，缺则发布失败）
+    #    2026-12-19 该文档已由仓库所有者删除：缺席时显式 SKIP，不误判为一致性缺口。
     changelog = read("CHANGELOG.md")
     if not changelog:
-        problems.append("缺 CHANGELOG.md（发布说明草稿源，模板见 docs/release-notes-template.md）")
+        print("  SKIP 更新日志           CHANGELOG.md 未保留（文档删除后跳过；恢复文档即自动启用）")
     else:
         m = re.search(r"^## 未发布\s*$(.*?)(?=^## |\Z)", changelog, re.M | re.S)
         body = m.group(1) if m else ""

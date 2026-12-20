@@ -233,6 +233,56 @@ class MainActivity : AppCompatActivity() {
         // P2 审计 M6：壳不再注入任何脚本改写前端语义（原 injectOffline 注入的
         // __ASTRALPATH_OFFLINE__ 旗标当前页面早已不读取）——壳只做纯加载器。
         web.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+        handleShareIntent(intent)
+    }
+
+    /**
+     * 分享接收（审计 §7.1）：壳只做接收与转交，业务在同一导入页。
+     * 把 text/plain、image/*、application/pdf 归一成 JSON 载荷交给页面
+     * shared/share-ingest.js（标 untrusted_ingest + MIME 白名单校验）。
+     */
+    private fun handleShareIntent(intent: Intent?) {
+        val i = intent ?: return
+        val action = i.action ?: return
+        if (action != Intent.ACTION_SEND && action != Intent.ACTION_SEND_MULTIPLE) return
+        val type = i.type ?: "text/plain"
+        val payloads = org.json.JSONArray()
+        if (action == Intent.ACTION_SEND) {
+            val text = i.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
+            if (!text.isNullOrBlank()) {
+                payloads.put(org.json.JSONObject().put("type", "text").put("mime", type).put("text", text).put("name", "分享文本"))
+            }
+            val stream: Uri? = if (android.os.Build.VERSION.SDK_INT >= 33) {
+                i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+            } else {
+                @Suppress("DEPRECATION") i.getParcelableExtra(Intent.EXTRA_STREAM)
+            }
+            if (stream != null) {
+                val kind = if (type.startsWith("image/")) "image" else "pdf"
+                payloads.put(org.json.JSONObject().put("type", kind).put("mime", type).put("name", "分享文件").put("uri", stream.toString()))
+            }
+        } else {
+            val streams: ArrayList<Uri>? = if (android.os.Build.VERSION.SDK_INT >= 33) {
+                i.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+            } else {
+                @Suppress("DEPRECATION") i.getParcelableArrayListExtra(Intent.EXTRA_STREAM)
+            }
+            streams?.forEach { u ->
+                val kind = if (type.startsWith("image/")) "image" else "pdf"
+                payloads.put(org.json.JSONObject().put("type", kind).put("mime", type).put("name", "分享文件").put("uri", u.toString()))
+            }
+        }
+        if (payloads.length() == 0) return
+        val js = "window.__AP_SHARED_PENDING__=(window.__AP_SHARED_PENDING__||[]).concat($payloads);" +
+            "(window.__AP_SHARED_PENDING__||[]).forEach(function(p){if(window.__AP_SHARE_RECEIVE__)window.__AP_SHARE_RECEIVE__(p);});" +
+            "window.__AP_SHARED_PENDING__=[];"
+        web.post { web.evaluateJavascript(js, null) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleShareIntent(intent)
     }
 
     override fun onPause() {

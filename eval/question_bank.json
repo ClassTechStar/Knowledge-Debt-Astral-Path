@@ -1598,5 +1598,249 @@
     "difficulty": 3,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
+  },
+  {
+    "id": "Q101",
+    "kp_id": "N06",
+    "stem": "借贷记账法的记账规则包括哪些？",
+    "answer_kind": "multiple_choice",
+    "options": [
+      "有借必有贷",
+      "借贷必相等",
+      "同增同减",
+      "与金额无关"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "difficulty": 2,
+    "source": "会计基础教材",
+    "why": "借贷记账法规则：有借必有贷，借贷必相等"
+  },
+  {
+    "id": "Q102",
+    "kp_id": "P05",
+    "stem": "关于 Python 的列表、字典与元组，下列说法正确的有？",
+    "answer_kind": "multiple_choice",
+    "options": [
+      "列表可变",
+      "字典键必须可哈希",
+      "元组不可变",
+      "字典键可以是列表"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "difficulty": 2,
+    "source": "Python 入门教材",
+    "why": "列表可变、元组不可变；字典键须可哈希，列表不可哈希"
+  },
+  {
+    "id": "Q103",
+    "kp_id": "D09",
+    "stem": "下列哪些方法常用于缓解过拟合？",
+    "answer_kind": "multiple_choice",
+    "options": [
+      "Dropout",
+      "L2 正则",
+      "数据增强",
+      "增大学习率"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "difficulty": 2,
+    "source": "深度学习概论教材",
+    "why": "Dropout、L2 正则与数据增强均可缓解过拟合；增大学习率不是正则手段"
+  },
+  {
+    "id": "Q104",
+    "kp_id": "N03",
+    "stem": "“资产 = 负债 + 所有者权益”是会计基本等式。",
+    "answer_kind": "true_false",
+    "correct": true,
+    "difficulty": 1,
+    "source": "会计基础教材",
+    "why": "会计基本等式反映企业财务状况"
+  },
+  {
+    "id": "Q105",
+    "kp_id": "P02",
+    "stem": "Python 中 // 运算符表示取余运算。",
+    "answer_kind": "true_false",
+    "correct": false,
+    "difficulty": 1,
+    "source": "Python 入门教材",
+    "why": "// 是整除运算符，% 才是取余运算符"
+  },
+  {
+    "id": "Q106",
+    "kp_id": "D04",
+    "stem": "反向传播利用链式法则逐层计算梯度。",
+    "answer_kind": "true_false",
+    "correct": true,
+    "difficulty": 2,
+    "source": "深度学习概论教材",
+    "why": "反向传播的本质是链式法则求梯度"
+  },
+  {
+    "id": "Q107",
+    "kp_id": "N06",
+    "stem": "借贷记账法的记账规则是“有借必有贷，____必相等”。",
+    "answer_kind": "fill_blank",
+    "answers": [
+      "借贷"
+    ],
+    "difficulty": 1,
+    "source": "会计基础教材",
+    "why": "借贷记账法口诀：有借必有贷，借贷必相等"
+  },
+  {
+    "id": "Q108",
+    "kp_id": "P03",
+    "stem": "Python 中用 ____ 关键字表示“否则如果”分支。",
+    "answer_kind": "fill_blank",
+    "answers": [
+      "elif"
+    ],
+    "difficulty": 1,
+    "source": "Python 入门教材",
+    "why": "if/elif/else 构成多分支"
+  },
+  {
+    "id": "Q109",
+    "kp_id": "D08",
+    "stem": "Transformer 的核心机制是自____。",
+    "answer_kind": "fill_blank",
+    "answers": [
+      "注意力",
+      "注意力机制"
+    ],
+    "difficulty": 2,
+    "source": "深度学习概论教材",
+    "why": "Transformer 以自注意力为核心"
+  },
+  {
+    "id": "Q110",
+    "kp_id": "N04",
+    "stem": "将下列会计科目与所属类别匹配。",
+    "answer_kind": "matching",
+    "pairs": [
+      [
+        "银行存款",
+        "资产类"
+      ],
+      [
+        "实收资本",
+        "所有者权益类"
+      ],
+      [
+        "主营业务收入",
+        "收入类"
+      ],
+      [
+        "管理费用",
+        "费用类"
+      ]
+    ],
+    "difficulty": 2,
+    "source": "会计基础教材",
+    "why": "会计科目按会计要素分类"
+  },
+  {
+    "id": "Q111",
+    "kp_id": "P06",
+    "stem": "将 Python 语法与作用匹配。",
+    "answer_kind": "matching",
+    "pairs": [
+      [
+        "def",
+        "定义函数"
+      ],
+      [
+        "return",
+        "返回结果"
+      ],
+      [
+        "import",
+        "导入模块"
+      ]
+    ],
+    "difficulty": 1,
+    "source": "Python 入门教材",
+    "why": "函数定义、返回与模块导入的基本语法"
+  },
+  {
+    "id": "Q112",
+    "kp_id": "D02",
+    "stem": "将任务类型与常用损失函数匹配。",
+    "answer_kind": "matching",
+    "pairs": [
+      [
+        "分类任务",
+        "交叉熵"
+      ],
+      [
+        "回归任务",
+        "均方误差"
+      ],
+      [
+        "二分类",
+        "二元交叉熵"
+      ]
+    ],
+    "difficulty": 2,
+    "source": "深度学习概论教材",
+    "why": "不同任务选用不同损失函数"
+  },
+  {
+    "id": "Q113",
+    "kp_id": "N09",
+    "stem": "按凭证处理流程从先到后排序。",
+    "answer_kind": "ordering",
+    "items": [
+      "原始凭证",
+      "记账凭证",
+      "账簿登记",
+      "财务报表"
+    ],
+    "difficulty": 2,
+    "source": "会计基础教材",
+    "why": "会计循环：原始凭证→记账凭证→账簿→报表"
+  },
+  {
+    "id": "Q114",
+    "kp_id": "P04",
+    "stem": "按 Python while 循环的单轮执行顺序排列。",
+    "answer_kind": "ordering",
+    "items": [
+      "条件判断",
+      "循环体",
+      "更新变量",
+      "再次判断"
+    ],
+    "difficulty": 2,
+    "source": "Python 入门教材",
+    "why": "while 每轮先判断条件，再执行循环体并更新变量"
+  },
+  {
+    "id": "Q115",
+    "kp_id": "D03",
+    "stem": "按神经网络一次训练迭代的顺序排列。",
+    "answer_kind": "ordering",
+    "items": [
+      "前向传播",
+      "计算损失",
+      "反向传播",
+      "更新参数"
+    ],
+    "difficulty": 2,
+    "source": "深度学习概论教材",
+    "why": "梯度下降训练：前向→损失→反向→更新"
   }
 ]

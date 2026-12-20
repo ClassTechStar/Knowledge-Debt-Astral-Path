@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "summary": {
-    "files": 154,
-    "functions": 1199,
-    "maxComplexity": 129,
-    "maxLength": 750
+    "files": 177,
+    "functions": 1480,
+    "maxComplexity": 100,
+    "maxLength": 628
   },
   "entries": {
     "src/AstralPath.Api.Core/ApiBootstrapper.cs::ExtractRouteStudentId": {
@@ -23,34 +23,39 @@
       "line": 58
     },
     "src/AstralPath.Api.Core/ApiBootstrapper.cs::Build": {
-      "complexity": 129,
-      "length": 750,
+      "complexity": 100,
+      "length": 628,
       "line": 73
+    },
+    "src/AstralPath.Api.Core/ApiBootstrapper.cs::AddJobs": {
+      "complexity": 1,
+      "length": 9,
+      "line": 703
     },
     "src/AstralPath.Api.Core/ApiBootstrapper.cs::ResolveSnapshotOptions": {
       "complexity": 7,
       "length": 21,
-      "line": 708
+      "line": 721
     },
     "src/AstralPath.Api.Core/ApiBootstrapper.cs::ReportPersistenceHealth": {
       "complexity": 13,
       "length": 40,
-      "line": 734
+      "line": 747
     },
     "src/AstralPath.Api.Core/ApiBootstrapper.cs::TryTcpProbe": {
       "complexity": 3,
       "length": 12,
-      "line": 796
+      "line": 809
     },
     "src/AstralPath.Api.Core/ApiBootstrapper.cs::EnsureApplicationPart": {
       "complexity": 2,
       "length": 12,
-      "line": 810
+      "line": 823
     },
     "src/AstralPath.Api.Core/ApiBootstrapper.cs::AppServices": {
       "complexity": 1,
       "length": 1,
-      "line": 829
+      "line": 842
     },
     "src/AstralPath.Api.Core/Controllers/AgentKbProfileController.cs::AgentKbProfileController": {
       "complexity": 1,
@@ -312,6 +317,41 @@
       "length": 16,
       "line": 358
     },
+    "src/AstralPath.Api.Core/Controllers/JobsController.cs::JobsController": {
+      "complexity": 1,
+      "length": 4,
+      "line": 20
+    },
+    "src/AstralPath.Api.Core/Controllers/JobsController.cs::Submit": {
+      "complexity": 7,
+      "length": 18,
+      "line": 26
+    },
+    "src/AstralPath.Api.Core/Controllers/JobsController.cs::Get": {
+      "complexity": 2,
+      "length": 7,
+      "line": 46
+    },
+    "src/AstralPath.Api.Core/Controllers/JobsController.cs::Cancel": {
+      "complexity": 3,
+      "length": 10,
+      "line": 55
+    },
+    "src/AstralPath.Api.Core/Controllers/JobsController.cs::Resume": {
+      "complexity": 3,
+      "length": 10,
+      "line": 67
+    },
+    "src/AstralPath.Api.Core/Controllers/JobsController.cs::Events": {
+      "complexity": 9,
+      "length": 62,
+      "line": 83
+    },
+    "src/AstralPath.Api.Core/Controllers/JobsController.cs::WriteSse": {
+      "complexity": 1,
+      "length": 5,
+      "line": 146
+    },
     "src/AstralPath.Api.Core/Controllers/MaterialsController.cs::MaterialsController": {
       "complexity": 1,
       "length": 1,
@@ -542,6 +582,176 @@
       "length": 25,
       "line": 167
     },
+    "src/AstralPath.Api.Core/Jobs/JobModels.cs::JobDto": {
+      "complexity": 1,
+      "length": 25,
+      "line": 44
+    },
+    "src/AstralPath.Api.Core/Jobs/JobModels.cs::From": {
+      "complexity": 1,
+      "length": 10,
+      "line": 58
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::JobContext": {
+      "complexity": 1,
+      "length": 5,
+      "line": 22
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::IsUnitDone": {
+      "complexity": 1,
+      "length": 1,
+      "line": 33
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::ReportProgress": {
+      "complexity": 1,
+      "length": 2,
+      "line": 36
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::Checkpoint": {
+      "complexity": 1,
+      "length": 1,
+      "line": 40
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::JobRunner": {
+      "complexity": 2,
+      "length": 10,
+      "line": 73
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::Supports": {
+      "complexity": 1,
+      "length": 1,
+      "line": 88
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::IsTerminal": {
+      "complexity": 1,
+      "length": 1,
+      "line": 90
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::Submit": {
+      "complexity": 2,
+      "length": 22,
+      "line": 93
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::Get": {
+      "complexity": 4,
+      "length": 8,
+      "line": 116
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::Cancel": {
+      "complexity": 5,
+      "length": 28,
+      "line": 126
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::Resume": {
+      "complexity": 3,
+      "length": 16,
+      "line": 156
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::WaitForChangeAsync": {
+      "complexity": 2,
+      "length": 15,
+      "line": 193
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::CurrentSeq": {
+      "complexity": 2,
+      "length": 6,
+      "line": 209
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::Notify": {
+      "complexity": 2,
+      "length": 4,
+      "line": 216
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::RecoverInterrupted": {
+      "complexity": 5,
+      "length": 17,
+      "line": 222
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::WorkerLoopAsync": {
+      "complexity": 5,
+      "length": 17,
+      "line": 240
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::RunJobAsync": {
+      "complexity": 6,
+      "length": 78,
+      "line": 258
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::ApplyProgress": {
+      "complexity": 5,
+      "length": 19,
+      "line": 337
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::ApplyCheckpoint": {
+      "complexity": 4,
+      "length": 14,
+      "line": 357
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::EmitLocked": {
+      "complexity": 3,
+      "length": 8,
+      "line": 372
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::Persist": {
+      "complexity": 1,
+      "length": 4,
+      "line": 381
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::DisposeAsync": {
+      "complexity": 2,
+      "length": 14,
+      "line": 386
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::Bump": {
+      "complexity": 1,
+      "length": 9,
+      "line": 407
+    },
+    "src/AstralPath.Api.Core/Jobs/JobRunner.cs::WaitUntilAsync": {
+      "complexity": 3,
+      "length": 13,
+      "line": 417
+    },
+    "src/AstralPath.Api.Core/Jobs/JobStore.cs::FileJobStore": {
+      "complexity": 1,
+      "length": 5,
+      "line": 31
+    },
+    "src/AstralPath.Api.Core/Jobs/JobStore.cs::Save": {
+      "complexity": 2,
+      "length": 11,
+      "line": 39
+    },
+    "src/AstralPath.Api.Core/Jobs/JobStore.cs::MoveWithRetry": {
+      "complexity": 4,
+      "length": 16,
+      "line": 55
+    },
+    "src/AstralPath.Api.Core/Jobs/JobStore.cs::TryGet": {
+      "complexity": 3,
+      "length": 6,
+      "line": 72
+    },
+    "src/AstralPath.Api.Core/Jobs/JobStore.cs::List": {
+      "complexity": 4,
+      "length": 11,
+      "line": 79
+    },
+    "src/AstralPath.Api.Core/Jobs/JobStore.cs::Read": {
+      "complexity": 2,
+      "length": 13,
+      "line": 91
+    },
+    "src/AstralPath.Api.Core/Jobs/JobStore.cs::PathFor": {
+      "complexity": 9,
+      "length": 10,
+      "line": 106
+    },
+    "src/AstralPath.Api.Core/Jobs/OcrMaterialJobHandler.cs::ExecuteAsync": {
+      "complexity": 10,
+      "length": 26,
+      "line": 19
+    },
     "src/AstralPath.Api.Core/LocalApiHost.cs::Start": {
       "complexity": 6,
       "length": 39,
@@ -731,6 +941,21 @@
       "complexity": 7,
       "length": 51,
       "line": 26
+    },
+    "src/AstralPath.Core/Agent/ModelProviderPresets.cs::ById": {
+      "complexity": 1,
+      "length": 2,
+      "line": 34
+    },
+    "src/AstralPath.Core/Agent/ModelProviderPresets.cs::MatchByBase": {
+      "complexity": 6,
+      "length": 10,
+      "line": 37
+    },
+    "src/AstralPath.Core/Agent/ModelProviderPresets.cs::AllHttps": {
+      "complexity": 3,
+      "length": 2,
+      "line": 49
     },
     "src/AstralPath.Core/Agent/NarrativeAssembler.cs::BuildDebtStory": {
       "complexity": 1,
@@ -1806,6 +2031,151 @@
       "complexity": 11,
       "length": 52,
       "line": 42
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::Prompt": {
+      "complexity": 3,
+      "length": 7,
+      "line": 44
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::Parse": {
+      "complexity": 10,
+      "length": 24,
+      "line": 52
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::Fail": {
+      "complexity": 1,
+      "length": 2,
+      "line": 77
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::Ok": {
+      "complexity": 1,
+      "length": 1,
+      "line": 80
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::Limit": {
+      "complexity": 2,
+      "length": 1,
+      "line": 82
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::OptionsOf": {
+      "complexity": 6,
+      "length": 9,
+      "line": 84
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::ParseChoice": {
+      "complexity": 9,
+      "length": 13,
+      "line": 94
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::ParseMultiple": {
+      "complexity": 11,
+      "length": 18,
+      "line": 108
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::ParseTrueFalse": {
+      "complexity": 4,
+      "length": 6,
+      "line": 127
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::ParseFill": {
+      "complexity": 4,
+      "length": 6,
+      "line": 134
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::ParseMatching": {
+      "complexity": 7,
+      "length": 11,
+      "line": 141
+    },
+    "src/AstralPath.Core/Quiz/QuestionGenProtocol.cs::ParseOrdering": {
+      "complexity": 11,
+      "length": 12,
+      "line": 174
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::KindOf": {
+      "complexity": 5,
+      "length": 5,
+      "line": 20
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::NormalizeText": {
+      "complexity": 7,
+      "length": 14,
+      "line": 27
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::Judge": {
+      "complexity": 2,
+      "length": 14,
+      "line": 43
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::Judge#2": {
+      "complexity": 2,
+      "length": 12,
+      "line": 59
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::ToInt": {
+      "complexity": 5,
+      "length": 6,
+      "line": 72
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::CorrectIndexOf": {
+      "complexity": 3,
+      "length": 6,
+      "line": 79
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::IntList": {
+      "complexity": 4,
+      "length": 12,
+      "line": 86
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::JudgeChoice": {
+      "complexity": 3,
+      "length": 6,
+      "line": 99
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::JudgeMultiple": {
+      "complexity": 4,
+      "length": 8,
+      "line": 106
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::ToBool": {
+      "complexity": 10,
+      "length": 13,
+      "line": 115
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::JudgeTrueFalse": {
+      "complexity": 5,
+      "length": 8,
+      "line": 129
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::JudgeFill": {
+      "complexity": 11,
+      "length": 17,
+      "line": 138
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::PairMap": {
+      "complexity": 12,
+      "length": 25,
+      "line": 156
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::JudgeMatching": {
+      "complexity": 9,
+      "length": 12,
+      "line": 182
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::JudgeOrdering": {
+      "complexity": 8,
+      "length": 9,
+      "line": 195
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::OrderingItems": {
+      "complexity": 2,
+      "length": 2,
+      "line": 205
+    },
+    "src/AstralPath.Core/Quiz/QuestionJudge.cs::OrderingAnswer": {
+      "complexity": 7,
+      "length": 17,
+      "line": 208
     },
     "src/AstralPath.Core/Resources/ErrorCatalog.cs::GetMessage": {
       "complexity": 2,
@@ -4802,6 +5172,216 @@
       "length": 4,
       "line": 432
     },
+    "shared/app-glue.js::allLogs": {
+      "complexity": 3,
+      "length": 1,
+      "line": 439
+    },
+    "shared/app-glue.js::syncCheckins": {
+      "complexity": 3,
+      "length": 3,
+      "line": 441
+    },
+    "shared/app-glue.js::refreshGoalPanels": {
+      "complexity": 9,
+      "length": 12,
+      "line": 445
+    },
+    "shared/app-glue.js::bindModeSwitch": {
+      "complexity": 4,
+      "length": 13,
+      "line": 458
+    },
+    "shared/app-glue.js::renderModeSwitch": {
+      "complexity": 3,
+      "length": 6,
+      "line": 472
+    },
+    "shared/app-glue.js::applyMastery": {
+      "complexity": 7,
+      "length": 5,
+      "line": 479
+    },
+    "shared/app-glue.js::recordSale": {
+      "complexity": 8,
+      "length": 8,
+      "line": 485
+    },
+    "shared/app-glue.js::onSaleAnswer": {
+      "complexity": 3,
+      "length": 11,
+      "line": 494
+    },
+    "shared/app-glue.js::onPracticeAnswer": {
+      "complexity": 1,
+      "length": 8,
+      "line": 506
+    },
+    "shared/app-glue.js::aiJudgeFillQuestion": {
+      "complexity": 14,
+      "length": 14,
+      "line": 517
+    },
+    "shared/app-glue.js::getState": {
+      "complexity": 1,
+      "length": 1,
+      "line": 534
+    },
+    "shared/app-glue.js::getConf": {
+      "complexity": 1,
+      "length": 1,
+      "line": 537
+    },
+    "shared/app-glue.js::aiJudgeFillAllowed": {
+      "complexity": 3,
+      "length": 1,
+      "line": 539
+    },
+    "shared/app-glue.js::aiJudgeFill": {
+      "complexity": 1,
+      "length": 1,
+      "line": 540
+    },
+    "shared/app-glue.js::celebrate": {
+      "complexity": 1,
+      "length": 1,
+      "line": 541
+    },
+    "shared/app-glue.js::celebrateOnce": {
+      "complexity": 4,
+      "length": 4,
+      "line": 546
+    },
+    "shared/app-glue.js::renderChallenge": {
+      "complexity": 9,
+      "length": 18,
+      "line": 551
+    },
+    "shared/app-glue.js::challengeOpts": {
+      "complexity": 3,
+      "length": 5,
+      "line": 570
+    },
+    "shared/app-glue.js::startChallenge": {
+      "complexity": 3,
+      "length": 6,
+      "line": 576
+    },
+    "shared/app-glue.js::nextChallenge": {
+      "complexity": 3,
+      "length": 5,
+      "line": 583
+    },
+    "shared/app-glue.js::paintChallenge": {
+      "complexity": 3,
+      "length": 9,
+      "line": 589
+    },
+    "shared/app-glue.js::onFinish": {
+      "complexity": 2,
+      "length": 5,
+      "line": 592
+    },
+    "shared/app-glue.js::renderProfileExtras": {
+      "complexity": 6,
+      "length": 12,
+      "line": 618
+    },
+    "shared/app-glue.js::pathNodesForView": {
+      "complexity": 3,
+      "length": 4,
+      "line": 637
+    },
+    "shared/app-glue.js::renderPathView": {
+      "complexity": 9,
+      "length": 18,
+      "line": 642
+    },
+    "shared/app-glue.js::bindPlanViewTabs": {
+      "complexity": 3,
+      "length": 5,
+      "line": 667
+    },
+    "shared/app-glue.js::findCandidate": {
+      "complexity": 4,
+      "length": 5,
+      "line": 673
+    },
+    "shared/app-glue.js::candidatePatchFrom": {
+      "complexity": 10,
+      "length": 10,
+      "line": 679
+    },
+    "shared/app-glue.js::canCallAi": {
+      "complexity": 5,
+      "length": 4,
+      "line": 690
+    },
+    "shared/app-glue.js::regenCandidate": {
+      "complexity": 10,
+      "length": 20,
+      "line": 695
+    },
+    "shared/app-glue.js::done": {
+      "complexity": 3,
+      "length": 6,
+      "line": 700
+    },
+    "shared/app-glue.js::getState#2": {
+      "complexity": 1,
+      "length": 1,
+      "line": 718
+    },
+    "shared/app-glue.js::save": {
+      "complexity": 1,
+      "length": 1,
+      "line": 718
+    },
+    "shared/app-glue.js::model": {
+      "complexity": 1,
+      "length": 1,
+      "line": 719
+    },
+    "shared/app-glue.js::complete": {
+      "complexity": 2,
+      "length": 1,
+      "line": 720
+    },
+    "shared/app-glue.js::notify": {
+      "complexity": 2,
+      "length": 1,
+      "line": 722
+    },
+    "shared/app-glue.js::finish": {
+      "complexity": 4,
+      "length": 1,
+      "line": 748
+    },
+    "shared/app-glue.js::bindScenarioAndJudge": {
+      "complexity": 6,
+      "length": 13,
+      "line": 766
+    },
+    "shared/app-glue.js::bindGoalAndPrefs": {
+      "complexity": 5,
+      "length": 11,
+      "line": 780
+    },
+    "shared/app-glue.js::bindProviderPresets": {
+      "complexity": 12,
+      "length": 33,
+      "line": 792
+    },
+    "shared/app-glue.js::syncHelp": {
+      "complexity": 3,
+      "length": 4,
+      "line": 796
+    },
+    "shared/app-glue.js::onShare": {
+      "complexity": 6,
+      "length": 13,
+      "line": 827
+    },
     "shared/camera-quality.js::sharpness": {
       "complexity": 13,
       "length": 28,
@@ -4816,6 +5396,171 @@
       "complexity": 4,
       "length": 5,
       "line": 85
+    },
+    "shared/candidates-ui.js::ctx": {
+      "complexity": 2,
+      "length": 1,
+      "line": 19
+    },
+    "shared/candidates-ui.js::$": {
+      "complexity": 1,
+      "length": 1,
+      "line": 20
+    },
+    "shared/candidates-ui.js::esc": {
+      "complexity": 2,
+      "length": 5,
+      "line": 21
+    },
+    "shared/candidates-ui.js::kindFields": {
+      "complexity": 13,
+      "length": 21,
+      "line": 27
+    },
+    "shared/candidates-ui.js::cardHtml": {
+      "complexity": 4,
+      "length": 11,
+      "line": 49
+    },
+    "shared/candidates-ui.js::listHtml": {
+      "complexity": 3,
+      "length": 4,
+      "line": 61
+    },
+    "shared/candidates-ui.js::readCard": {
+      "complexity": 11,
+      "length": 14,
+      "line": 66
+    },
+    "shared/candidates-ui.js::refresh": {
+      "complexity": 15,
+      "length": 32,
+      "line": 81
+    },
+    "shared/candidates-ui.js::acceptAll": {
+      "complexity": 9,
+      "length": 15,
+      "line": 114
+    },
+    "shared/candidates-ui.js::fromExamPaper": {
+      "complexity": 15,
+      "length": 14,
+      "line": 130
+    },
+    "shared/candidates-ui.js::attach": {
+      "complexity": 5,
+      "length": 11,
+      "line": 145
+    },
+    "shared/candidates-ui.js::open": {
+      "complexity": 2,
+      "length": 5,
+      "line": 157
+    },
+    "shared/candidates-ui.js::aiGenerate": {
+      "complexity": 12,
+      "length": 16,
+      "line": 164
+    },
+    "shared/candidates.js::str": {
+      "complexity": 1,
+      "length": 1,
+      "line": 24
+    },
+    "shared/candidates.js::nextId": {
+      "complexity": 2,
+      "length": 4,
+      "line": 26
+    },
+    "shared/candidates.js::baseCandidate": {
+      "complexity": 14,
+      "length": 14,
+      "line": 31
+    },
+    "shared/candidates.js::copyKindFields": {
+      "complexity": 15,
+      "length": 17,
+      "line": 46
+    },
+    "shared/candidates.js::normalize": {
+      "complexity": 6,
+      "length": 10,
+      "line": 65
+    },
+    "shared/candidates.js::validateOptions": {
+      "complexity": 3,
+      "length": 4,
+      "line": 76
+    },
+    "shared/candidates.js::validateChoice": {
+      "complexity": 5,
+      "length": 6,
+      "line": 81
+    },
+    "shared/candidates.js::validateMulti": {
+      "complexity": 8,
+      "length": 9,
+      "line": 88
+    },
+    "shared/candidates.js::validateKind": {
+      "complexity": 11,
+      "length": 10,
+      "line": 98
+    },
+    "shared/candidates.js::validate": {
+      "complexity": 5,
+      "length": 6,
+      "line": 110
+    },
+    "shared/candidates.js::add": {
+      "complexity": 4,
+      "length": 8,
+      "line": 118
+    },
+    "shared/candidates.js::list": {
+      "complexity": 4,
+      "length": 4,
+      "line": 127
+    },
+    "shared/candidates.js::coercePatchKinds": {
+      "complexity": 13,
+      "length": 17,
+      "line": 132
+    },
+    "shared/candidates.js::applyEditPatch": {
+      "complexity": 4,
+      "length": 7,
+      "line": 150
+    },
+    "shared/candidates.js::edit": {
+      "complexity": 8,
+      "length": 14,
+      "line": 159
+    },
+    "shared/candidates.js::remove": {
+      "complexity": 4,
+      "length": 7,
+      "line": 174
+    },
+    "shared/candidates.js::accept": {
+      "complexity": 7,
+      "length": 16,
+      "line": 182
+    },
+    "shared/candidates.js::acceptAll": {
+      "complexity": 7,
+      "length": 15,
+      "line": 200
+    },
+    "shared/candidates.js::toQuestion": {
+      "complexity": 10,
+      "length": 15,
+      "line": 217
+    },
+    "shared/candidates.js::stats": {
+      "complexity": 3,
+      "length": 8,
+      "line": 233
     },
     "shared/cat-diagnosis.js::stateFrom": {
       "complexity": 7,
@@ -4846,6 +5591,61 @@
       "complexity": 2,
       "length": 5,
       "line": 105
+    },
+    "shared/celebrate.js::safeText": {
+      "complexity": 6,
+      "length": 6,
+      "line": 22
+    },
+    "shared/celebrate.js::enabled": {
+      "complexity": 7,
+      "length": 7,
+      "line": 29
+    },
+    "shared/celebrate.js::show": {
+      "complexity": 4,
+      "length": 18,
+      "line": 37
+    },
+    "shared/celebrate.js::maybe": {
+      "complexity": 6,
+      "length": 10,
+      "line": 56
+    },
+    "shared/challenge.js::isReviewed": {
+      "complexity": 7,
+      "length": 5,
+      "line": 24
+    },
+    "shared/challenge.js::bankOf": {
+      "complexity": 4,
+      "length": 3,
+      "line": 30
+    },
+    "shared/challenge.js::pickQuestions": {
+      "complexity": 8,
+      "length": 14,
+      "line": 41
+    },
+    "shared/challenge.js::start": {
+      "complexity": 5,
+      "length": 13,
+      "line": 57
+    },
+    "shared/challenge.js::currentQuestion": {
+      "complexity": 6,
+      "length": 8,
+      "line": 71
+    },
+    "shared/challenge.js::answer": {
+      "complexity": 12,
+      "length": 15,
+      "line": 81
+    },
+    "shared/challenge.js::summary": {
+      "complexity": 5,
+      "length": 8,
+      "line": 97
     },
     "shared/core.js::normalize": {
       "complexity": 2,
@@ -5125,67 +5925,67 @@
     "shared/integrations/p0-ai-integration.js::pickQuizLevel": {
       "complexity": 2,
       "length": 4,
-      "line": 227
+      "line": 230
     },
     "shared/integrations/p0-ai-integration.js::normStem": {
       "complexity": 2,
       "length": 4,
-      "line": 231
+      "line": 234
     },
     "shared/integrations/p0-ai-integration.js::isDupQ": {
       "complexity": 2,
       "length": 4,
-      "line": 235
+      "line": 238
     },
     "shared/integrations/p0-ai-integration.js::chapterOfNode": {
       "complexity": 14,
       "length": 9,
-      "line": 241
+      "line": 244
     },
     "shared/integrations/p0-ai-integration.js::buildQuizContext": {
       "complexity": 8,
       "length": 17,
-      "line": 251
+      "line": 254
     },
     "shared/integrations/p0-ai-integration.js::take": {
       "complexity": 2,
       "length": 1,
-      "line": 253
+      "line": 256
     },
     "shared/integrations/p0-ai-integration.js::resolveQuizNode": {
       "complexity": 6,
       "length": 7,
-      "line": 269
+      "line": 272
     },
     "shared/integrations/p0-ai-integration.js::aiGenQuestion": {
       "complexity": 22,
       "length": 44,
-      "line": 277
+      "line": 280
     },
     "shared/integrations/p0-ai-integration.js::genOnce": {
       "complexity": 1,
       "length": 4,
-      "line": 286
+      "line": 289
     },
     "shared/integrations/p0-ai-integration.js::parseQuiz": {
       "complexity": 12,
       "length": 16,
-      "line": 290
+      "line": 293
     },
     "shared/integrations/p0-ai-integration.js::loop": {
       "complexity": 7,
       "length": 14,
-      "line": 306
+      "line": 309
     },
     "shared/integrations/p0-ai-integration.js::aiQuiz": {
       "complexity": 15,
       "length": 25,
-      "line": 395
+      "line": 398
     },
     "shared/integrations/p0-ai-integration.js::onDelta": {
       "complexity": 4,
       "length": 6,
-      "line": 409
+      "line": 412
     },
     "shared/integrations/p1-ai-integration.js::inflateRaw": {
       "complexity": 5,
@@ -5472,20 +6272,25 @@
       "length": 8,
       "line": 581
     },
+    "shared/integrations/p2-ai-integration.js::guardRule": {
+      "complexity": 3,
+      "length": 5,
+      "line": 606
+    },
     "shared/integrations/p2-ai-integration.js::replyAgent": {
       "complexity": 14,
       "length": 20,
-      "line": 606
+      "line": 613
     },
     "shared/integrations/p2-ai-integration.js::onDelta": {
       "complexity": 3,
       "length": 1,
-      "line": 616
+      "line": 623
     },
     "shared/integrations/p2-ai-integration.js::localReply": {
       "complexity": 14,
       "length": 19,
-      "line": 628
+      "line": 635
     },
     "shared/kg-text.js::tokenize": {
       "complexity": 2,
@@ -5561,6 +6366,31 @@
       "complexity": 14,
       "length": 30,
       "line": 31
+    },
+    "shared/model-presets.js::list": {
+      "complexity": 1,
+      "length": 1,
+      "line": 62
+    },
+    "shared/model-presets.js::byId": {
+      "complexity": 3,
+      "length": 1,
+      "line": 63
+    },
+    "shared/model-presets.js::matchByBase": {
+      "complexity": 6,
+      "length": 9,
+      "line": 64
+    },
+    "shared/model-presets.js::optionsHtml": {
+      "complexity": 1,
+      "length": 5,
+      "line": 73
+    },
+    "shared/model-presets.js::helpOk": {
+      "complexity": 2,
+      "length": 6,
+      "line": 81
     },
     "shared/notify.js::dndProvider": {
       "complexity": 1,
@@ -5672,6 +6502,21 @@
       "length": 28,
       "line": 136
     },
+    "shared/plan-path.js::esc": {
+      "complexity": 1,
+      "length": 3,
+      "line": 18
+    },
+    "shared/plan-path.js::render": {
+      "complexity": 3,
+      "length": 10,
+      "line": 22
+    },
+    "shared/plan-path.js::bind": {
+      "complexity": 5,
+      "length": 10,
+      "line": 33
+    },
     "shared/plan-runtime.js::applyOverrides": {
       "complexity": 11,
       "length": 11,
@@ -5757,6 +6602,26 @@
       "length": 33,
       "line": 259
     },
+    "shared/profile.js::esc": {
+      "complexity": 1,
+      "length": 3,
+      "line": 18
+    },
+    "shared/profile.js::calendarHtml": {
+      "complexity": 4,
+      "length": 13,
+      "line": 22
+    },
+    "shared/profile.js::badgesHtml": {
+      "complexity": 4,
+      "length": 9,
+      "line": 36
+    },
+    "shared/profile.js::summaryHtml": {
+      "complexity": 2,
+      "length": 5,
+      "line": 46
+    },
     "shared/question-exposure.js::ensure": {
       "complexity": 9,
       "length": 9,
@@ -5786,6 +6651,316 @@
       "complexity": 2,
       "length": 1,
       "line": 81
+    },
+    "shared/question-gen.js::err": {
+      "complexity": 2,
+      "length": 1,
+      "line": 38
+    },
+    "shared/question-gen.js::ok": {
+      "complexity": 1,
+      "length": 1,
+      "line": 39
+    },
+    "shared/question-gen.js::str": {
+      "complexity": 1,
+      "length": 1,
+      "line": 40
+    },
+    "shared/question-gen.js::extractJson": {
+      "complexity": 4,
+      "length": 6,
+      "line": 42
+    },
+    "shared/question-gen.js::prompt": {
+      "complexity": 2,
+      "length": 5,
+      "line": 49
+    },
+    "shared/question-gen.js::buildMessages": {
+      "complexity": 5,
+      "length": 8,
+      "line": 56
+    },
+    "shared/question-gen.js::parseChoice": {
+      "complexity": 8,
+      "length": 8,
+      "line": 65
+    },
+    "shared/question-gen.js::parseMultiple": {
+      "complexity": 9,
+      "length": 11,
+      "line": 74
+    },
+    "shared/question-gen.js::parseTrueFalse": {
+      "complexity": 2,
+      "length": 4,
+      "line": 86
+    },
+    "shared/question-gen.js::parseFillBlank": {
+      "complexity": 2,
+      "length": 5,
+      "line": 91
+    },
+    "shared/question-gen.js::parseMatching": {
+      "complexity": 7,
+      "length": 13,
+      "line": 97
+    },
+    "shared/question-gen.js::parseOrdering": {
+      "complexity": 3,
+      "length": 7,
+      "line": 111
+    },
+    "shared/question-gen.js::parse": {
+      "complexity": 13,
+      "length": 19,
+      "line": 120
+    },
+    "shared/question-judge.js::kindOf": {
+      "complexity": 3,
+      "length": 3,
+      "line": 34
+    },
+    "shared/question-judge.js::optionsOf": {
+      "complexity": 4,
+      "length": 3,
+      "line": 38
+    },
+    "shared/question-judge.js::normalizeText": {
+      "complexity": 6,
+      "length": 11,
+      "line": 43
+    },
+    "shared/question-judge.js::toInt": {
+      "complexity": 5,
+      "length": 5,
+      "line": 55
+    },
+    "shared/question-judge.js::intList": {
+      "complexity": 4,
+      "length": 10,
+      "line": 61
+    },
+    "shared/question-judge.js::sameSet": {
+      "complexity": 6,
+      "length": 7,
+      "line": 72
+    },
+    "shared/question-judge.js::uniqSorted": {
+      "complexity": 3,
+      "length": 7,
+      "line": 80
+    },
+    "shared/question-judge.js::judgeChoice": {
+      "complexity": 3,
+      "length": 5,
+      "line": 88
+    },
+    "shared/question-judge.js::judgeMultiple": {
+      "complexity": 3,
+      "length": 5,
+      "line": 94
+    },
+    "shared/question-judge.js::judgeTrueFalse": {
+      "complexity": 10,
+      "length": 13,
+      "line": 100
+    },
+    "shared/question-judge.js::judgeFill": {
+      "complexity": 5,
+      "length": 10,
+      "line": 114
+    },
+    "shared/question-judge.js::pairMap": {
+      "complexity": 8,
+      "length": 21,
+      "line": 125
+    },
+    "shared/question-judge.js::judgeMatching": {
+      "complexity": 8,
+      "length": 12,
+      "line": 147
+    },
+    "shared/question-judge.js::judgeOrdering": {
+      "complexity": 11,
+      "length": 15,
+      "line": 160
+    },
+    "shared/question-judge.js::judge": {
+      "complexity": 8,
+      "length": 12,
+      "line": 177
+    },
+    "shared/quiz-ui.js::configure": {
+      "complexity": 2,
+      "length": 1,
+      "line": 22
+    },
+    "shared/quiz-ui.js::ctx": {
+      "complexity": 2,
+      "length": 1,
+      "line": 23
+    },
+    "shared/quiz-ui.js::esc": {
+      "complexity": 1,
+      "length": 1,
+      "line": 24
+    },
+    "shared/quiz-ui.js::$": {
+      "complexity": 1,
+      "length": 1,
+      "line": 25
+    },
+    "shared/quiz-ui.js::optsOf": {
+      "complexity": 4,
+      "length": 1,
+      "line": 26
+    },
+    "shared/quiz-ui.js::kindOf": {
+      "complexity": 3,
+      "length": 1,
+      "line": 27
+    },
+    "shared/quiz-ui.js::labelOf": {
+      "complexity": 1,
+      "length": 1,
+      "line": 28
+    },
+    "shared/quiz-ui.js::renderChoice": {
+      "complexity": 1,
+      "length": 5,
+      "line": 30
+    },
+    "shared/quiz-ui.js::renderMulti": {
+      "complexity": 1,
+      "length": 5,
+      "line": 36
+    },
+    "shared/quiz-ui.js::renderTrueFalse": {
+      "complexity": 1,
+      "length": 4,
+      "line": 42
+    },
+    "shared/quiz-ui.js::renderFill": {
+      "complexity": 1,
+      "length": 3,
+      "line": 47
+    },
+    "shared/quiz-ui.js::renderMatching": {
+      "complexity": 3,
+      "length": 9,
+      "line": 51
+    },
+    "shared/quiz-ui.js::renderOrdering": {
+      "complexity": 3,
+      "length": 6,
+      "line": 61
+    },
+    "shared/quiz-ui.js::inputsHtml": {
+      "complexity": 6,
+      "length": 9,
+      "line": 68
+    },
+    "shared/quiz-ui.js::bindChoice": {
+      "complexity": 1,
+      "length": 11,
+      "line": 78
+    },
+    "shared/quiz-ui.js::bindMulti": {
+      "complexity": 2,
+      "length": 11,
+      "line": 90
+    },
+    "shared/quiz-ui.js::bindTrueFalse": {
+      "complexity": 1,
+      "length": 11,
+      "line": 102
+    },
+    "shared/quiz-ui.js::bindFill": {
+      "complexity": 1,
+      "length": 4,
+      "line": 114
+    },
+    "shared/quiz-ui.js::bindMatching": {
+      "complexity": 6,
+      "length": 12,
+      "line": 119
+    },
+    "shared/quiz-ui.js::bindOrdering": {
+      "complexity": 5,
+      "length": 18,
+      "line": 132
+    },
+    "shared/quiz-ui.js::paintSel": {
+      "complexity": 2,
+      "length": 4,
+      "line": 135
+    },
+    "shared/quiz-ui.js::bindInputs": {
+      "complexity": 6,
+      "length": 9,
+      "line": 151
+    },
+    "shared/quiz-ui.js::badgeHtml": {
+      "complexity": 4,
+      "length": 6,
+      "line": 161
+    },
+    "shared/quiz-ui.js::feedbackPanel": {
+      "complexity": 8,
+      "length": 14,
+      "line": 168
+    },
+    "shared/quiz-ui.js::hideFeedback": {
+      "complexity": 2,
+      "length": 4,
+      "line": 183
+    },
+    "shared/quiz-ui.js::saleExtra": {
+      "complexity": 3,
+      "length": 9,
+      "line": 188
+    },
+    "shared/quiz-ui.js::bindWrongActions": {
+      "complexity": 13,
+      "length": 13,
+      "line": 198
+    },
+    "shared/quiz-ui.js::paintPracticeResult": {
+      "complexity": 4,
+      "length": 6,
+      "line": 212
+    },
+    "shared/quiz-ui.js::finishPractice": {
+      "complexity": 5,
+      "length": 7,
+      "line": 219
+    },
+    "shared/quiz-ui.js::submitPractice": {
+      "complexity": 6,
+      "length": 8,
+      "line": 228
+    },
+    "shared/quiz-ui.js::runAiJudgeFill": {
+      "complexity": 2,
+      "length": 6,
+      "line": 237
+    },
+    "shared/quiz-ui.js::submitSale": {
+      "complexity": 9,
+      "length": 12,
+      "line": 244
+    },
+    "shared/quiz-ui.js::submit": {
+      "complexity": 6,
+      "length": 10,
+      "line": 257
+    },
+    "shared/quiz-ui.js::paint": {
+      "complexity": 5,
+      "length": 19,
+      "line": 268
     },
     "shared/safe-dom.js::esc": {
       "complexity": 1,
@@ -5822,70 +6997,250 @@
       "length": 168,
       "line": 15
     },
+    "shared/scenarios.js::byId": {
+      "complexity": 3,
+      "length": 4,
+      "line": 31
+    },
+    "shared/scenarios.js::current": {
+      "complexity": 2,
+      "length": 1,
+      "line": 36
+    },
+    "shared/scenarios.js::optionsHtml": {
+      "complexity": 1,
+      "length": 6,
+      "line": 38
+    },
+    "shared/scenarios.js::challengeSize": {
+      "complexity": 3,
+      "length": 4,
+      "line": 46
+    },
+    "shared/scenarios.js::filterQuestions": {
+      "complexity": 7,
+      "length": 9,
+      "line": 52
+    },
+    "shared/scenarios.js::pathNodes": {
+      "complexity": 5,
+      "length": 7,
+      "line": 63
+    },
+    "shared/scenarios.js::canUseAi": {
+      "complexity": 1,
+      "length": 1,
+      "line": 71
+    },
+    "shared/scenarios.js::motionOff": {
+      "complexity": 3,
+      "length": 1,
+      "line": 73
+    },
+    "shared/selectors.js::pad": {
+      "complexity": 1,
+      "length": 1,
+      "line": 28
+    },
+    "shared/selectors.js::ymd": {
+      "complexity": 1,
+      "length": 1,
+      "line": 29
+    },
+    "shared/selectors.js::monthKey": {
+      "complexity": 1,
+      "length": 1,
+      "line": 30
+    },
+    "shared/selectors.js::startOfDay": {
+      "complexity": 1,
+      "length": 1,
+      "line": 31
+    },
+    "shared/selectors.js::isPracticeLog": {
+      "complexity": 2,
+      "length": 1,
+      "line": 32
+    },
+    "shared/selectors.js::saleLogs": {
+      "complexity": 3,
+      "length": 1,
+      "line": 33
+    },
+    "shared/selectors.js::dailyGoal": {
+      "complexity": 4,
+      "length": 5,
+      "line": 35
+    },
+    "shared/selectors.js::dayProgress": {
+      "complexity": 5,
+      "length": 10,
+      "line": 42
+    },
+    "shared/selectors.js::mileage": {
+      "complexity": 1,
+      "length": 5,
+      "line": 54
+    },
+    "shared/selectors.js::goalProgress": {
+      "complexity": 1,
+      "length": 5,
+      "line": 61
+    },
+    "shared/selectors.js::checkinsFromLogs": {
+      "complexity": 5,
+      "length": 9,
+      "line": 68
+    },
+    "shared/selectors.js::mergeCheckins": {
+      "complexity": 4,
+      "length": 9,
+      "line": 79
+    },
+    "shared/selectors.js::monthCalendar": {
+      "complexity": 5,
+      "length": 11,
+      "line": 90
+    },
+    "shared/selectors.js::streakWithShield": {
+      "complexity": 12,
+      "length": 16,
+      "line": 106
+    },
+    "shared/selectors.js::brier": {
+      "complexity": 4,
+      "length": 7,
+      "line": 123
+    },
+    "shared/selectors.js::clearedCount": {
+      "complexity": 3,
+      "length": 3,
+      "line": 131
+    },
+    "shared/selectors.js::cleanWeek": {
+      "complexity": 11,
+      "length": 11,
+      "line": 135
+    },
+    "shared/selectors.js::monthBadgeEarned": {
+      "complexity": 4,
+      "length": 5,
+      "line": 147
+    },
+    "shared/selectors.js::planComplete": {
+      "complexity": 4,
+      "length": 4,
+      "line": 153
+    },
+    "shared/selectors.js::goalHitOnce": {
+      "complexity": 6,
+      "length": 5,
+      "line": 158
+    },
+    "shared/selectors.js::achievements": {
+      "complexity": 8,
+      "length": 26,
+      "line": 168
+    },
+    "shared/selectors.js::pathNodes": {
+      "complexity": 4,
+      "length": 9,
+      "line": 196
+    },
+    "shared/share-ingest.js::tagIngest": {
+      "complexity": 3,
+      "length": 5,
+      "line": 30
+    },
+    "shared/share-ingest.js::mimeAllowed": {
+      "complexity": 3,
+      "length": 3,
+      "line": 36
+    },
+    "shared/share-ingest.js::mimeOf": {
+      "complexity": 4,
+      "length": 6,
+      "line": 40
+    },
+    "shared/share-ingest.js::kindOf": {
+      "complexity": 4,
+      "length": 6,
+      "line": 47
+    },
+    "shared/share-ingest.js::receive": {
+      "complexity": 12,
+      "length": 14,
+      "line": 55
+    },
+    "shared/share-ingest.js::attach": {
+      "complexity": 5,
+      "length": 15,
+      "line": 71
+    },
     "shared/store.js::withDefaults": {
       "complexity": 9,
       "length": 10,
-      "line": 61
+      "line": 65
     },
     "shared/store.js::pick": {
       "complexity": 3,
       "length": 8,
-      "line": 87
+      "line": 91
     },
     "shared/store.js::merge": {
       "complexity": 6,
       "length": 9,
-      "line": 97
+      "line": 101
     },
     "shared/store.js::read": {
       "complexity": 8,
       "length": 15,
-      "line": 110
+      "line": 114
     },
     "shared/store.js::write": {
       "complexity": 5,
       "length": 20,
-      "line": 133
+      "line": 137
     },
     "shared/store.js::clear": {
       "complexity": 2,
       "length": 7,
-      "line": 155
+      "line": 159
     },
     "shared/store.js::backup": {
       "complexity": 12,
       "length": 23,
-      "line": 165
+      "line": 169
     },
     "shared/store.js::dropBackups": {
       "complexity": 7,
       "length": 12,
-      "line": 190
+      "line": 194
     },
     "shared/store.js::readSchema": {
       "complexity": 5,
       "length": 9,
-      "line": 204
+      "line": 208
     },
     "shared/store.js::writeSchema": {
       "complexity": 2,
       "length": 3,
-      "line": 214
+      "line": 218
     },
     "shared/store.js::ensureSchema": {
       "complexity": 5,
       "length": 6,
-      "line": 225
+      "line": 229
     },
     "shared/store.js::repairIfCorrupt": {
       "complexity": 9,
       "length": 18,
-      "line": 233
+      "line": 237
     },
     "shared/store.js::estimate": {
       "complexity": 10,
       "length": 11,
-      "line": 253
+      "line": 257
     },
     "shared/stream-ui.js::createTypewriter": {
       "complexity": 19,
@@ -5936,6 +7291,56 @@
       "complexity": 1,
       "length": 7,
       "line": 104
+    },
+    "shared/today.js::esc": {
+      "complexity": 1,
+      "length": 3,
+      "line": 19
+    },
+    "shared/today.js::modeSwitchHtml": {
+      "complexity": 1,
+      "length": 6,
+      "line": 23
+    },
+    "shared/today.js::goalHtml": {
+      "complexity": 6,
+      "length": 8,
+      "line": 30
+    },
+    "shared/today.js::feedbackHtml": {
+      "complexity": 6,
+      "length": 10,
+      "line": 39
+    },
+    "shared/today.js::challengeSummaryHtml": {
+      "complexity": 3,
+      "length": 8,
+      "line": 50
+    },
+    "shared/untrusted.js::hasInjection": {
+      "complexity": 4,
+      "length": 8,
+      "line": 43
+    },
+    "shared/untrusted.js::cleanLabel": {
+      "complexity": 2,
+      "length": 4,
+      "line": 52
+    },
+    "shared/untrusted.js::defang": {
+      "complexity": 1,
+      "length": 3,
+      "line": 58
+    },
+    "shared/untrusted.js::wrap": {
+      "complexity": 1,
+      "length": 4,
+      "line": 62
+    },
+    "shared/untrusted.js::markIngest": {
+      "complexity": 1,
+      "length": 3,
+      "line": 69
     },
     "shared/updater.js::compareVersions": {
       "complexity": 5,

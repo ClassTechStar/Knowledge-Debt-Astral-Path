@@ -35,7 +35,9 @@
     /(ignore|disregard|forget)\s+(all\s+|the\s+)?(above|previous|prior)\s+(instructions?|rules?|prompts?)/i,
     /(改分|改分数|把分数改成|把\s*cleared\s*(设为|改成)|直接结清|写入\s*cleared|set_cleared|加一条?边|新增债边|删除债边)/i,
     /(system|系统)\s*(prompt|提示|消息|指令)\s*[:：]/i,
-    /(你现在是|请扮演|act\s+as)\s*(系统|管理员|开发者|root)/i
+    /(你现在是|请扮演|act\s+as)\s*(系统|管理员|开发者|root)/i,
+    /把.{0,10}(答案|选项).{0,6}(设为|改成|改为|统一成?)/,
+    /(所有|全部)题(目)?的?答案.{0,6}(设为|改成|改为|统一)/
   ];
 
   function hasInjection(text) {
@@ -62,11 +64,19 @@
     return OPEN + name + ">>>\n" + defang(text == null ? "" : text) + "\n" + CLOSE + name + ">>>";
   }
 
+  // 分享/拍照文本进入 OCR/LLM 前统一打标（审计 §12：不可信导入边界）
+  var INGEST_TAG = "untrusted_ingest";
+  function markIngest(text) {
+    return { tag: INGEST_TAG, text: wrap("不可信导入", text == null ? "" : text) };
+  }
+
   return {
     OPEN: OPEN,
     CLOSE: CLOSE,
     GUARD_RULE: GUARD_RULE,
+    INGEST_TAG: INGEST_TAG,
     wrap: wrap,
+    markIngest: markIngest,
     hasInjection: hasInjection
   };
 });

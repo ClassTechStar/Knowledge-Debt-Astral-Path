@@ -161,6 +161,36 @@ if (Test-Path scripts/plan_scheduler_runner.js) {
     Step "plan-scheduler-golden" { node scripts/plan_scheduler_runner.js }
 }
 
+# 6j-1) 六类题型判题金样（题库 schema v2：shared/question-judge.js ↔ Core QuestionJudge）
+if (Test-Path scripts/question_judge_runner.js) {
+    Step "question-judge-golden" { node scripts/question_judge_runner.js }
+}
+
+# 6j-2) 严格 JSON 出题协议金样（shared/question-gen.js ↔ Core QuestionGenProtocol）
+if (Test-Path scripts/question_gen_runner.js) {
+    Step "question-gen-golden" { node scripts/question_gen_runner.js }
+}
+
+# 6j-3) 派生状态用例（里程/目标/月历/成就/路径/断签保护：shared/selectors.js）
+if (Test-Path scripts/selectors_runner.js) {
+    Step "selectors-golden" { node scripts/selectors_runner.js }
+}
+
+# 6j-4) 多厂商模型预设金样（shared/model-presets.js ↔ Core ModelProviderPresets）
+if (Test-Path scripts/model_presets_runner.js) {
+    Step "model-presets-golden" { node scripts/model_presets_runner.js }
+}
+
+# 6j-5) 候选题流程门禁（未审核候选不得进入练习/销账；含 candidate/challenge 隔离用例）
+if (Test-Path scripts/verify_candidate_flow.py) {
+    Step "candidate-flow" { python scripts/verify_candidate_flow.py }
+}
+
+# 6j-6) 分享接收门禁（两安卓壳 / 鸿蒙 / 导入页 MIME 白名单一致）
+if (Test-Path scripts/verify_share_intent.py) {
+    Step "share-intent" { python scripts/verify_share_intent.py }
+}
+
 # 6j-2) 计划器跨端契约（审计 P1-2）：JS 与 C# 共用 plan-cross 金样，锁共享不变量
 if (Test-Path scripts/verify_plan_cross.py) {
     Step "plan-cross-contract" { python scripts/verify_plan_cross.py }
@@ -271,6 +301,11 @@ if (Test-Path scripts/verify_rapidocr.py) {
     Step "rapidocr" { python scripts/verify_rapidocr.py }
 }
 
+# 6t-2) 图标一致性（审计 §11：scripts/gen_icon.py 生成全部尺寸，防手工导出漂移）
+if (Test-Path scripts/gen_icon.py) {
+    Step "icon-files" { python scripts/gen_icon.py --check }
+}
+
 # 6u) 文档—代码一致性（迁移自 ReciteHelper 的文档漂移反面教材）
 if (Test-Path scripts/verify_docs_consistency.py) {
     Step "docs-consistency" { python scripts/verify_docs_consistency.py }
@@ -344,7 +379,7 @@ if (Test-Path node_modules/eslint) {
 #     避免 build·test·verify job 因缺少 Chromium 误红。
 $pwBrowsers = if ($env:PLAYWRIGHT_BROWSERS_PATH) { $env:PLAYWRIGHT_BROWSERS_PATH } else { Join-Path $env:LOCALAPPDATA 'ms-playwright' }
 if ((Test-Path node_modules/@playwright/test) -and (Test-Path $pwBrowsers)) {
-    Step "e2e-flows" { npx --no-install playwright test e2e/flows.spec.js }
+    Step "e2e-flows" { npx --no-install playwright test e2e/flows.spec.js e2e/deep-opt.spec.js e2e/smoke.spec.js }
 } else {
     Write-Host "[SKIP] 未安装 Playwright 浏览器（npm ci + npx playwright install 后可用；CI 由 browser smoke job 覆盖）" -ForegroundColor Yellow
 }

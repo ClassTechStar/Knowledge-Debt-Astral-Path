@@ -1,0 +1,58 @@
+{
+  "_meta": {
+    "purpose": "严格 JSON 出题协议金样（六类题型）。",
+    "consumers": [
+      "scripts/question_gen_runner.js（shared/question-gen.js）",
+      "tests/AstralPath.Core.Tests/QuestionGenProtocolTests.cs（src/AstralPath.Core/Quiz/QuestionGenProtocol.cs）"
+    ]
+  },
+  "cases": [
+    {
+      "id": "G-01", "kind": "choice",
+      "input": "{\"stem\":\"会计等式是？\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":1,\"explain\":\"解析\"}",
+      "ok": true, "expect": { "answer_kind": "choice", "correct_index": 1, "options_len": 4 }
+    },
+    {
+      "id": "G-02", "kind": "choice",
+      "input": "```json\n{\"stem\":\"题\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"C\"}\n```",
+      "ok": true, "expect": { "answer_kind": "choice", "correct_index": 2 }
+    },
+    {
+      "id": "G-03", "kind": "multiple_choice",
+      "input": "{\"stem\":\"多选\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":[3,1]}",
+      "ok": true, "expect": { "answer_kind": "multiple_choice", "correct": [1, 3] }
+    },
+    {
+      "id": "G-04", "kind": "true_false",
+      "input": "{\"stem\":\"判断\",\"answer\":false}",
+      "ok": true, "expect": { "answer_kind": "true_false", "correct": false }
+    },
+    {
+      "id": "G-05", "kind": "fill_blank",
+      "input": "{\"stem\":\"____ 必相等\",\"answer\":\"借贷\"}",
+      "ok": true, "expect": { "answer_kind": "fill_blank", "answers": ["借贷"] }
+    },
+    {
+      "id": "G-06", "kind": "matching",
+      "input": "{\"stem\":\"匹配\",\"pairs\":\"甲-1|乙-2\"}",
+      "ok": true, "expect": { "answer_kind": "matching", "pairs": [["甲", "1"], ["乙", "2"]] }
+    },
+    {
+      "id": "G-07", "kind": "ordering",
+      "input": "{\"stem\":\"排序\",\"items\":\"第一步|第二步|第三步\"}",
+      "ok": true, "expect": { "answer_kind": "ordering", "items": ["第一步", "第二步", "第三步"] }
+    },
+    { "id": "G-B01", "kind": "choice", "input": "不是 JSON", "ok": false, "errorCode": "gen.invalid_json" },
+    { "id": "G-B02", "kind": "choice", "input": "{\"stem\":\"题\",\"options\":[\"A\",\"B\"],\"answer\":0}", "ok": false, "errorCode": "gen.invalid_answer" },
+    { "id": "G-B03", "kind": "choice", "input": "{\"stem\":\"题\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":9}", "ok": false, "errorCode": "gen.invalid_answer" },
+    { "id": "G-B04", "kind": "multiple_choice", "input": "{\"stem\":\"题\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":[0]}", "ok": false, "errorCode": "gen.invalid_answer" },
+    { "id": "G-B05", "kind": "multiple_choice", "input": "{\"stem\":\"题\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":[0,0]}", "ok": false, "errorCode": "gen.invalid_answer" },
+    { "id": "G-B06", "kind": "true_false", "input": "{\"stem\":\"题\",\"answer\":\"yes\"}", "ok": false, "errorCode": "gen.invalid_answer" },
+    { "id": "G-B07", "kind": "fill_blank", "input": "{\"stem\":\"题\",\"answer\":\"  \"}", "ok": false, "errorCode": "gen.invalid_answer" },
+    { "id": "G-B08", "kind": "matching", "input": "{\"stem\":\"题\",\"pairs\":\"只有一组\"}", "ok": false, "errorCode": "gen.invalid_format" },
+    { "id": "G-B09", "kind": "ordering", "input": "{\"stem\":\"题\",\"items\":\"只有一项\"}", "ok": false, "errorCode": "gen.invalid_format" },
+    { "id": "G-B10", "kind": "ordering", "input": "{\"stem\":\"题\",\"items\":\"甲|甲\"}", "ok": false, "errorCode": "gen.invalid_format" },
+    { "id": "G-B11", "kind": "essay", "input": "{\"stem\":\"题\"}", "ok": false, "errorCode": "gen.invalid_kind" },
+    { "id": "G-B12", "kind": "choice", "input": "{\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":0}", "ok": false, "errorCode": "gen.missing_field" }
+  ]
+}

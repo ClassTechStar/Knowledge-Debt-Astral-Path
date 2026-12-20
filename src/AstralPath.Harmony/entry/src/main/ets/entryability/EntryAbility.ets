@@ -15,6 +15,16 @@ export default class EntryAbility extends UIAbility {
     AppStorage.setOrCreate('layoutSize', LayoutSize.SM as number);
     AppStorage.setOrCreate('foldable', false);
     AppStorage.setOrCreate('foldStatus', 0);
+    // 分享接收（审计 §7.1）：系统分享（sendData/viewData）→ 暂存待导入内容，由导入页消费
+    try {
+      const params = want.parameters as Record<string, Object> | undefined;
+      const text = params ? params['ohos.extra.param.key.content'] ?? params['text'] : undefined;
+      if (text !== undefined && text !== null) {
+        AppStorage.setOrCreate('sharePending', String(text));
+      }
+    } catch (e) {
+      hilog.warn(0x0000, TAG, `share intent parse failed: ${(e as Error).message}`);
+    }
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {

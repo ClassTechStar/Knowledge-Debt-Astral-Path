@@ -108,6 +108,29 @@ class MainActivity : AppCompatActivity(), NotifyBus.Listener {
         root.addView(content, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         nav("home")
+        handleShareIntent(intent)
+    }
+
+    /** 分享接收（审计 §7.1）：文本进 ShareInbox 并跳到藏书阁；文件提示用文件选择导入。 */
+    private fun handleShareIntent(intent: Intent?) {
+        val i = intent ?: return
+        val action = i.action ?: return
+        if (action != Intent.ACTION_SEND && action != Intent.ACTION_SEND_MULTIPLE) return
+        val text = i.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
+        if (!text.isNullOrBlank()) {
+            ShareInbox.text = text
+            Toast.makeText(this, "已接收分享文本，到「藏书阁」点「导入分享文本」", Toast.LENGTH_SHORT).show()
+            nav("materials")
+        } else {
+            Toast.makeText(this, "已接收分享文件，请在「藏书阁」用文件选择导入", Toast.LENGTH_SHORT).show()
+            nav("materials")
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleShareIntent(intent)
     }
 
     fun nav(page: String) {

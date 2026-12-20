@@ -133,6 +133,16 @@ module.exports = [
   },
   // 页面装配层：app-glue.js 直接操作页面里的全局（S/save/renderToday 等），
   // 它自己不是模块，靠 index.html 的作用域运行。
+  // 深度优化新增的 UMD 共享模块：彼此通过全局对象协作（浏览器加载顺序由生成区保证）
+  {
+    files: ["shared/candidates-ui.js", "shared/celebrate.js", "shared/challenge.js", "shared/question-gen.js", "shared/share-ingest.js", "shared/scenarios.js"],
+    languageOptions: {
+      globals: {
+        APCandidates: "readonly", APQuestionGen: "readonly", APQuestionJudge: "readonly",
+        APUntrusted: "readonly", APExposure: "readonly",
+      },
+    },
+  },
   {
     files: ["shared/app-glue.js"],
     languageOptions: {
@@ -143,6 +153,17 @@ module.exports = [
         APUpdater: "readonly",
         activeBook: "readonly", activeNodes: "readonly", activeQs: "readonly",
         esc: "readonly", toast: "readonly", scoreOf: "readonly", K: "readonly",
+        // 深度优化（S0–S4）装配用到的页面全局与 shared 模块全局
+        go: "readonly", title: "readonly", saleStep: "readonly", loadQuiz: "readonly",
+        askAgent: "readonly", goHighlightNode: "readonly", __busEmit: "readonly",
+        __refreshTodayStats: "readonly", buildQuizContext: "readonly",
+        makeQuestionFromNode: "readonly", setMatStatus: "readonly", examStatus: "readonly",
+        APSelectors: "readonly", APTodayUI: "readonly", APChallenge: "readonly",
+        APQuizUI: "readonly", APQuestionJudge: "readonly", APPlan: "readonly",
+        APCelebrate: "readonly", APCandidates: "readonly", APCandidatesUI: "readonly",
+        APProfileUI: "readonly", APPlanPath: "readonly", APModelPresets: "readonly",
+        APShareIngest: "readonly", APQuestionGen: "readonly", APScenarios: "readonly",
+        renderPlanView: "readonly", __todaySnapshot: "readonly",
       },
     },
   },
