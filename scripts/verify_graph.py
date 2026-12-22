@@ -4,7 +4,9 @@
   ① 结构：nodes/edges 数组、节点 id 唯一、标题与 why 非空；
   ② 边：端点存在、无重复边（from,to,type）、edge_type 合法、weight > 0、why 非空；
   ③ 拓扑：全图无环（含 transfer_gap——环会让「先修路径」自相矛盾）。
-用法：python scripts/verify_graph.py <graph_pack.json>
+  ④ 本体（第三轮 §8.1）：图包目录旁有 ontology.json 时按本体校验关系类型与节点 kind；
+     旧自由文本 edge_type 经 legacyRelationTypes.map 映射，映射不到的记 legacy（不判红）。
+用法：python scripts/verify_graph.py <graph_pack.json> [--strict-legacy]
 退出码：0 = 全绿；1 = 有缺口
 """
 import json
@@ -17,6 +19,7 @@ MIN_NODES = 3
 
 
 def main() -> int:
+    strict_legacy = "--strict-legacy" in sys.argv
     if len(sys.argv) < 2:
         print("用法：python scripts/verify_graph.py <graph_pack.json>")
         return 1
@@ -33,6 +36,19 @@ def main() -> int:
     problems = []
     nodes = data.get("nodes") or []
     edges = data.get("edges") or []
+
+    # 本体：可选存在。图包目录下有 ontology.json 才按本体校验（只增不破，旧包不受影响）。
+    onto_path = path.parent / "ontology.json"
+    onto = None
+    if onto_path.exists():
+        try:
+            onto = json.loads(onto_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            problems.append(f"本体文件不是合法 JSON：{onto_path.name}（{e}）")
+    onto_types = set((onto or {}).get("relationTypes") or {})
+    legacy_map = ((onto or {}).get("legacyRelationTypes") or {}).get("map") or {}
+    node_kinds = set((onto or {}).get("nodeKinds") or {})
+    legacy_used = []
     if len(nodes) < MIN_NODES:
         problems.append(f"节点过少：{len(nodes)} < {MIN_NODES}")
     if not edges:
@@ -51,6 +67,12 @@ def main() -> int:
             problems.append(f"节点 {nid} 标题为空")
         if not str(n.get("why") or "").strip():
             problems.append(f"节点 {nid} 缺 why（可溯源）")
+        if node_kinds:
+            nkind = n.get("kind")
+            if not nkind:
+                problems.append(f"节点 {nid} 缺 kind")
+            elif nkind not in node_kinds:
+                problems.append(f"节点 {nid} 的 kind 未登记本体：{nkind}")
 
     seen = set()
     adj = defaultdict(list)
@@ -66,8 +88,19 @@ def main() -> int:
         if key in seen:
             problems.append(f"重复边：{f} -> {t} ({e.get('edge_type')})")
         seen.add(key)
-        if e.get("edge_type") not in VALID_TYPES:
-            problems.append(f"edge_type 非法：{e.get('edge_type')}（{f}->{t}）")
+        etype = e.get("edge_type")
+        if onto_types:
+            # 本体模式：枚举内直接过；旧自由文本先按 map 映射，映射不到记 legacy
+            if etype not in onto_types:
+                mapped = legacy_map.get(etype)
+                if mapped and mapped in onto_types:
+                    legacy_used.append(f"{etype}→{mapped}")
+                elif strict_legacy:
+                    problems.append(f"edge_type 未登记本体：{etype}（{f}->{t}）")
+                else:
+                    legacy_used.append(str(etype))
+        elif etype not in VALID_TYPES:
+            problems.append(f"edge_type 非法：{etype}（{f}->{t}）")
         if not (e.get("weight") or 0) > 0:
             problems.append(f"weight 非正：{f}->{t} = {e.get('weight')}")
         if not str(e.get("why") or "").strip():
@@ -95,7 +128,9 @@ def main() -> int:
             print("  - " + p)
         print(f"FAILED: {path.name} 校验未过（{len(problems)} 项）")
         return 1
-    print(f"ALL GREEN · {path.name}：{len(ids)} 节点 {len(edges)} 边，无环 / 无悬空 / 无重复 / 可溯源")
+    onto_txt = f"，本体校验通过（{len(onto_types)} 种关系 / {len(node_kinds)} 种 kind）" if onto else ""
+    legacy_txt = f"，旧边类型 {len(set(legacy_used))} 种已映射或记 legacy" if legacy_used else ""
+    print(f"ALL GREEN · {path.name}：{len(ids)} 节点 {len(edges)} 边，无环 / 无悬空 / 无重复 / 可溯源{onto_txt}{legacy_txt}")
     return 0
 
 

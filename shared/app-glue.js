@@ -482,18 +482,29 @@
     try { if (window._q === q) { q._answered = 1; delete q._pendingAi; var pn = $("aiPendingNote"); if (pn) pn.remove(); } } catch (e0) { /* 作答标记失败不阻断 */ }
   }
 
-  function recordSale(q, ok, conf) {
-    S.logs.push({ kp: q.kp, ok: ok, conf: conf, ts: Date.now(), qid: q.id || "" });
+  /**
+   * 记一次销账轨作答。
+   * hintLevel：本题用到的最高提示级数（0 = 直接作答）。方案 §12 的「首答质量」
+   * 要区分「一次答对」与「看提示后答对」，所以把这口径随作答一起记下来。
+   * 只记数据，不改分也不改销账。
+   */
+  /** 近 10 次销账轨作答的准确率（用于销账判定）。 */
+  function recentAccuracy(kp, fallbackOk) {
+    var hist = (S.logs || []).filter(function (l) { return l.kp === kp && l.track !== "practice"; }).slice(-10);
+    if (!hist.length) return fallbackOk ? 1 : 0;
+    return hist.filter(function (l) { return l.ok; }).length / hist.length;
+  }
+
+  function recordSale(q, ok, conf, hintLevel) {
+    S.logs.push({ kp: q.kp, ok: ok, conf: conf, ts: Date.now(), qid: q.id || "", hint: hintLevel || 0 });
     if (S.logs.length > 500) S.logs = S.logs.slice(-500);
-    var hist = (S.logs || []).filter(function (l) { return l.kp === q.kp && l.track !== "practice"; }).slice(-10);
-    var acc = hist.length ? hist.filter(function (l) { return l.ok; }).length / hist.length : (ok ? 1 : 0);
-    S.sale[q.kp] = saleStep(S.sale[q.kp] || { streak: 0, att: 0 }, acc, conf);
+    S.sale[q.kp] = saleStep(S.sale[q.kp] || { streak: 0, att: 0 }, recentAccuracy(q.kp, ok), conf);
     try { APRuntime.markDone(S.plan, S.day || 1, q.kp); } catch (e) { /* 计划推进失败不阻断 */ }
   }
 
-  function onSaleAnswer(q, ok, conf) {
+  function onSaleAnswer(q, ok, conf, hintLevel) {
     applyMastery(q, ok, conf);
-    recordSale(q, ok, conf);
+    recordSale(q, ok, conf, hintLevel);
     syncCheckins();
     save(S);
     var sv = S.sale[q.kp];
@@ -535,6 +546,19 @@
       saleStep: saleStep, save: save, activeBook: activeBook, judge: APQuestionJudge.judge,
       saleHint: APPlan.saleHint, goHighlightNode: goHighlightNode, loadQuiz: loadQuiz, askAgent: askAgent,
       getConf: function () { var el = $("conf"); return el ? +el.value : 3; },
+      // 第三轮：错因链诊断要掌握度与今日任务数（恢复路径只推 1 步进今日）
+      mastery: function () {
+        var m = {};
+        try {
+          (activeNodes() || []).forEach(function (n) { m[n.id] = scoreOf(n.id); });
+        } catch (e) { /* 图谱未就绪时按空表处理，诊断会退化成「无链」 */ }
+        return m;
+      },
+      todayTaskCount: function () {
+        try {
+          return (S.plan || []).filter(function (i) { return i && i.day === S.day; }).length;
+        } catch (e) { return 0; }
+      },
       onSaleAnswer: onSaleAnswer, onPracticeAnswer: onPracticeAnswer,
       aiJudgeFillAllowed: function () { return S.aiJudgeFill === true && (!window.APScenarios || APScenarios.canUseAi(S)); },
       aiJudgeFill: function (q, answer) { return aiJudgeFillQuestion(q, answer); },

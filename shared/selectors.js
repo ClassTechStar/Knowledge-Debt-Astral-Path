@@ -203,6 +203,38 @@
     return out;
   }
 
+  /**
+   * 首答质量（方案 §12）：区分「一次答对」与「看提示后答对」。
+   * 只读派生，不回写任何状态。
+   * @param {Array} logs 作答日志（元素带 ok 与可选 hint 字段）
+   * @returns {{answered:number, correct:number, firstTry:number, firstTryRate:number,
+   *            hintedCorrect:number, hintedCorrectRate:number, hintDependence:number}}
+   *   - firstTry：没用过提示就答对的次数
+   *   - hintedCorrect：用过 ≥3 级提示后答对的次数（3 级以上才算「靠提示」）
+   *   - hintDependence：hintedCorrect / correct，靠提示答对占全部答对的比例
+   */
+  function firstAnswerQuality(logs) {
+    var list = (logs || []).filter(function (l) { return l && !isPracticeLog(l); });
+    var correct = 0, firstTry = 0, hintedCorrect = 0;
+    list.forEach(function (l) {
+      if (!l.ok) return;
+      correct++;
+      var hint = Number(l.hint) || 0;
+      if (hint <= 0) firstTry++;
+      else if (hint >= 3) hintedCorrect++;
+    });
+    var rate = function (a, b) { return b > 0 ? a / b : 0; };
+    return {
+      answered: list.length,
+      correct: correct,
+      firstTry: firstTry,
+      firstTryRate: rate(firstTry, correct),
+      hintedCorrect: hintedCorrect,
+      hintedCorrectRate: rate(hintedCorrect, correct),
+      hintDependence: rate(hintedCorrect, correct)
+    };
+  }
+
   return {
     DAY_MS: DAY,
     GOAL_MIN: GOAL_MIN, GOAL_MAX: GOAL_MAX, GOAL_DEFAULT: GOAL_DEFAULT,
@@ -211,6 +243,7 @@
     isPracticeLog: isPracticeLog, saleLogs: saleLogs,
     dailyGoal: dailyGoal, dayProgress: dayProgress, mileage: mileage, goalProgress: goalProgress,
     checkinsFromLogs: checkinsFromLogs, mergeCheckins: mergeCheckins, monthCalendar: monthCalendar,
-    streakWithShield: streakWithShield, brier: brier, achievements: achievements, pathNodes: pathNodes
+    streakWithShield: streakWithShield, brier: brier, achievements: achievements, pathNodes: pathNodes,
+    firstAnswerQuality: firstAnswerQuality
   };
 });

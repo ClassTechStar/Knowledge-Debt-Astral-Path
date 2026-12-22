@@ -1,0 +1,1691 @@
+{
+  "_meta": {
+    "purpose": "错因链诊断（root cause）与恢复路径金样：JS 与 C# 两端同语义对拍。",
+    "consumers": [
+      "scripts/root_cause_runner.js（shared/diagnosis.js）",
+      "tests/AstralPath.Core.Tests/RootCauseTests.cs（src/AstralPath.Core/Diagnosis/*.cs）"
+    ],
+    "notes": [
+      "edges 方向：{from,to} 表示 to 依赖 from（from 是 to 的先修）；BFS 沿先修方向回溯。",
+      "mastery 为 0..1 归一化掌握度；缺失视为 0（缺口）。",
+      "阈值口径 0.4 / 0.7（方案 §6.1，待集成方并入 FormulaConstants）。",
+      "status：missing(<0.4) / weak(<0.7) / strong(其余)。",
+      "掌握度 0..1，叙事换算成 0..10：floor(mastery*10+0.5)。"
+    ]
+  },
+  "cases": [
+    {
+      "id": "RC-01",
+      "desc": "典型两级先修链：根因落在最深的先修上",
+      "kpId": "K3",
+      "edges": [
+        {
+          "from": "K1",
+          "to": "K2"
+        },
+        {
+          "from": "K2",
+          "to": "K3"
+        }
+      ],
+      "mastery": {
+        "K1": 0.2,
+        "K2": 0.5,
+        "K3": 0.6
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "K1",
+          "mastery": 0.2,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "K3",
+            "mastery": 0.6,
+            "status": "weak",
+            "depth": 0
+          },
+          {
+            "kpId": "K2",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 1
+          },
+          {
+            "kpId": "K1",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 2
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 K3；你更可能在 K1 上有缺口（K1 掌握度 2/10）。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "K3",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "K1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "K1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "K2",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          },
+          {
+            "kpId": "K3",
+            "mastery": 0.6,
+            "status": "weak",
+            "questions": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-02",
+      "desc": "链长 3：深度上限 2 截断，更深的缺口看不见（故只按可见链定位）",
+      "kpId": "K5",
+      "edges": [
+        {
+          "from": "K1",
+          "to": "K2"
+        },
+        {
+          "from": "K2",
+          "to": "K3"
+        },
+        {
+          "from": "K3",
+          "to": "K4"
+        },
+        {
+          "from": "K4",
+          "to": "K5"
+        }
+      ],
+      "mastery": {
+        "K1": 0.1,
+        "K2": 0.2,
+        "K3": 0.3,
+        "K4": 0.9,
+        "K5": 0.8
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "K3",
+          "mastery": 0.3,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "K5",
+            "mastery": 0.8,
+            "status": "strong",
+            "depth": 0
+          },
+          {
+            "kpId": "K4",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 1
+          },
+          {
+            "kpId": "K3",
+            "mastery": 0.3,
+            "status": "missing",
+            "depth": 2
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 K5；你更可能在 K3 上有缺口（K3 掌握度 3/10）。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "K5",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "K3",
+            "mastery": 0.3,
+            "status": "missing",
+            "questions": 3
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "K3",
+            "mastery": 0.3,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "K4",
+            "mastery": 0.9,
+            "status": "strong",
+            "questions": 1
+          },
+          {
+            "kpId": "K5",
+            "mastery": 0.8,
+            "status": "strong",
+            "questions": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-03",
+      "desc": "环：先修边成环（A↔B），visited 集合防环不死循环",
+      "kpId": "A",
+      "edges": [
+        {
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "from": "B",
+          "to": "A"
+        }
+      ],
+      "mastery": {
+        "A": 0.6,
+        "B": 0.3
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "B",
+          "mastery": 0.3,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "A",
+            "mastery": 0.6,
+            "status": "weak",
+            "depth": 0
+          },
+          {
+            "kpId": "B",
+            "mastery": 0.3,
+            "status": "missing",
+            "depth": 1
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 A；你更可能在 B 上有缺口（B 掌握度 3/10）。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "A",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "B",
+            "mastery": 0.3,
+            "status": "missing",
+            "questions": 3
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "B",
+            "mastery": 0.3,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "A",
+            "mastery": 0.6,
+            "status": "weak",
+            "questions": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-03B",
+      "desc": "环（三节点 A→B→C→A）+ 深度 3：环内回边不重复展开",
+      "kpId": "A",
+      "edges": [
+        {
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "from": "C",
+          "to": "A"
+        }
+      ],
+      "mastery": {
+        "A": 0.9,
+        "B": 0.5,
+        "C": 0.7
+      },
+      "depth": 3,
+      "expect": {
+        "status": "weak",
+        "rootCause": {
+          "kpId": "B",
+          "mastery": 0.5,
+          "status": "weak"
+        },
+        "chain": [
+          {
+            "kpId": "A",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 0
+          },
+          {
+            "kpId": "C",
+            "mastery": 0.7,
+            "status": "strong",
+            "depth": 1
+          },
+          {
+            "kpId": "B",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 2
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 A；你更可能在 B 上有缺口（B 掌握度 5/10）。"
+    },
+    {
+      "id": "RC-04",
+      "desc": "孤立点：无先修，链只含自己，根因即自己",
+      "kpId": "Z9",
+      "edges": [
+        {
+          "from": "X1",
+          "to": "X2"
+        }
+      ],
+      "mastery": {
+        "Z9": 0.5
+      },
+      "depth": 2,
+      "expect": {
+        "status": "weak",
+        "rootCause": {
+          "kpId": "Z9",
+          "mastery": 0.5,
+          "status": "weak"
+        },
+        "chain": [
+          {
+            "kpId": "Z9",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 0
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 Z9；你在 Z9 上的掌握度是 5/10，先把这个基础补回来。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "Z9",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "Z9",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "Z9",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-05",
+      "desc": "无前置边表：空边表下诊断退化为单点",
+      "kpId": "N1",
+      "edges": [],
+      "mastery": {
+        "N1": 0.8
+      },
+      "depth": 2,
+      "expect": {
+        "status": "strong",
+        "rootCause": {
+          "kpId": "N1",
+          "mastery": 0.8,
+          "status": "strong"
+        },
+        "chain": [
+          {
+            "kpId": "N1",
+            "mastery": 0.8,
+            "status": "strong",
+            "depth": 0
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 N1；前置链的掌握度都在 8/10 以上，先回到 N1 再确认一次。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "N1",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "N1",
+            "mastery": 0.8,
+            "status": "strong",
+            "questions": 1
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "N1",
+            "mastery": 0.8,
+            "status": "strong",
+            "questions": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-06",
+      "desc": "mastery 缺失：不在表里的知识点视为 0（缺口）",
+      "kpId": "M2",
+      "edges": [
+        {
+          "from": "M1",
+          "to": "M2"
+        }
+      ],
+      "mastery": {
+        "M2": 0.7
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "M1",
+          "mastery": 0,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "M2",
+            "mastery": 0.7,
+            "status": "strong",
+            "depth": 0
+          },
+          {
+            "kpId": "M1",
+            "mastery": 0,
+            "status": "missing",
+            "depth": 1
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 M2；你更可能在 M1 上有缺口（M1 掌握度 0/10）。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "M2",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "M1",
+            "mastery": 0,
+            "status": "missing",
+            "questions": 3
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "M1",
+            "mastery": 0,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "M2",
+            "mastery": 0.7,
+            "status": "strong",
+            "questions": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-07A",
+      "desc": "状态边界：0.39=missing / 0.4=weak / 0.69=weak",
+      "kpId": "P3",
+      "edges": [
+        {
+          "from": "P1",
+          "to": "P2"
+        },
+        {
+          "from": "P2",
+          "to": "P3"
+        }
+      ],
+      "mastery": {
+        "P1": 0.39,
+        "P2": 0.4,
+        "P3": 0.69
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "P1",
+          "mastery": 0.39,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "P3",
+            "mastery": 0.69,
+            "status": "weak",
+            "depth": 0
+          },
+          {
+            "kpId": "P2",
+            "mastery": 0.4,
+            "status": "weak",
+            "depth": 1
+          },
+          {
+            "kpId": "P1",
+            "mastery": 0.39,
+            "status": "missing",
+            "depth": 2
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 P3；你更可能在 P1 上有缺口（P1 掌握度 4/10）。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "P3",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "P1",
+            "mastery": 0.39,
+            "status": "missing",
+            "questions": 3
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "P1",
+            "mastery": 0.39,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "P2",
+            "mastery": 0.4,
+            "status": "weak",
+            "questions": 2
+          },
+          {
+            "kpId": "P3",
+            "mastery": 0.69,
+            "status": "weak",
+            "questions": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-07B",
+      "desc": "状态边界：0.7=strong / 0.71=strong（弱档不含 0.7）",
+      "kpId": "Q2",
+      "edges": [
+        {
+          "from": "Q1",
+          "to": "Q2"
+        }
+      ],
+      "mastery": {
+        "Q1": 0.7,
+        "Q2": 0.71
+      },
+      "depth": 2,
+      "expect": {
+        "status": "strong",
+        "rootCause": {
+          "kpId": "Q1",
+          "mastery": 0.7,
+          "status": "strong"
+        },
+        "chain": [
+          {
+            "kpId": "Q2",
+            "mastery": 0.71,
+            "status": "strong",
+            "depth": 0
+          },
+          {
+            "kpId": "Q1",
+            "mastery": 0.7,
+            "status": "strong",
+            "depth": 1
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 Q2；你更可能在 Q1 上有缺口（Q1 掌握度 7/10）。"
+    },
+    {
+      "id": "RC-07C",
+      "desc": "根因即原错题：先修都没问题，缺口在题目本身",
+      "kpId": "R2",
+      "edges": [
+        {
+          "from": "R1",
+          "to": "R2"
+        }
+      ],
+      "mastery": {
+        "R1": 0.8,
+        "R2": 0.4
+      },
+      "depth": 2,
+      "expect": {
+        "status": "weak",
+        "rootCause": {
+          "kpId": "R2",
+          "mastery": 0.4,
+          "status": "weak"
+        },
+        "chain": [
+          {
+            "kpId": "R2",
+            "mastery": 0.4,
+            "status": "weak",
+            "depth": 0
+          },
+          {
+            "kpId": "R1",
+            "mastery": 0.8,
+            "status": "strong",
+            "depth": 1
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 R2；你在 R2 上的掌握度是 4/10，先把这个基础补回来。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "R2",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "R2",
+            "mastery": 0.4,
+            "status": "weak",
+            "questions": 2
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "R1",
+            "mastery": 0.8,
+            "status": "strong",
+            "questions": 1
+          },
+          {
+            "kpId": "R2",
+            "mastery": 0.4,
+            "status": "weak",
+            "questions": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-08A",
+      "desc": "根因并列：掌握度相同取深度更深者",
+      "kpId": "T3",
+      "edges": [
+        {
+          "from": "T1",
+          "to": "T2"
+        },
+        {
+          "from": "T2",
+          "to": "T3"
+        }
+      ],
+      "mastery": {
+        "T1": 0.3,
+        "T2": 0.3,
+        "T3": 0.9
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "T1",
+          "mastery": 0.3,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "T3",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 0
+          },
+          {
+            "kpId": "T2",
+            "mastery": 0.3,
+            "status": "missing",
+            "depth": 1
+          },
+          {
+            "kpId": "T1",
+            "mastery": 0.3,
+            "status": "missing",
+            "depth": 2
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 T3；你更可能在 T1 上有缺口（T1 掌握度 3/10）。"
+    },
+    {
+      "id": "RC-08B",
+      "desc": "根因并列：掌握度与深度都相同，取 kp_id 字典序较小者",
+      "kpId": "X1",
+      "edges": [
+        {
+          "from": "U1",
+          "to": "X1"
+        },
+        {
+          "from": "U2",
+          "to": "X1"
+        }
+      ],
+      "mastery": {
+        "U1": 0.2,
+        "U2": 0.2,
+        "X1": 0.9
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "U1",
+          "mastery": 0.2,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "X1",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 0
+          },
+          {
+            "kpId": "U1",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 1
+          },
+          {
+            "kpId": "U2",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 1
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 X1；你更可能在 U1 上有缺口（U1 掌握度 2/10）。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "X1",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "U1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "U1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "U2",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "X1",
+            "mastery": 0.9,
+            "status": "strong",
+            "questions": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-09",
+      "desc": "恢复路径步数上限：分叉长链 10 点截到 5 步（先丢已掌握、再丢浅层弱点）",
+      "kpId": "O",
+      "edges": [
+        {
+          "from": "A1",
+          "to": "O"
+        },
+        {
+          "from": "A2",
+          "to": "O"
+        },
+        {
+          "from": "A3",
+          "to": "O"
+        },
+        {
+          "from": "B1",
+          "to": "A1"
+        },
+        {
+          "from": "B2",
+          "to": "A1"
+        },
+        {
+          "from": "B3",
+          "to": "A2"
+        },
+        {
+          "from": "B4",
+          "to": "A2"
+        },
+        {
+          "from": "B5",
+          "to": "A3"
+        },
+        {
+          "from": "B6",
+          "to": "A3"
+        }
+      ],
+      "mastery": {
+        "O": 0.45,
+        "A1": 0.1,
+        "A2": 0.3,
+        "A3": 0.5,
+        "B1": 0.2,
+        "B2": 0.4,
+        "B3": 0.6,
+        "B4": 0.7,
+        "B5": 0.8,
+        "B6": 0.9
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "A1",
+          "mastery": 0.1,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "O",
+            "mastery": 0.45,
+            "status": "weak",
+            "depth": 0
+          },
+          {
+            "kpId": "A1",
+            "mastery": 0.1,
+            "status": "missing",
+            "depth": 1
+          },
+          {
+            "kpId": "A2",
+            "mastery": 0.3,
+            "status": "missing",
+            "depth": 1
+          },
+          {
+            "kpId": "A3",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 1
+          },
+          {
+            "kpId": "B1",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 2
+          },
+          {
+            "kpId": "B2",
+            "mastery": 0.4,
+            "status": "weak",
+            "depth": 2
+          },
+          {
+            "kpId": "B3",
+            "mastery": 0.6,
+            "status": "weak",
+            "depth": 2
+          },
+          {
+            "kpId": "B4",
+            "mastery": 0.7,
+            "status": "strong",
+            "depth": 2
+          },
+          {
+            "kpId": "B5",
+            "mastery": 0.8,
+            "status": "strong",
+            "depth": 2
+          },
+          {
+            "kpId": "B6",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 2
+          }
+        ]
+      },
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "O",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "B1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "B1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "B2",
+            "mastery": 0.4,
+            "status": "weak",
+            "questions": 2
+          },
+          {
+            "kpId": "A1",
+            "mastery": 0.1,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "B3",
+            "mastery": 0.6,
+            "status": "weak",
+            "questions": 2
+          },
+          {
+            "kpId": "O",
+            "mastery": 0.45,
+            "status": "weak",
+            "questions": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-10",
+      "desc": "恢复路径前置序：已掌握的前修若本身依赖根因，必须排在根因之后",
+      "kpId": "C3",
+      "edges": [
+        {
+          "from": "C1",
+          "to": "C2"
+        },
+        {
+          "from": "C2",
+          "to": "C3"
+        }
+      ],
+      "mastery": {
+        "C1": 0.2,
+        "C2": 0.9,
+        "C3": 0.5
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "C1",
+          "mastery": 0.2,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "C3",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 0
+          },
+          {
+            "kpId": "C2",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 1
+          },
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 2
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 C3；你更可能在 C1 上有缺口（C1 掌握度 2/10）。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "C3",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "C2",
+            "mastery": 0.9,
+            "status": "strong",
+            "questions": 1
+          },
+          {
+            "kpId": "C3",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-11",
+      "desc": "建议题数 1..3 边界：越弱建议越多（strong=1 / weak=2 / missing=3）",
+      "kpId": "D3",
+      "edges": [
+        {
+          "from": "D1",
+          "to": "D2"
+        },
+        {
+          "from": "D2",
+          "to": "D3"
+        }
+      ],
+      "mastery": {
+        "D1": 0.9,
+        "D2": 0.5,
+        "D3": 0.1
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "D3",
+          "mastery": 0.1,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "D3",
+            "mastery": 0.1,
+            "status": "missing",
+            "depth": 0
+          },
+          {
+            "kpId": "D2",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 1
+          },
+          {
+            "kpId": "D1",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 2
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 D3；你在 D3 上的掌握度是 1/10，先把这个基础补回来。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "D3",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "D2",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "D1",
+            "mastery": 0.9,
+            "status": "strong",
+            "questions": 1
+          },
+          {
+            "kpId": "D2",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          },
+          {
+            "kpId": "D3",
+            "mastery": 0.1,
+            "status": "missing",
+            "questions": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-12A",
+      "desc": "今日任务额度：今日已满 3 条，路径不再往今日塞任务（todaySlots=0）",
+      "kpId": "C3",
+      "edges": [
+        {
+          "from": "C1",
+          "to": "C2"
+        },
+        {
+          "from": "C2",
+          "to": "C3"
+        }
+      ],
+      "mastery": {
+        "C1": 0.2,
+        "C2": 0.9,
+        "C3": 0.5
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "C1",
+          "mastery": 0.2,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "C3",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 0
+          },
+          {
+            "kpId": "C2",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 1
+          },
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 2
+          }
+        ]
+      },
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 3
+      },
+      "expectPlan": {
+        "originalKpId": "C3",
+        "todaySlots": 0,
+        "todaySteps": [],
+        "steps": [
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "C2",
+            "mastery": 0.9,
+            "status": "strong",
+            "questions": 1
+          },
+          {
+            "kpId": "C3",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-12B",
+      "desc": "今日任务额度：今日 2 条仍可推 1 步进今日（路径只推 1 步）",
+      "kpId": "C3",
+      "edges": [
+        {
+          "from": "C1",
+          "to": "C2"
+        },
+        {
+          "from": "C2",
+          "to": "C3"
+        }
+      ],
+      "mastery": {
+        "C1": 0.2,
+        "C2": 0.9,
+        "C3": 0.5
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "C1",
+          "mastery": 0.2,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "C3",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 0
+          },
+          {
+            "kpId": "C2",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 1
+          },
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 2
+          }
+        ]
+      },
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 2
+      },
+      "expectPlan": {
+        "originalKpId": "C3",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "C2",
+            "mastery": 0.9,
+            "status": "strong",
+            "questions": 1
+          },
+          {
+            "kpId": "C3",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-13",
+      "desc": "叙事快照（含 0..10 换算与「Y 依赖 Z」子句）",
+      "kpId": "F3",
+      "edges": [
+        {
+          "from": "F1",
+          "to": "F2"
+        },
+        {
+          "from": "F2",
+          "to": "F3"
+        }
+      ],
+      "mastery": {
+        "F1": 0.5,
+        "F2": 0.2,
+        "F3": 0.9
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "F2",
+          "mastery": 0.2,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "F3",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 0
+          },
+          {
+            "kpId": "F2",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 1
+          },
+          {
+            "kpId": "F1",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 2
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 F3；你更可能在 F2 上有缺口（F2 掌握度 2/10），而 F2 依赖 F1（5/10）。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "F3",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "F1",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "F1",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 2
+          },
+          {
+            "kpId": "F2",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          },
+          {
+            "kpId": "F3",
+            "mastery": 0.9,
+            "status": "strong",
+            "questions": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-14",
+      "desc": "深度可配 depth=1：只看直接先修",
+      "kpId": "G3",
+      "edges": [
+        {
+          "from": "G1",
+          "to": "G2"
+        },
+        {
+          "from": "G2",
+          "to": "G3"
+        }
+      ],
+      "mastery": {
+        "G1": 0.1,
+        "G2": 0.4,
+        "G3": 0.9
+      },
+      "depth": 1,
+      "expect": {
+        "status": "weak",
+        "rootCause": {
+          "kpId": "G2",
+          "mastery": 0.4,
+          "status": "weak"
+        },
+        "chain": [
+          {
+            "kpId": "G3",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 0
+          },
+          {
+            "kpId": "G2",
+            "mastery": 0.4,
+            "status": "weak",
+            "depth": 1
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 G3；你更可能在 G2 上有缺口（G2 掌握度 4/10）。"
+    },
+    {
+      "id": "RC-15",
+      "desc": "深度可配 depth=3：三级先修全部回溯",
+      "kpId": "H4",
+      "edges": [
+        {
+          "from": "H1",
+          "to": "H2"
+        },
+        {
+          "from": "H2",
+          "to": "H3"
+        },
+        {
+          "from": "H3",
+          "to": "H4"
+        }
+      ],
+      "mastery": {
+        "H1": 0.15,
+        "H2": 0.55,
+        "H3": 0.75,
+        "H4": 0.85
+      },
+      "depth": 3,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "H1",
+          "mastery": 0.15,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "H4",
+            "mastery": 0.85,
+            "status": "strong",
+            "depth": 0
+          },
+          {
+            "kpId": "H3",
+            "mastery": 0.75,
+            "status": "strong",
+            "depth": 1
+          },
+          {
+            "kpId": "H2",
+            "mastery": 0.55,
+            "status": "weak",
+            "depth": 2
+          },
+          {
+            "kpId": "H1",
+            "mastery": 0.15,
+            "status": "missing",
+            "depth": 3
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 H4；你更可能在 H1 上有缺口（H1 掌握度 2/10）。"
+    },
+    {
+      "id": "RC-16",
+      "desc": "建议题数可注入并钳位到 1..3（1 / 9→3 / 0→1）",
+      "kpId": "C3",
+      "edges": [
+        {
+          "from": "C1",
+          "to": "C2"
+        },
+        {
+          "from": "C2",
+          "to": "C3"
+        }
+      ],
+      "mastery": {
+        "C1": 0.2,
+        "C2": 0.9,
+        "C3": 0.5
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "C1",
+          "mastery": 0.2,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "C3",
+            "mastery": 0.5,
+            "status": "weak",
+            "depth": 0
+          },
+          {
+            "kpId": "C2",
+            "mastery": 0.9,
+            "status": "strong",
+            "depth": 1
+          },
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 2
+          }
+        ]
+      },
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0,
+        "questionsOf": {
+          "C1": 1,
+          "C2": 9,
+          "C3": 0
+        }
+      },
+      "expectPlan": {
+        "originalKpId": "C3",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 1
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "C1",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 1
+          },
+          {
+            "kpId": "C2",
+            "mastery": 0.9,
+            "status": "strong",
+            "questions": 3
+          },
+          {
+            "kpId": "C3",
+            "mastery": 0.5,
+            "status": "weak",
+            "questions": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "RC-17",
+      "desc": "深度不足：链比上限短（2 级），根因即原题",
+      "kpId": "L2",
+      "edges": [
+        {
+          "from": "L1",
+          "to": "L2"
+        }
+      ],
+      "mastery": {
+        "L1": 0.6,
+        "L2": 0.2
+      },
+      "depth": 2,
+      "expect": {
+        "status": "missing",
+        "rootCause": {
+          "kpId": "L2",
+          "mastery": 0.2,
+          "status": "missing"
+        },
+        "chain": [
+          {
+            "kpId": "L2",
+            "mastery": 0.2,
+            "status": "missing",
+            "depth": 0
+          },
+          {
+            "kpId": "L1",
+            "mastery": 0.6,
+            "status": "weak",
+            "depth": 1
+          }
+        ]
+      },
+      "expectNarrate": "这道题需要 L2；你在 L2 上的掌握度是 2/10，先把这个基础补回来。",
+      "planOpts": {
+        "maxSteps": 5,
+        "todayCount": 0
+      },
+      "expectPlan": {
+        "originalKpId": "L2",
+        "todaySlots": 1,
+        "todaySteps": [
+          {
+            "kpId": "L1",
+            "mastery": 0.6,
+            "status": "weak",
+            "questions": 2
+          }
+        ],
+        "steps": [
+          {
+            "kpId": "L1",
+            "mastery": 0.6,
+            "status": "weak",
+            "questions": 2
+          },
+          {
+            "kpId": "L2",
+            "mastery": 0.2,
+            "status": "missing",
+            "questions": 3
+          }
+        ]
+      }
+    }
+  ]
+}

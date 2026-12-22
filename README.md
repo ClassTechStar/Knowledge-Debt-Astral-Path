@@ -42,7 +42,7 @@
 | 产物 | 路径 | 说明 |
 |---|---|---|
 | Web 单体版 | `deploy/monolith-web/index.html` | 844,173 字节，浏览器直接打开，全部功能可用 |
-| 自包含单文件 | `deploy/monolith-web/astralpath-monolith.html` | 33,638,034 字节（LF 规范形式；Windows CRLF 检出约 +16KB），OCR 与 ONNX 运行时全栈内联，零外部资源 |
+| 自包含单文件 | `deploy/monolith-web/astralpath-monolith.html` | 33,731,819 字节（LF 规范形式  ；Windows CRLF 检出约 +16KB），OCR 与 ONNX 运行时全栈内联，零外部资源 |
 | Windows 安装包 | `release/AstralPath-Monolith-Setup-2.7.0.exe` | WebView2 壳加载同一份 HTML，本机安装验收通过；二进制只挂 GitHub Release Assets，不进仓库 |
 | Windows 便携版 | `release/AstralPath-Portable-2.7.0/`（及同名 zip） | 免安装解压即用，.NET 10 自包含 |
 | Android APK | `release/AstralPath-Android-2.7.0-Store.apk` | WebView 同构加离线核心，versionCode 37，商店签名 |
@@ -125,6 +125,23 @@ dotnet test tests/AstralPath.Eval.Tests -c Release
 - **安全与场景**：填空 AI 辅助判默认关、仅练习轨、结果标「AI 判定」，销账轨与 `SaleStateMachine` 永不读取；
   场景配置（`shared/scenarios.js`）支持标准 / 考前冲刺 / 课堂 / 通勤 / 家长只读 / 长辈低配，仅组合既有配置、不改公式与销账口径。
 
+### 4.2 诊断链与护栏收拢（2026-12-22）
+
+- **提示阶梯**：答错不再直给解析，先给第 1 级引导（「这题在问什么？你先试了哪条路？」），
+  可逐级升级到「指位置 → 命名构造 → 给骨架 → 揭示答案 + 回述题」；第 1–4 级经泄漏自检，
+  **不含正确答案 / 选项字母 / 关键数值**（`shared/hint-ladder.js` + Core `HintLadder`
+  共用 `eval/golden/hint-ladder.json`）。
+- **错因链与恢复路径**：答错时沿先修边回溯根因（深度 2、防环），给出可点击的错因链与 ≤5 步恢复路径，
+  只推 1 步进今日任务；只讲「练什么」，不改分数与销账（`shared/diagnosis.js` + Core `Diagnosis/`）。
+- **Bloom 认知层**：题库升 schema v3，115 题全部标注 `bloom_level`（1 Remember / 2 Understand / 3 Apply / 4 Analyze）；
+  同一节点不跳级、Apply 卡住留在 Apply、层级上限 4。
+- **Rails 护栏**：危机词 / 敏感词 / 注入 / 禁词 / 证据 / 工具参数收拢为 input / dialog / retrieval / output / tool 五类 rail，
+  只检查不生成、本地规则优先（模型兜底默认关）、护栏不自激；红队基准 62 条（`scripts/rails_runner.js`）。
+- **缓存纪律**：模型调用缓存键 = sha256(输入) + 模型 + 提示版本 + 参数指纹，**键里不含用户明文**
+  （`scripts/verify_cache_keys.py`）；命中不重复出网，缓存可整片清除。
+- **图谱本体与互操作**：图包带 `ontology.json` 关系类型与节点 kind 规范（旧自由文本边映射不到记 legacy 不判红）；
+  导出层下沉 `shared/graph-export.js`，新增 GEXF / GraphML 导出供外部工具审图。
+
 ## 5. 核心公式
 
 ```text
@@ -161,23 +178,23 @@ tests/                    Core 114 · Persistence 8 · Desktop 50 · Api 70 · E
 
 | 套件 | 通过 | 说明 |
 |---|---|---|
-| Core.Tests | <!-- metrics:tests-Core -->145<!-- /metrics:tests-Core -->/145 | score、impact、sale、计划、图谱、走读金样（1e-6）与画像、智能体 v3、六类判题与出题协议回归 |
+| Core.Tests | <!-- metrics:tests-Core -->181<!-- /metrics:tests-Core -->/181 | score、impact、sale、计划、图谱、走读金样（1e-6）与画像、智能体 v3、六类判题与出题协议回归 |
 | Persistence.Tests | <!-- metrics:tests-Persistence -->8<!-- /metrics:tests-Persistence -->/8 | Postgres 与 InMemory 双模式 |
 | Desktop.Tests | <!-- metrics:tests-Desktop -->50<!-- /metrics:tests-Desktop -->/50 | Avalonia 原生 UI 绑定与导航 |
 | Api.Tests | <!-- metrics:tests-Api -->83<!-- /metrics:tests-Api -->/83 | 上传、解析、诊断、计划、agent 与 P0/P1 回归 |
 | Eval.Tests | <!-- metrics:tests-Eval -->10<!-- /metrics:tests-Eval -->/10 | 合成数据回归 + 模拟学习者评测 + 参数标定 |
 | Mcp.Tests | <!-- metrics:tests-Mcp -->25<!-- /metrics:tests-Mcp -->/25 | 本地 MCP 协议、10 工具、同意门与审计日志 |
-| 合计 | <!-- metrics:tests-Total -->321<!-- /metrics:tests-Total -->/321 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
+| 合计 | <!-- metrics:tests-Total -->357<!-- /metrics:tests-Total -->/357 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
 
 表中数字由 `scripts/verify_metrics.py` 从代码与登记表自动对拍（`<!-- metrics:* -->` 标记），漂移即 CI 红。
 
 一键验收：
 
 ```powershell
-pwsh -NoProfile -File scripts\verify_all.ps1     # <!-- metrics:gate-steps -->78<!-- /metrics:gate-steps --> 步 + 2 设备条件步 ALL GREEN
+pwsh -NoProfile -File scripts\verify_all.ps1     # <!-- metrics:gate-steps -->85<!-- /metrics:gate-steps --> 步 + 2 设备条件步 ALL GREEN
 ```
 
-脚本覆盖常量对齐、公式常量生成区（`K` 由 `FormulaConstants.cs` 注入）、意图表六方对拍（<!-- metrics:agent-intents -->26<!-- /metrics:agent-intents --> 意图，危机词 <!-- metrics:crisis-words -->19<!-- /metrics:crisis-words --> 个）、公式跨语言对拍、前端脚本语法、XSS 黄金用例（14 例）、共享内核双跑等价、生成区一致性（39 区）、状态分片黄金用例（10 例）、试卷/教材文本/智能体路由/计划调度黄金用例（29 例）、零空 catch（151 个 .cs 文件）、命名规范扫描、三端 HTML 同源、图谱性能预算、覆盖率阈值与 `dotnet format` / eslint 风格门禁。
+脚本覆盖常量对齐、公式常量生成区（`K` 由 `FormulaConstants.cs` 注入）、意图表六方对拍（<!-- metrics:agent-intents -->26<!-- /metrics:agent-intents --> 意图，危机词 <!-- metrics:crisis-words -->19<!-- /metrics:crisis-words --> 个）、公式跨语言对拍、前端脚本语法、XSS 黄金用例（14 例）、共享内核双跑等价、生成区一致性（45 区）、状态分片黄金用例（10 例）、试卷/教材文本/智能体路由/计划调度黄金用例（29 例）、第三轮新增的提示阶梯/错因链/Bloom 层级/Rails 红队/缓存键/图谱导出金样（JS 与 C# 共用同一份 fixture）、零空 catch（151 个 .cs 文件）、命名规范扫描、三端 HTML 同源、图谱性能预算、覆盖率阈值与 `dotnet format` / eslint 风格门禁。
 
 持续集成在 `.github/workflows/ci.yml`，每次 push 与 PR 自动跑构建、测试与上述门禁；覆盖率已是硬门禁（行 ≥50% / 分支 ≥40%，低于阈值即红），另有两个独立作业：Android 打包验证与 Playwright 浏览器冒烟。首次启用时 CI 红了三处，均已修复：OcrHost 的 tessdata 兜底路径缺存在性检查、Windows runner 控制台 cp1252 导致中文输出崩溃、生成块比对未归一换行。
 

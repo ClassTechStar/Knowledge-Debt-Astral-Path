@@ -36,8 +36,20 @@
       + '<div class="hint" id="mileageLine">学途里程 ' + cells + " 格（今日完成 " + (mile.doneMin || 0) + " 分钟 · " + (mile.doneTasks || 0) + " 项任务）</div>";
   }
 
-  function feedbackHtml(ok, q, extra) {
-    var why = q && (q.why || q.explain || q._aiExplain) ? String(q.why || q.explain || q._aiExplain) : "";
+  /**
+   * 反馈面板内容。
+   * panelOpts.hideWhy：答错走提示阶梯时置位——why 只在阶梯最后一级揭示，
+   * 否则面板会绕过阶梯直接泄题（练习轨不置位，保持直给反馈）。
+   */
+  /** 答错走提示阶梯时（panelOpts.hideWhy）不取 why：why 只在阶梯最后一级揭示。 */
+  function whyOf(q, hide) {
+    if (hide || !q) return "";
+    var w = q.why || q.explain || q._aiExplain;
+    return w ? String(w) : "";
+  }
+
+  function feedbackHtml(ok, q, extra, panelOpts) {
+    var why = whyOf(q, !!(panelOpts && panelOpts.hideWhy));
     return '<div class="fb-card ' + (ok ? "ok" : "err") + '">'
       + '<div class="row" style="justify-content:space-between"><strong>' + (ok ? "答对了" : "再想一想") + "</strong>"
       + '<button type="button" class="lnk" data-fb="close">收起</button></div>'

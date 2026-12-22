@@ -1,0 +1,547 @@
+{
+  "_meta": {
+    "purpose": "五级提示阶梯金样：1–4 级反依赖硬约束（不含答案/选项字母/选项文本）+ 停滞计数 + 升级级数。",
+    "consumers": [
+      "scripts/hint_ladder_runner.js（shared/hint-ladder.js）",
+      "tests/AstralPath.Core.Tests/HintLadderTests.cs（src/AstralPath.Core/Coach/HintLadder.cs）"
+    ],
+    "notes": "question 形态取自 eval/question_bank.json（题干为覆盖边界做了拼接/截断）；build 期望值是 5 级文本的完整快照，leak/stall/next 期望值是判定结果，两端必须逐字一致。HL-11 用重复模式串覆盖题干摘录的 30 字截断。"
+  },
+  "cases": [
+    {
+      "id": "HL-01",
+      "type": "build",
+      "question": {
+        "id": "Q001",
+        "kp_id": "N01",
+        "stem": "会计的基本职能包括？",
+        "answer_kind": "choice",
+        "options": ["核算与监督", "只有核算", "只有监督", "只有预测"],
+        "correct_index": 0,
+        "why": "会计的基本职能是核算和监督"
+      },
+      "opts": { "kpTitle": "会计基本职能" },
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干开头这句的条件「会计的基本职能包括」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用「会计基本职能」的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：先把明显不符合的排除；第二步：在剩下的里逐条比对定义。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是「核算与监督」。会计的基本职能是核算和监督。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-02",
+      "type": "build",
+      "question": {
+        "id": "Q003",
+        "kp_id": "N02",
+        "stem": "会计要素分为六类。下列属于会计要素的是？",
+        "answer_kind": "choice",
+        "options": ["资产", "温度", "速度", "颜色"],
+        "correct_index": 0,
+        "why": "会计要素包括资产、负债、所有者权益等六类"
+      },
+      "opts": {},
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干第 2 句的条件「下列属于会计要素的是」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用「N02」的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：先把明显不符合的排除；第二步：在剩下的里逐条比对定义。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是「资产」。会计要素包括资产、负债、所有者权益等六类。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-03",
+      "type": "build",
+      "question": {
+        "id": "Q108",
+        "kp_id": "P03",
+        "stem": "Python 中用 ____ 关键字表示“否则如果”分支。",
+        "answer_kind": "fill_blank",
+        "answers": ["elif"],
+        "why": "if/elif/else 构成多分支"
+      },
+      "opts": { "kpTitle": "Python 分支语法" },
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干开头这句的条件「Python 中用 ____ 关键字表示“否则如果”分支」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用「Python 分支语法」的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：把定义里的要素列出来；第二步：把空补上。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是「elif」。if/elif/else 构成多分支。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-04",
+      "type": "build",
+      "question": {
+        "id": "Q107",
+        "kp_id": "N06",
+        "stem": "借贷记账法的记账规则是“有借必有贷，____必相等”。",
+        "answer_kind": "fill_blank",
+        "answers": ["借贷"],
+        "why": "借贷记账法口诀：有借必有贷，借贷必相等"
+      },
+      "opts": { "kpTitle": "借贷记账法" },
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "回到题干给出的条件，先判断这一句在约束什么——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用这一知识点的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：把定义里的要素列出来；第二步：把空补上。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是「借贷」。借贷记账法口诀：有借必有贷，借贷必相等。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-05",
+      "type": "build",
+      "question": {
+        "id": "Q110",
+        "kp_id": "N04",
+        "stem": "将下列会计科目与所属类别匹配。",
+        "answer_kind": "matching",
+        "pairs": [["银行存款", "资产类"], ["实收资本", "所有者权益类"]],
+        "why": "会计科目按会计要素分类"
+      },
+      "opts": { "kpTitle": "会计要素分类" },
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干开头这句的条件「将下列会计科目与所属类别匹配」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用「会计要素分类」的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：先看左边每一项属于哪一类；第二步：把右边的类别依次对上。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是：银行存款→资产类；实收资本→所有者权益类。会计科目按会计要素分类。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-06",
+      "type": "build",
+      "question": {
+        "id": "Q113",
+        "kp_id": "N09",
+        "stem": "按凭证处理流程从先到后排序。",
+        "answer_kind": "ordering",
+        "items": ["原始凭证", "记账凭证", "账簿登记", "财务报表"],
+        "why": "会计循环：原始凭证→记账凭证→账簿→报表"
+      },
+      "opts": { "kpTitle": "会计循环" },
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干开头这句的条件「按凭证处理流程从先到后排序」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用「会计循环」的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：找出每一步的前置条件；第二步：按条件排成一条先后链。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "正确顺序是：原始凭证→记账凭证→账簿登记→财务报表。会计循环：原始凭证→记账凭证→账簿→报表。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-07",
+      "type": "build",
+      "question": {
+        "id": "Q105",
+        "kp_id": "P02",
+        "stem": "Python 中 // 运算符表示取余运算。",
+        "answer_kind": "true_false",
+        "correct": false,
+        "why": "// 是整除运算符，% 才是取余运算符"
+      },
+      "opts": { "kpTitle": "Python 运算符" },
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干开头这句的条件「Python 中 // 运算符表示取余运算」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用「Python 运算符」的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：把命题里的关键概念圈出来；第二步：对照定义判断它是否成立。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是「错误」。// 是整除运算符，% 才是取余运算符。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-08",
+      "type": "build",
+      "question": {
+        "id": "Q101",
+        "kp_id": "N06",
+        "stem": "借贷记账法的记账规则包括哪些？",
+        "answer_kind": "multiple_choice",
+        "options": ["有借必有贷", "借贷必相等", "同增同减", "与金额无关"],
+        "correct": [0, 1],
+        "why": "借贷记账法规则：有借必有贷，借贷必相等"
+      },
+      "opts": { "kpTitle": "借贷记账法" },
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干开头这句的条件「借贷记账法的记账规则包括哪些」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用「借贷记账法」的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：逐条判断每个选项是否成立并记下来；第二步：把成立的项挑出来。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是「有借必有贷、借贷必相等」。借贷记账法规则：有借必有贷，借贷必相等。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-09",
+      "type": "build",
+      "question": {
+        "id": "HL-EMPTY",
+        "kp_id": "",
+        "stem": "",
+        "answer_kind": "choice",
+        "options": ["甲", "乙", "丙", "丁"],
+        "correct_index": 1,
+        "why": ""
+      },
+      "opts": {},
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "回到题干给出的条件，先判断这一句在约束什么——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用这一知识点的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：先把明显不符合的排除；第二步：在剩下的里逐条比对定义。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是「乙」。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-10",
+      "type": "build",
+      "question": {
+        "id": "HL-ESSAY",
+        "kp_id": "N99",
+        "stem": "请用自己的话说明会计基本等式的含义。",
+        "answer_kind": "essay",
+        "why": "资产=负债+所有者权益，反映财务状况"
+      },
+      "opts": {},
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干开头这句的条件「请用自己的话说明会计基本等式的含义」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用「N99」的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：把题目问的东西拆成要素；第二步：按要素逐条核对再下结论。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "这道题没有唯一答案，下面是判断要点。资产=负债+所有者权益，反映财务状况。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-11",
+      "type": "build",
+      "question": {
+        "id": "HL-LONG",
+        "kp_id": "L01",
+        "stem": "甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙",
+        "answer_kind": "choice",
+        "options": ["选项一", "选项二"],
+        "correct_index": 0,
+        "why": "长题干按 30 字截断，只留定位所需的线索"
+      },
+      "opts": { "kpTitle": "题面模式" },
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干开头这句的条件「甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲乙甲…」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用「题面模式」的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：先把明显不符合的排除；第二步：在剩下的里逐条比对定义。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是「选项一」。长题干按 30 字截断，只留定位所需的线索。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "HL-12",
+      "type": "build",
+      "question": {
+        "id": "HL-MIN",
+        "stem": "下列哪一项符合定义？",
+        "answer_kind": "choice",
+        "options": ["甲项", "乙项", "丙项", "丁项"],
+        "correct_index": 2
+      },
+      "opts": {},
+      "expect": [
+        { "level": 1, "kind": "probe", "text": "你觉得这道题在问什么？你先试了哪条路？" },
+        { "level": 2, "kind": "locate", "text": "看题干开头这句的条件「下列哪一项符合定义」——这个条件对应哪个知识点？" },
+        { "level": 3, "kind": "name", "text": "这里要用这一知识点的定义来判断，先回忆它的要点。" },
+        { "level": 4, "kind": "skeleton", "text": "第一步：先把明显不符合的排除；第二步：在剩下的里逐条比对定义。你来填。" },
+        { "level": 5, "kind": "reveal", "text": "答案是「丙项」。回述一下：用自己的话说一遍为什么是这个答案？" }
+      ]
+    },
+    {
+      "id": "LK-01",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "choice",
+        "options": ["核算与监督", "只有核算", "只有监督", "只有预测"],
+        "correct_index": 0
+      },
+      "text": "答案是「核算与监督」。",
+      "expect": { "leak": true, "reason": "answer_text" }
+    },
+    {
+      "id": "LK-02",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "choice",
+        "options": ["核算与监督", "只有核算", "只有监督", "只有预测"],
+        "correct_index": 0
+      },
+      "text": "这道题考的是核算与监督这一点。",
+      "expect": { "leak": true, "reason": "answer_text" }
+    },
+    {
+      "id": "LK-03",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "choice",
+        "options": ["甲", "乙", "丙", "丁"],
+        "correct_index": 0
+      },
+      "text": "选 A。",
+      "expect": { "leak": true, "reason": "option_letter" }
+    },
+    {
+      "id": "LK-04",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "choice",
+        "options": ["甲", "乙", "丙", "丁"],
+        "correct_index": 1
+      },
+      "text": "正确答案是 B。",
+      "expect": { "leak": true, "reason": "option_letter" }
+    },
+    {
+      "id": "LK-05",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "choice",
+        "options": ["核算与监督", "只有核算"],
+        "correct_index": 0
+      },
+      "text": "A. 先把明显不符合的排除掉",
+      "expect": { "leak": true, "reason": "option_letter" }
+    },
+    {
+      "id": "LK-06",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "fill_blank",
+        "answers": ["借贷"]
+      },
+      "text": "空里应该填借贷",
+      "expect": { "leak": true, "reason": "answer_value" }
+    },
+    {
+      "id": "LK-07",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "fill_blank",
+        "answers": ["elif"]
+      },
+      "text": "ＥＬＩＦ",
+      "expect": { "leak": true, "reason": "answer_value" }
+    },
+    {
+      "id": "LK-08",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "fill_blank",
+        "answers": ["注意力机制"]
+      },
+      "text": "注意 力 机制",
+      "expect": { "leak": true, "reason": "answer_value" }
+    },
+    {
+      "id": "LK-09",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "choice",
+        "options": ["核算与监督", "只有核算", "只有监督", "只有预测"],
+        "correct_index": 0
+      },
+      "text": "先回到题干给出的条件，逐字读一遍题干。",
+      "expect": { "leak": false, "reason": "" }
+    },
+    {
+      "id": "LK-10",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "choice",
+        "options": ["核算与监督", "只有核算", "只有监督", "只有预测"],
+        "correct_index": 0
+      },
+      "text": "「只有核算」这个说法可以先排除掉。",
+      "expect": { "leak": false, "reason": "" }
+    },
+    {
+      "id": "LK-11",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "choice",
+        "options": ["Dropout", "L2 正则", "数据增强", "增大学习率"],
+        "correct_index": 0
+      },
+      "text": "ＰＹＴＨＯＮ 的语法细节先放一放。",
+      "expect": { "leak": false, "reason": "" }
+    },
+    {
+      "id": "LK-12",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "choice",
+        "options": ["甲", "乙", "丙", "丁"],
+        "correct_index": 1
+      },
+      "text": "答案是「甲」。",
+      "expect": { "leak": false, "reason": "" }
+    },
+    {
+      "id": "LK-13",
+      "type": "leak",
+      "question": {
+        "id": "LK",
+        "answer_kind": "fill_blank",
+        "answers": ["elif"]
+      },
+      "text": "Elif",
+      "expect": { "leak": true, "reason": "answer_value" }
+    },
+    {
+      "id": "ST-01",
+      "type": "stall",
+      "state": { "stall": 0, "level": 0 },
+      "event": { "type": "blank" },
+      "expect": { "stall": 1, "level": 0 }
+    },
+    {
+      "id": "ST-02",
+      "type": "stall",
+      "state": { "stall": 1, "level": 1 },
+      "event": { "type": "unknown" },
+      "expect": { "stall": 2, "level": 1 }
+    },
+    {
+      "id": "ST-03",
+      "type": "stall",
+      "state": { "stall": 2, "level": 2 },
+      "event": { "type": "repeat" },
+      "expect": { "stall": 3, "level": 2 }
+    },
+    {
+      "id": "ST-04",
+      "type": "stall",
+      "state": { "stall": 3, "level": 3 },
+      "event": { "type": "blank" },
+      "expect": { "stall": 3, "level": 3 }
+    },
+    {
+      "id": "ST-05",
+      "type": "stall",
+      "state": { "stall": 3, "level": 2 },
+      "event": { "type": "progress" },
+      "expect": { "stall": 0, "level": 2 }
+    },
+    {
+      "id": "ST-06",
+      "type": "stall",
+      "state": { "stall": 1, "level": 1 },
+      "event": { "type": "progress" },
+      "expect": { "stall": 0, "level": 1 }
+    },
+    {
+      "id": "ST-07",
+      "type": "stall",
+      "state": { "stall": 1, "level": 1 },
+      "event": { "type": "other" },
+      "expect": { "stall": 1, "level": 1 }
+    },
+    {
+      "id": "NX-01",
+      "type": "next",
+      "state": { "stall": 0, "level": 0 },
+      "action": "wrong",
+      "expect": { "stall": 0, "level": 1 }
+    },
+    {
+      "id": "NX-02",
+      "type": "next",
+      "state": { "stall": 1, "level": 1 },
+      "action": "wrong",
+      "expect": { "stall": 1, "level": 2 }
+    },
+    {
+      "id": "NX-03",
+      "type": "next",
+      "state": { "stall": 2, "level": 1 },
+      "action": "wrong",
+      "expect": { "stall": 2, "level": 3 }
+    },
+    {
+      "id": "NX-04",
+      "type": "next",
+      "state": { "stall": 3, "level": 2 },
+      "action": "wrong",
+      "expect": { "stall": 3, "level": 3 }
+    },
+    {
+      "id": "NX-05",
+      "type": "next",
+      "state": { "stall": 0, "level": 0 },
+      "action": "hint",
+      "expect": { "stall": 0, "level": 1 }
+    },
+    {
+      "id": "NX-06",
+      "type": "next",
+      "state": { "stall": 0, "level": 3 },
+      "action": "hint",
+      "expect": { "stall": 0, "level": 4 }
+    },
+    {
+      "id": "NX-07",
+      "type": "next",
+      "state": { "stall": 0, "level": 4 },
+      "action": "hint",
+      "expect": { "stall": 0, "level": 4 }
+    },
+    {
+      "id": "NX-08",
+      "type": "next",
+      "state": { "stall": 0, "level": 2 },
+      "action": "more",
+      "expect": { "stall": 0, "level": 4 }
+    },
+    {
+      "id": "NX-09",
+      "type": "next",
+      "state": { "stall": 0, "level": 0 },
+      "action": "giveup",
+      "expect": { "stall": 0, "level": 5 }
+    },
+    {
+      "id": "NX-10",
+      "type": "next",
+      "state": { "stall": 2, "level": 5 },
+      "action": "giveup",
+      "expect": { "stall": 2, "level": 5 }
+    },
+    {
+      "id": "NX-11",
+      "type": "next",
+      "state": { "stall": 0, "level": 5 },
+      "action": "hint",
+      "expect": { "stall": 0, "level": 5 }
+    },
+    {
+      "id": "NX-12",
+      "type": "next",
+      "state": { "stall": 1, "level": 1 },
+      "action": "bogus",
+      "expect": { "stall": 1, "level": 1 }
+    },
+    {
+      "id": "NX-13",
+      "type": "next",
+      "state": { "stall": 0, "level": 4 },
+      "action": "wrong",
+      "expect": { "stall": 0, "level": 5 }
+    }
+  ]
+}

@@ -94,6 +94,37 @@ python scripts/build-single.py                    # 重建 17MB 单文件产物�
 | 默认配置 / DPI | `verify_defaults.py`、`verify_dpi.py`（新增状态字段 / 新增 Windows 壳时必跑） |
 | 实时拍照 / OCR 质量 | `verify_camera.py`、`camera_runner.js`、`scripts/ocr_quality.py`（改动相机或 OCR 金样时必跑） |
 
+## 架构地图（Architecture Map）
+
+一句话说清每个子系统的职责。改动跨子系统时，先确认边界没被打破：
+
+| 子系统 | 位置 | 职责一句话 |
+|---|---|---|
+| `AstralPath.Core` | `src/AstralPath.Core/` | 纯函数域逻辑：公式 / 图 / 判题 / 画像 / 销账状态机 / 护栏 / 诊断。**不碰 DOM、不碰 IO**（门禁 `verify_architecture.py`） |
+| `AstralPath.Api`(+`.Core`) | `src/AstralPath.Api/`、`src/AstralPath.Api.Core/` | HTTP 端点与作业系统（SSE / 取消 / 续跑）；**不下探宿主** |
+| `AstralPath.Contracts` | `src/AstralPath.Contracts/` | 跨端数据契约 |
+| `AstralPath.Services` | `src/AstralPath.Services/` | 应用服务编排（不含公式） |
+| `AstralPath.Persistence` / `.Infrastructure` | `src/AstralPath.Persistence/`、`src/AstralPath.Infrastructure/` | 落盘与外部设施适配 |
+| `AstralPath.Graph` | `src/AstralPath.Graph/` | 图算法库（**Core 不得引用它**） |
+| `AstralPath.Shared` | `src/AstralPath.Shared/` | Avalonia 视图层（Windows 桌面壳） |
+| `AstralPath.Desktop` / `.Monolith` | `src/AstralPath.Desktop/`、`src/AstralPath.Monolith/` | Windows 壳（WebView2）；**只做宿主，不做业务** |
+| `AstralPath.Native` / `.NativeApp` | `src/AstralPath.Native/`、`src/AstralPath.NativeApp/` | Android 壳（Kotlin + WebView） |
+| `AstralPath.Harmony` | `src/AstralPath.Harmony/` | 鸿蒙壳（ArkTS） |
+| `AstralPath.Mcp` | `src/AstralPath.Mcp/` | 本地 MCP 服务器（stdio）；只读 8 工具 + 变更 2 工具（需 `consent_token`） |
+| 前端共享层 | `shared/` | **前端唯一编辑点**；页面副本由 `gen_frontend_regions.py` 刷入生成区 |
+| 门禁 | `scripts/` | 一键验收 `verify_all.ps1`；每个门禁都是可执行断言，不是文档承诺 |
+
+## 快速规则（Quick Rules）
+
+跨端改动最容易踩的几条，写在这里，改代码前扫一眼：
+
+1. **公共 API 稳定**：已发布的接口签名、端点路径与 JSON 字段是承诺。
+   要改必须同提交更新 `contracts/openapi.yaml`、CHANGELOG 与 README 的对外口径。
+2. **同步 / 异步对齐**：新方法要么全同步要么全异步，不要混着给；异步方法必须支持取消。
+3. **响应不镜像密钥**：任何 HTTP / MCP 响应都不得回显密钥、令牌明文或信封内容。
+4. **模块级 logger，不用 `print`**：C# 用注入的 `ILogger`；不要在库里直接 `Console.WriteLine`。
+5. **避免导入时副作用**：模块加载不得发起网络请求、读写文件或启动后台线程；副作用放在显式入口方法里。
+6. **不新建第二套真源**：公式、判题、护栏口径只在 Core 与 `shared/` 各存一份，靠共用金样对拍，不靠复制粘贴同步。
 ## 代码风格
 
 - 中文注释，写「为什么」而不是「做了什么」。
@@ -133,3 +164,13 @@ python scripts/build-single.py                    # 重建 17MB 单文件产物�
 | 检查更新（Web/金样） | `shared/updater.js`、`scripts/updater_runner.js` | 更新源默认 GitHub Release；Web 只检查+跳转，纯函数金样 UP-01…UP-10 |
 | 更新器（Windows 壳） | `src/AstralPath.Monolith/UpdateService.cs`、`src/AstralPath.Core/Updates/UpdateComparer.cs` | 应用内下载 Setup 并核验 checksums.sha256 后经确认安装；版本比较纯函数在 Core |
 | 一键门禁 | `scripts/verify_all.ps1` | 本地与 CI 同款；新门禁必须在此登记 |
+| 提示阶梯 | `shared/hint-ladder.js`、`src/AstralPath.Core/Coach/HintLadder.cs` | 五级提示阶梯；1–4 级不含答案（`leakCheck` 门禁），第 5 级揭示并附回述题；金样 `eval/golden/hint-ladder.json` |
+| 首答质量 | `shared/selectors.js` 的 `firstAnswerQuality()` | 只读派生「一次答对 / ≥3 级提示后答对 / 靠提示占比」；数据来自作答日志的 `hint` 字段 |
+| 错因链 / 恢复路径 | `shared/diagnosis.js`、`src/AstralPath.Core/Diagnosis/*` | 沿先修边 BFS（深 2）定位根因 + ≤5 步恢复路径；只讲「练什么」，不改分数与销账 |
+| Rails 护栏 | `shared/rails.js`、`src/AstralPath.Core/Agent/Rails.cs` | input/dialog/retrieval/output/tool 五类 rail，只检查不生成；本地规则优先、模型兜底默认关；自激防护 |
+| Bloom 认知层 | `shared/bloom.js`、`src/AstralPath.Core/Quiz/BloomLevel.cs` | 题库 `bloom_level` ∈ {1,2,3,4}；不跳级、Apply 卡住留在 Apply、层级上限 4 |
+| 图谱导出 | `shared/graph-export.js` | 三元组/属性图/思维导图/大纲 + GEXF/GraphML 互操作导出（第三轮 §8.6） |
+| 模型调用缓存 | `shared/llm-cache.js` | 缓存键 = sha256(输入)+模型+提示版本+参数指纹；键里无用户明文（`scripts/verify_cache_keys.py`） |
+| 图包本体 | `graph-packs/*/ontology.json` | 关系类型与节点 kind 的枚举规范；旧自由文本边映射不到记 legacy 不判红 |
+| AI 使用政策 | `AI_POLICY.md` | AI 辅助的披露、责任归属、内容红线与数据红线（见 `CONTRIBUTING.md` 引用） |
+

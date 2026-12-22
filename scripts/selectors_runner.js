@@ -132,4 +132,26 @@ if (fails.length) {
   for (const f of fails) console.log("  - " + f);
   process.exit(1);
 }
-console.log("ALL GREEN · selectors 用例全部通过（目标/里程/月历/成就/路径/断签保护）");
+// N) 首答质量（方案 §12）：一次答对 vs 看提示后答对
+const ql = [
+  { kp: "N01", ok: true, conf: 4, ts: t1, hint: 0 },        // 一次答对
+  { kp: "N01", ok: true, conf: 4, ts: t1 + 1000, hint: 3 },  // 3 级提示后答对
+  { kp: "N02", ok: true, conf: 3, ts: t2, hint: 1 },        // 1 级提示（不算靠提示）
+  { kp: "N02", ok: false, conf: 3, ts: t2 + 1000, hint: 4 }, // 答错不计
+  { kp: "N03", ok: true, conf: 5, ts: t2 + 2000, hint: 5 }   // 5 级（揭示）后答对
+];
+const fq = S.firstAnswerQuality(ql);
+eq(fq.answered, 4, "fq answered（练习轨与答错不计正确数）");
+eq(fq.correct, 3, "fq correct");
+eq(fq.firstTry, 1, "fq firstTry");
+eq(fq.hintedCorrect, 2, "fq hintedCorrect（≥3 级）");
+eq(fq.firstTryRate, 1 / 3, "fq firstTryRate");
+eq(fq.hintedCorrectRate, 2 / 3, "fq hintedCorrectRate");
+eq(fq.hintDependence, 2 / 3, "fq hintDependence");
+// 练习轨不计入首答质量
+eq(S.firstAnswerQuality(ql.concat([{ kp: "N04", ok: true, conf: 3, ts: t2, track: "practice" }])).answered, 4, "fq 练习轨排除");
+// 无日志时全 0，不抛
+eq(S.firstAnswerQuality([]).correct, 0, "fq 空输入");
+eq(S.firstAnswerQuality(undefined).firstTryRate, 0, "fq undefined 输入");
+
+console.log("ALL GREEN · selectors 用例全部通过（目标/里程/月历/成就/路径/断签保护/首答质量）");

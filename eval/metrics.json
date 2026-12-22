@@ -2,13 +2,13 @@
   "agentIntents": 26,
   "crisisWords": 19,
   "tests": {
-    "tests-Core": 145,
+    "tests-Core": 181,
     "tests-Persistence": 8,
     "tests-Desktop": 50,
     "tests-Api": 83,
     "tests-Eval": 10,
     "tests-Mcp": 25
   },
-  "testsTotal": 321,
-  "gateSteps": 78
+  "testsTotal": 357,
+  "gateSteps": 85
 }

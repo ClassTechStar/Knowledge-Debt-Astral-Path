@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""题库校验（schema v2：六类题型，P3 交付物补位）。
+"""题库校验（schema v3：六类题型 + Bloom 认知层标注）。
 对题库 JSON 数组断言：
   ① 规模：题数 ≥ --min（销账要求累计 ≥3 次作答，题库太小会反复曝光同一题）；
   ② 结构：id 唯一、kp_id/stem 非空、difficulty ∈ {1,2,3}；
@@ -13,7 +13,9 @@
      matching        pairs 为非空 [左, 右] 数组，左右各自不重复
      ordering        items 为 ≥2 个互异非空字符串
   ⑤ 可溯源：source 与 why 非空；
-  ⑥ 只认已审核题：status / _pending 标记为 pending 的条目不得留在题库。
+  ⑥ 只认已审核题：status / _pending 标记为 pending 的条目不得留在题库；
+  ⑦ Bloom 认知层：bloom_level 必填且 ∈ {1,2,3,4}（Evaluate/Create 不进题库，
+     一节课最高 Analyze=4），并输出各层分布供人工复核标注口径。
 用法：python scripts/verify_bank.py <question_bank.json> [--min 100]
 退出码：0 = 全绿；1 = 有缺口
 """
@@ -25,18 +27,23 @@ from pathlib import Path
 SCHEMA_FILE = Path(__file__).resolve().parent.parent / "eval" / "question_bank.schema.json"
 DEFAULT_KINDS = ["choice", "multiple_choice", "true_false", "fill_blank", "matching", "ordering"]
 DEFAULT_MIN_PER_KIND = 3
+DEFAULT_BLOOM_LEVELS = {1: "Remember", 2: "Understand", 3: "Apply", 4: "Analyze"}
 
 
 def load_schema():
+    """读 schema：题型枚举、每类下限、版本号与 Bloom 层级枚举。"""
     if SCHEMA_FILE.exists():
         try:
             s = json.loads(SCHEMA_FILE.read_text(encoding="utf-8"))
             kinds = s.get("answer_kinds") or DEFAULT_KINDS
-            return kinds, int(s.get("min_per_kind", DEFAULT_MIN_PER_KIND)), int(s.get("schema", 2))
+            blooms = {int(k): str(v) for k, v in (s.get("bloom_levels") or DEFAULT_BLOOM_LEVELS).items()}
+            required = bool(s.get("bloom_level_required", True))
+            return (kinds, int(s.get("min_per_kind", DEFAULT_MIN_PER_KIND)), int(s.get("schema", 2)),
+                    blooms, required)
         except Exception as e:  # noqa: BLE001
             print(f"[BANK] schema 文件损坏：{e}")
-            return DEFAULT_KINDS, DEFAULT_MIN_PER_KIND, 2
-    return DEFAULT_KINDS, DEFAULT_MIN_PER_KIND, 1
+            return DEFAULT_KINDS, DEFAULT_MIN_PER_KIND, 2, DEFAULT_BLOOM_LEVELS, True
+    return DEFAULT_KINDS, DEFAULT_MIN_PER_KIND, 1, DEFAULT_BLOOM_LEVELS, True
 
 
 def check_kind(q, tag, problems):
@@ -108,7 +115,7 @@ def main() -> int:
         print("[BANK] 题库应为 JSON 数组")
         return 1
 
-    kinds_allowed, min_per_kind, schema_ver = load_schema()
+    kinds_allowed, min_per_kind, schema_ver, bloom_levels, bloom_required = load_schema()
     problems = []
     if len(qs) < min_count:
         problems.append(f"题量不足：{len(qs)} < {min_count}")
@@ -117,6 +124,7 @@ def main() -> int:
     kps = Counter()
     diffs = Counter()
     kinds = Counter()
+    blooms = Counter()
     for i, q in enumerate(qs):
         tag = q.get("id") or f"#{i}"
         qid = q.get("id")
@@ -141,6 +149,12 @@ def main() -> int:
             problems.append(f"{tag} answer_kind 非法：{kind}")
         else:
             kinds[check_kind(q, tag, problems)] += 1
+        bl = q.get("bloom_level")
+        if isinstance(bl, bool) or not isinstance(bl, int) or bl not in bloom_levels:
+            if bloom_required:
+                problems.append(f"{tag} bloom_level 非法或缺失：{bl}（须 ∈ {sorted(bloom_levels)}）")
+        else:
+            blooms[bl] += 1
         if str(q.get("status") or "accepted") != "accepted" or q.get("_pending"):
             problems.append(f"{tag} 处于未审核状态（pending 候选不得进入题库）")
         if not str(q.get("source") or "").strip() or not str(q.get("why") or "").strip():
@@ -160,12 +174,16 @@ def main() -> int:
         return 1
     per_kp = sorted(kps.values())
     kind_txt = " / ".join(f"{k}:{kinds[k]}" for k in kinds_allowed)
+    bloom_txt = " / ".join(
+        f"{lv}:{bloom_levels.get(lv, '?')}:{blooms[lv]}" for lv in sorted(bloom_levels)
+    )
     print(
         f"ALL GREEN · {path.name}（schema v{schema_ver}）：{len(qs)} 题 / {len(kps)} 知识点"
         f"（每点 {per_kp[0]}~{per_kp[-1]} 题），难度 "
         + " / ".join(f"{d}:{diffs[d]}" for d in sorted(diffs))
         + f"，题型 {kind_txt}"
     )
+    print(f"[BANK] Bloom 层级分布：{bloom_txt}")
     return 0
 
 

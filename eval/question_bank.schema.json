@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "answer_kinds": [
     "choice",
     "multiple_choice",
@@ -9,5 +9,12 @@
     "ordering"
   ],
   "min_per_kind": 3,
-  "notes": "v2：在既有 choice 基础上新增五类题型；旧 100 题保持 choice 不变，判题纯函数见 src/AstralPath.Core/Quiz/QuestionJudge.cs 与 shared/question-judge.js（同一份 eval/golden/question-judge.json）。"
+  "bloom_levels": {
+    "1": "Remember",
+    "2": "Understand",
+    "3": "Apply",
+    "4": "Analyze"
+  },
+  "bloom_level_required": true,
+  "notes": "v3：在 v2 六类题型之上新增 Bloom 认知层标注——每题必须带 bloom_level ∈ {1,2,3,4}（Evaluate/Create 不进题库，一节课最高 Analyze=4）。标注口径、序列规则（一次不跳级 / Apply 卡住留在 Apply / 最高 4）与回退推断见 shared/bloom.js；C# 同语义实现见 src/AstralPath.Core/Quiz/BloomLevel.cs，两端共用 eval/golden/bloom.json 金样。"
 }

@@ -12,6 +12,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -28,6 +29,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -44,6 +46,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -60,6 +63,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -76,6 +80,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -92,6 +97,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -108,6 +114,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 3,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -124,6 +131,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -140,6 +148,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -156,6 +165,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -172,6 +182,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -188,6 +199,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 3,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -204,6 +216,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -220,6 +233,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 3,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -236,6 +250,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 3,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -252,6 +267,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 3,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -268,6 +284,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -284,6 +301,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -300,6 +318,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -316,6 +335,7 @@
     ],
     "correct_index": 1,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -332,6 +352,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -348,6 +369,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -364,6 +386,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -380,6 +403,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -396,6 +420,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -412,6 +437,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 3,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -428,6 +454,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 3,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -444,6 +471,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -460,6 +488,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -476,6 +505,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -492,6 +522,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 3,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -508,6 +539,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -524,6 +556,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -540,6 +573,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "会计基础教材",
     "why": "教材原文/课后题"
   },
@@ -556,6 +590,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -572,6 +607,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -588,6 +624,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -604,6 +641,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -620,6 +658,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -636,6 +675,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 3,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -652,6 +692,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -668,6 +709,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -684,6 +726,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -700,6 +743,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 3,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -716,6 +760,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -732,6 +777,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -748,6 +794,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -764,6 +811,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -780,6 +828,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -796,6 +845,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 3,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -812,6 +862,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -828,6 +879,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -844,6 +896,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -860,6 +913,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -876,6 +930,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -892,6 +947,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -908,6 +964,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -924,6 +981,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -940,6 +998,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -956,6 +1015,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -972,6 +1032,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -988,6 +1049,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -1004,6 +1066,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -1020,6 +1083,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -1036,6 +1100,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -1052,6 +1117,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -1068,6 +1134,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "教材正文/习题"
   },
@@ -1084,6 +1151,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1100,6 +1168,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1116,6 +1185,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1132,6 +1202,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1148,6 +1219,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1164,6 +1236,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1180,6 +1253,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1196,6 +1270,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1212,6 +1287,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1228,6 +1304,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1244,6 +1321,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1260,6 +1338,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1276,6 +1355,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 3,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1292,6 +1372,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1308,6 +1389,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1324,6 +1406,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1340,6 +1423,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1356,6 +1440,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1372,6 +1457,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1388,6 +1474,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1404,6 +1491,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1420,6 +1508,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1436,6 +1525,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1452,6 +1542,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 1,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1468,6 +1559,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1484,6 +1576,7 @@
     ],
     "correct_index": 0,
     "difficulty": 2,
+    "bloom_level": 1,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1500,6 +1593,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1516,6 +1610,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1532,6 +1627,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1548,6 +1644,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 1,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1564,6 +1661,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1580,6 +1678,7 @@
     ],
     "correct_index": 0,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1596,6 +1695,7 @@
     ],
     "correct_index": 0,
     "difficulty": 3,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "教材正文/习题"
   },
@@ -1615,6 +1715,7 @@
       1
     ],
     "difficulty": 2,
+    "bloom_level": 4,
     "source": "会计基础教材",
     "why": "借贷记账法规则：有借必有贷，借贷必相等"
   },
@@ -1635,6 +1736,7 @@
       2
     ],
     "difficulty": 2,
+    "bloom_level": 4,
     "source": "Python 入门教材",
     "why": "列表可变、元组不可变；字典键须可哈希，列表不可哈希"
   },
@@ -1655,6 +1757,7 @@
       2
     ],
     "difficulty": 2,
+    "bloom_level": 4,
     "source": "深度学习概论教材",
     "why": "Dropout、L2 正则与数据增强均可缓解过拟合；增大学习率不是正则手段"
   },
@@ -1665,6 +1768,7 @@
     "answer_kind": "true_false",
     "correct": true,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "会计基本等式反映企业财务状况"
   },
@@ -1675,6 +1779,7 @@
     "answer_kind": "true_false",
     "correct": false,
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "// 是整除运算符，% 才是取余运算符"
   },
@@ -1685,6 +1790,7 @@
     "answer_kind": "true_false",
     "correct": true,
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "反向传播的本质是链式法则求梯度"
   },
@@ -1697,6 +1803,7 @@
       "借贷"
     ],
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "会计基础教材",
     "why": "借贷记账法口诀：有借必有贷，借贷必相等"
   },
@@ -1709,6 +1816,7 @@
       "elif"
     ],
     "difficulty": 1,
+    "bloom_level": 1,
     "source": "Python 入门教材",
     "why": "if/elif/else 构成多分支"
   },
@@ -1722,6 +1830,7 @@
       "注意力机制"
     ],
     "difficulty": 2,
+    "bloom_level": 2,
     "source": "深度学习概论教材",
     "why": "Transformer 以自注意力为核心"
   },
@@ -1749,6 +1858,7 @@
       ]
     ],
     "difficulty": 2,
+    "bloom_level": 4,
     "source": "会计基础教材",
     "why": "会计科目按会计要素分类"
   },
@@ -1772,6 +1882,7 @@
       ]
     ],
     "difficulty": 1,
+    "bloom_level": 4,
     "source": "Python 入门教材",
     "why": "函数定义、返回与模块导入的基本语法"
   },
@@ -1795,6 +1906,7 @@
       ]
     ],
     "difficulty": 2,
+    "bloom_level": 4,
     "source": "深度学习概论教材",
     "why": "不同任务选用不同损失函数"
   },
@@ -1810,6 +1922,7 @@
       "财务报表"
     ],
     "difficulty": 2,
+    "bloom_level": 4,
     "source": "会计基础教材",
     "why": "会计循环：原始凭证→记账凭证→账簿→报表"
   },
@@ -1825,6 +1938,7 @@
       "再次判断"
     ],
     "difficulty": 2,
+    "bloom_level": 4,
     "source": "Python 入门教材",
     "why": "while 每轮先判断条件，再执行循环体并更新变量"
   },
@@ -1840,6 +1954,7 @@
       "更新参数"
     ],
     "difficulty": 2,
+    "bloom_level": 4,
     "source": "深度学习概论教材",
     "why": "梯度下降训练：前向→损失→反向→更新"
   }

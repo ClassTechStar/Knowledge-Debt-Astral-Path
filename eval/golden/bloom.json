@@ -1,0 +1,97 @@
+{
+  "_meta": {
+    "purpose": "Bloom 认知层标注与选题序列金样（题库 schema v3）。",
+    "consumers": [
+      "scripts/bloom_runner.js（shared/bloom.js）",
+      "tests/AstralPath.Core.Tests/BloomLevelTests.cs（src/AstralPath.Core/Quiz/BloomLevel.cs）"
+    ],
+    "levels": {
+      "1": "Remember",
+      "2": "Understand",
+      "3": "Apply",
+      "4": "Analyze"
+    },
+    "notes": "两端必须给出同样结果：levelOf 的回退表（choice 看 difficulty，其余看 answer_kind）、nextLevel 的序列规则、pickFor 的随机索引算法 floor(rng()*池长度)、sequenceOk 的跳级与 Apply 越级判定。rng 用定序序列注入，耗尽后恒 0（两端同约定）。"
+  },
+  "cases": [
+    { "id": "L-01", "api": "levelOf", "question": { "id": "Q001", "answer_kind": "choice", "difficulty": 1, "bloom_level": 1 }, "expect": 1 },
+    { "id": "L-02", "api": "levelOf", "question": { "id": "Q032", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 }, "expect": 2 },
+    { "id": "L-03", "api": "levelOf", "question": { "id": "Q012", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 }, "expect": 3 },
+    { "id": "L-04", "api": "levelOf", "question": { "id": "Q113", "answer_kind": "ordering", "difficulty": 2, "bloom_level": 4 }, "expect": 4 },
+    { "id": "L-05", "api": "levelOf", "question": { "id": "F01", "answer_kind": "choice", "difficulty": 1 }, "expect": 1 },
+    { "id": "L-06", "api": "levelOf", "question": { "id": "F02", "answer_kind": "choice", "difficulty": 2 }, "expect": 2 },
+    { "id": "L-07", "api": "levelOf", "question": { "id": "F03", "answer_kind": "choice", "difficulty": 3 }, "expect": 3 },
+    { "id": "L-08", "api": "levelOf", "question": { "id": "F04", "answer_kind": "multiple_choice", "difficulty": 2 }, "expect": 4 },
+    { "id": "L-09", "api": "levelOf", "question": { "id": "F05", "answer_kind": "true_false", "difficulty": 1 }, "expect": 2 },
+    { "id": "L-10", "api": "levelOf", "question": { "id": "F06", "answer_kind": "fill_blank", "difficulty": 1 }, "expect": 1 },
+    { "id": "L-11", "api": "levelOf", "question": { "id": "F07", "answer_kind": "matching", "difficulty": 2 }, "expect": 4 },
+    { "id": "L-12", "api": "levelOf", "question": { "id": "F08", "answer_kind": "ordering", "difficulty": 2 }, "expect": 4 },
+    { "id": "L-13", "api": "levelOf", "question": { "id": "F09", "answer_kind": "choice", "difficulty": 2, "bloom_level": 5 }, "expect": 2 },
+    { "id": "L-14", "api": "levelOf", "question": { "id": "F10" }, "expect": 2 },
+    { "id": "N-01", "api": "nextLevel", "history": [], "opts": { "calibrate": true }, "expect": 2 },
+    { "id": "N-02", "api": "nextLevel", "history": [1, 2], "opts": {}, "expect": 3 },
+    { "id": "N-03", "api": "nextLevel", "history": [1, 2, 3], "opts": { "stuck": true }, "expect": 3 },
+    { "id": "N-04", "api": "nextLevel", "history": [1, 2], "opts": { "tooEasy": true }, "expect": 4 },
+    { "id": "N-05", "api": "nextLevel", "history": [1, 2, 3], "opts": { "tooHard": true }, "expect": 3 },
+    { "id": "N-06", "api": "nextLevel", "history": [1, 2, 3, 4], "opts": {}, "expect": 4 },
+    { "id": "N-07", "api": "nextLevel", "history": [1, 2, 3, 4], "opts": { "tooEasy": true }, "expect": 4 },
+    { "id": "N-08", "api": "nextLevel", "history": [], "opts": {}, "expect": 1 },
+    { "id": "N-09", "api": "nextLevel", "history": [1, 2, 3, 4], "opts": { "stuck": true }, "expect": 4 },
+    { "id": "N-10", "api": "nextLevel", "history": [1], "opts": { "tooHard": true }, "expect": 1 },
+    { "id": "F-01", "api": "filterByLevel", "questions": [
+      { "id": "A1", "answer_kind": "choice", "difficulty": 1, "bloom_level": 1 },
+      { "id": "A2", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 },
+      { "id": "A3", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 },
+      { "id": "A4", "answer_kind": "ordering", "difficulty": 2, "bloom_level": 4 }
+    ], "level": 2, "expect": ["A2"] },
+    { "id": "F-02", "api": "filterByLevel", "questions": [
+      { "id": "A1", "answer_kind": "choice", "difficulty": 1, "bloom_level": 1 },
+      { "id": "A2", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 },
+      { "id": "A3", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 },
+      { "id": "A4", "answer_kind": "ordering", "difficulty": 2, "bloom_level": 4 }
+    ], "level": 3, "expect": ["A3"] },
+    { "id": "F-03", "api": "filterByLevel", "questions": [
+      { "id": "B1", "answer_kind": "choice", "difficulty": 1, "bloom_level": 1 },
+      { "id": "B2", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 }
+    ], "level": 3, "expect": [] },
+    { "id": "P-01", "api": "pickFor", "questions": [
+      { "id": "C1", "answer_kind": "choice", "difficulty": 1, "bloom_level": 1 },
+      { "id": "C2", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 },
+      { "id": "C3", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 },
+      { "id": "C4", "answer_kind": "ordering", "difficulty": 2, "bloom_level": 4 }
+    ], "opts": { "level": 2, "rng": [0.0] }, "expect": "C2" },
+    { "id": "P-02", "api": "pickFor", "questions": [
+      { "id": "D1", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 },
+      { "id": "D2", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 },
+      { "id": "D3", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 }
+    ], "opts": { "level": 3, "rng": [0.99] }, "expect": "D2" },
+    { "id": "P-03", "api": "pickFor", "questions": [
+      { "id": "E1", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 },
+      { "id": "E2", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 },
+      { "id": "E3", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 }
+    ], "opts": { "level": 4, "rng": [0.0] }, "expect": "E2" },
+    { "id": "P-04", "api": "pickFor", "questions": [
+      { "id": "F1", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 }
+    ], "opts": { "level": 1, "rng": [0.0] }, "expect": null },
+    { "id": "P-05", "api": "pickFor", "questions": [
+      { "id": "G1", "answer_kind": "choice", "difficulty": 1, "bloom_level": 1 },
+      { "id": "G2", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 },
+      { "id": "G3", "answer_kind": "choice", "difficulty": 3, "bloom_level": 3 }
+    ], "opts": { "history": [1, 2], "rng": [0.0] }, "expect": "G3" },
+    { "id": "P-06", "api": "pickFor", "questions": [
+      { "id": "H1", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 },
+      { "id": "H2", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 },
+      { "id": "H3", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 },
+      { "id": "H4", "answer_kind": "choice", "difficulty": 2, "bloom_level": 2 }
+    ], "opts": { "level": 2, "rng": [0.5] }, "expect": "H3" },
+    { "id": "S-01", "api": "sequenceOk", "history": [1, 2], "level": 3, "expect": true },
+    { "id": "S-02", "api": "sequenceOk", "history": [1, 2, 3], "level": 3, "expect": true },
+    { "id": "S-03", "api": "sequenceOk", "history": [1, 2, 3, 3], "level": 4, "expect": true },
+    { "id": "S-04", "api": "sequenceOk", "history": [], "level": 1, "expect": true },
+    { "id": "S-05", "api": "sequenceOk", "history": [3], "level": 1, "expect": true },
+    { "id": "S-06", "api": "sequenceOk", "history": [1, 2], "level": 4, "expect": false },
+    { "id": "S-07", "api": "sequenceOk", "history": [1, 2, 3], "level": 4, "expect": false },
+    { "id": "S-08", "api": "sequenceOk", "history": [1, 2], "level": 5, "expect": false },
+    { "id": "S-09", "api": "sequenceOk", "history": [1, 2], "level": 0, "expect": false }
+  ]
+}

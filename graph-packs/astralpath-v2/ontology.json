@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "packId": "astralpath-v2",
+  "note": "识网本体（第三轮 §8.1）：关系类型与节点 kind 的枚举规范。只增不破——现有 74 条边的 edge_type 已在枚举内，未映射的旧边标 legacy 不判红。",
+  "nodeKinds": {
+    "chapter": { "desc": "章节/骨架节点：教材目录层级上的一个可学单元" },
+    "term": { "desc": "术语节点：章节内的具体概念" },
+    "concept": { "desc": "概念节点：由抽图或人工新增的知识点（尚未出现在现有图包中）" },
+    "procedure": { "desc": "程序/流程节点：如「借贷记账法」这类可执行的步骤" },
+    "fact": { "desc": "事实节点：只需记忆的结论" },
+    "law": { "desc": "规则/定律节点：如「有借必有贷，借贷必相等」" }
+  },
+  "relationTypes": {
+    "prerequisite": {
+      "desc": "先修关系：from 是 to 的先修（先学 from 再学 to）",
+      "direction": "from→to",
+      "minWeight": 0.3,
+      "contributesToMastery": true
+    },
+    "transfer_gap": {
+      "desc": "迁移缺口：跨章迁移造成的断层，不是严格先修但影响掌握",
+      "direction": "from→to",
+      "minWeight": 0.3,
+      "contributesToMastery": false
+    },
+    "part_of": {
+      "desc": "隶属关系：from 是 to 的一部分（from→to 为 child→parent 方向）",
+      "direction": "child→parent",
+      "minWeight": 0.1,
+      "contributesToMastery": false
+    },
+    "instance_of": {
+      "desc": "实例关系：from 是 to 的一个实例",
+      "direction": "instance→concept",
+      "minWeight": 0.1,
+      "contributesToMastery": false
+    },
+    "contrasts": {
+      "desc": "对比关系：易混概念之间的辨析，无方向",
+      "direction": "bidirectional",
+      "minWeight": 0.1,
+      "contributesToMastery": false
+    }
+  },
+  "legacyRelationTypes": {
+    "note": "历史自由文本 edge_type 的映射表：映射不到的一律标 legacy 并计入报告，不判红。",
+    "map": {
+      "related": "contrasts",
+      "attach": "part_of",
+      "same": "contrasts",
+      "extends": "part_of"
+    }
+  },
+  "requiredEdgeFields": ["edge_type", "weight", "why"],
+  "requiredNodeFields": ["kp_id", "title", "kind", "why"],
+  "rules": [
+    "先修边的 weight 不得小于 relationTypes.prerequisite.minWeight，否则不参与掌握度封顶计算",
+    "part_of / instance_of / contrasts 不参与掌握度传播（contributesToMastery=false）",
+    "新增关系类型必须先在本文件登记，否则 verify_graph.py 判红"
+  ]
+}

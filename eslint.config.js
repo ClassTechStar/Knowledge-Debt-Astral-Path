@@ -140,11 +140,14 @@ module.exports = [
       globals: {
         APCandidates: "readonly", APQuestionGen: "readonly", APQuestionJudge: "readonly",
         APUntrusted: "readonly", APExposure: "readonly",
+        // 第三轮新增共享模块的全局名（页面生成区在运行时挂到 window）
+        APHintLadder: "readonly", APDiagnosis: "readonly", APRails: "readonly",
+        APBloom: "readonly", APCache: "readonly", APGraphExport: "readonly",
       },
     },
   },
   {
-    files: ["shared/app-glue.js"],
+    files: ["shared/app-glue.js", "shared/quiz-ui.js"],
     languageOptions: {
       globals: {
         S: "readonly", save: "readonly", renderToday: "readonly",
@@ -160,6 +163,7 @@ module.exports = [
         makeQuestionFromNode: "readonly", setMatStatus: "readonly", examStatus: "readonly",
         APSelectors: "readonly", APTodayUI: "readonly", APChallenge: "readonly",
         APQuizUI: "readonly", APQuestionJudge: "readonly", APPlan: "readonly",
+        APHintLadder: "readonly", APDiagnosis: "readonly",
         APCelebrate: "readonly", APCandidates: "readonly", APCandidatesUI: "readonly",
         APProfileUI: "readonly", APPlanPath: "readonly", APModelPresets: "readonly",
         APShareIngest: "readonly", APQuestionGen: "readonly", APScenarios: "readonly",

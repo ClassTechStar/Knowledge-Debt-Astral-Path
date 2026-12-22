@@ -191,6 +191,30 @@ if (Test-Path scripts/verify_share_intent.py) {
     Step "share-intent" { python scripts/verify_share_intent.py }
 }
 
+# 6n-3) 第三轮（诊断链 / 提示阶梯 / Bloom 层级 / Rails 护栏 / 缓存纪律 / 图谱导出）
+#      每项都是 JS 与 C# 共用同一份 eval/golden 金样，两端语义必须一致
+if (Test-Path scripts/hint_ladder_runner.js) {
+    Step "hint-ladder-golden" { node scripts/hint_ladder_runner.js }
+}
+if (Test-Path scripts/root_cause_runner.js) {
+    Step "root-cause-golden" { node scripts/root_cause_runner.js }
+}
+if (Test-Path scripts/bloom_runner.js) {
+    Step "bloom-golden" { node scripts/bloom_runner.js }
+}
+if (Test-Path scripts/rails_runner.js) {
+    Step "rails-redteam" { node scripts/rails_runner.js }
+}
+if (Test-Path scripts/llm_cache_runner.js) {
+    Step "llm-cache-golden" { node scripts/llm_cache_runner.js }
+}
+if (Test-Path scripts/graph_export_runner.js) {
+    Step "graph-export-golden" { node scripts/graph_export_runner.js }
+}
+if (Test-Path scripts/verify_cache_keys.py) {
+    Step "cache-keys" { python scripts/verify_cache_keys.py }
+}
+
 # 6j-2) 计划器跨端契约（审计 P1-2）：JS 与 C# 共用 plan-cross 金样，锁共享不变量
 if (Test-Path scripts/verify_plan_cross.py) {
     Step "plan-cross-contract" { python scripts/verify_plan_cross.py }
@@ -379,7 +403,7 @@ if (Test-Path node_modules/eslint) {
 #     避免 build·test·verify job 因缺少 Chromium 误红。
 $pwBrowsers = if ($env:PLAYWRIGHT_BROWSERS_PATH) { $env:PLAYWRIGHT_BROWSERS_PATH } else { Join-Path $env:LOCALAPPDATA 'ms-playwright' }
 if ((Test-Path node_modules/@playwright/test) -and (Test-Path $pwBrowsers)) {
-    Step "e2e-flows" { npx --no-install playwright test e2e/flows.spec.js e2e/deep-opt.spec.js e2e/smoke.spec.js }
+    Step "e2e-flows" { npx --no-install playwright test e2e/flows.spec.js e2e/deep-opt.spec.js e2e/smoke.spec.js e2e/hint-ladder.spec.js }
 } else {
     Write-Host "[SKIP] 未安装 Playwright 浏览器（npm ci + npx playwright install 后可用；CI 由 browser smoke job 覆盖）" -ForegroundColor Yellow
 }
