@@ -56,12 +56,16 @@ def draw_master(size: int = 1024):
 
 
 def png_size(path: Path):
-    """读 PNG 尺寸（宽, 高）：只解析 IHDR 块，不解码像素、不依赖 Pillow。"""
+    """读 PNG 尺寸（宽, 高）：只解析 IHDR 块，不解码像素、不依赖 Pillow。
+
+    检出的是 Git LFS 指针文本时（CI 未开 lfs 检出）返回 None——
+    此时应报「文件不是 PNG」而不是抛 traceback。
+    """
     raw = path.read_bytes()[:24]
     if len(raw) < 24 or raw[:8] != b"\x89PNG\r\n\x1a\n":
-        raise ValueError(f"{path.name} 不是合法 PNG")
+        return None
     if raw[12:16] != b"IHDR":
-        raise ValueError(f"{path.name} 缺少 IHDR 块")
+        return None
     w, h = struct.unpack(">II", raw[16:24])
     return w, h
 
@@ -79,7 +83,9 @@ def main() -> int:
                 problems.append(f"缺 {p.relative_to(ROOT)}")
                 continue
             got = png_size(p)
-            if got != (s, s):
+            if got is None:
+                problems.append(f"{p.name} 不是 PNG（若是 Git LFS 指针，检查 CI 是否开启 lfs 检出）")
+            elif got != (s, s):
                 problems.append(f"{p.name} 尺寸 {got} != {(s, s)}")
             continue
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -97,7 +103,9 @@ def main() -> int:
                 problems.append(f"缺 {p.relative_to(ROOT)}")
                 continue
             got = png_size(p)
-            if got != (s, s):
+            if got is None:
+                problems.append(f"{p.relative_to(ROOT)} 不是 PNG（若是 Git LFS 指针，检查 CI 是否开启 lfs 检出）")
+            elif got != (s, s):
                 problems.append(f"{p.relative_to(ROOT)} 尺寸 {got} != {(s, s)}")
             continue
         p.parent.mkdir(parents=True, exist_ok=True)
