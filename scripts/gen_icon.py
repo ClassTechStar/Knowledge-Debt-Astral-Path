@@ -7,10 +7,19 @@
 用法：python scripts/gen_icon.py          # 生成全部图标
       python scripts/gen_icon.py --check  # 只校验文件存在且尺寸正确
 """
+import struct
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+# Pillow 只在「生成」路径需要（画图）；「校验」路径只读 PNG 头部尺寸，用标准库即可。
+# 为什么分开放：门禁脚本在 CI 上不装第三方依赖（requirements.txt 明写「全用标准库」），
+# 校验步骤若硬依赖 Pillow，CI 上会直接 ModuleNotFoundError 把作业判红。
+def _load_pil():
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError as e:      # 只有生成路径缺依赖才算问题
+        raise SystemExit("生成图标需要 Pillow：pip install Pillow（校验模式不需要）") from e
+    return Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "deploy" / "icons"
@@ -22,7 +31,8 @@ FG = (251, 251, 252, 255)    # --surface #fbfbfc
 ACCENT = (13, 114, 217, 255) # --primary #0D72D9
 
 
-def draw_master(size: int = 1024) -> Image.Image:
+def draw_master(size: int = 1024):
+    Image, ImageDraw, ImageFont = _load_pil()
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     pad = int(size * 0.06)
@@ -45,22 +55,35 @@ def draw_master(size: int = 1024) -> Image.Image:
     return img
 
 
+def png_size(path: Path):
+    """读 PNG 尺寸（宽, 高）：只解析 IHDR 块，不解码像素、不依赖 Pillow。"""
+    raw = path.read_bytes()[:24]
+    if len(raw) < 24 or raw[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError(f"{path.name} 不是合法 PNG")
+    if raw[12:16] != b"IHDR":
+        raise ValueError(f"{path.name} 缺少 IHDR 块")
+    w, h = struct.unpack(">II", raw[16:24])
+    return w, h
+
+
 def main() -> int:
     check = "--check" in sys.argv[1:]
     problems = []
     master = None if check else draw_master(1024)
+    # 生成路径要用 Pillow 的重采样滤镜（校验路径不需要 Pillow，见 _load_pil 注释）
+    lanczos = None if check else _load_pil()[0].LANCZOS
     for s in SIZES:
         p = OUT / f"astralpath-icon-{s}.png"
         if check:
             if not p.exists():
                 problems.append(f"缺 {p.relative_to(ROOT)}")
                 continue
-            with Image.open(p) as im:
-                if im.size != (s, s):
-                    problems.append(f"{p.name} 尺寸 {im.size} != {(s, s)}")
+            got = png_size(p)
+            if got != (s, s):
+                problems.append(f"{p.name} 尺寸 {got} != {(s, s)}")
             continue
         p.parent.mkdir(parents=True, exist_ok=True)
-        master.resize((s, s), Image.LANCZOS).save(p, optimize=True)
+        master.resize((s, s), lanczos).save(p, optimize=True)
     ico = OUT / "astralpath-icon.ico"
     if check:
         if not ico.exists():
@@ -73,12 +96,12 @@ def main() -> int:
             if not p.exists():
                 problems.append(f"缺 {p.relative_to(ROOT)}")
                 continue
-            with Image.open(p) as im:
-                if im.size != (s, s):
-                    problems.append(f"{p.relative_to(ROOT)} 尺寸 {im.size} != {(s, s)}")
+            got = png_size(p)
+            if got != (s, s):
+                problems.append(f"{p.relative_to(ROOT)} 尺寸 {got} != {(s, s)}")
             continue
         p.parent.mkdir(parents=True, exist_ok=True)
-        master.resize((s, s), Image.LANCZOS).save(p, optimize=True)
+        master.resize((s, s), lanczos).save(p, optimize=True)
     if problems:
         print("图标校验 FAILED：")
         for x in problems:
