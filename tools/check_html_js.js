@@ -14,7 +14,8 @@ try {
   console.log("JS parse OK", js.length);
 } catch (e) {
   console.log("JS PARSE ERROR", e.message);
-  // show nearby line
+  // 只报行号：整段内联 JS 没有源文件名，V8 的栈里只有 "line N"
   const m = /line (\d+)/.exec(e.stack || "");
+  console.log("  at line", m ? m[1] : "?");
   process.exit(2);
 }

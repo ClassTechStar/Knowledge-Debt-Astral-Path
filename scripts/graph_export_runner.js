@@ -4,7 +4,6 @@
 // 用法：node scripts/graph_export_runner.js
 // 退出码：0 = ALL GREEN；1 = 与金样不一致
 "use strict";
-const fs = require("fs");
 const path = require("path");
 const G = require(path.join(__dirname, "..", "shared", "graph-export.js"));
 

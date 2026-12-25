@@ -2,19 +2,25 @@
 # 全量接口端到端验证（动态取真实 ID 与凭据，避免假数据造成的误判）
 set -u
 BASE="http://127.0.0.1:5190"
-PY="C:/Users/18948/.workbuddy/binaries/python/versions/3.13.12/python.exe"
+PY="${PY:-python}"   # 允许覆盖；写死个人解释器路径会让脚本在别人机器上直接跑不动
 WORK="/tmp/astralpath_smoke"
 mkdir -p "$WORK"
 PASS=0; FAIL=0; FAILED_LIST=""
 
 # 注意：本机 curl 为原生 Windows 二进制，无法识别 MSYS 的 /tmp 路径，
 #       故不用 curl -o 写文件，而是用命令替换取回响应体后由 bash 重定向落盘。
+#       请求体同理：MSYS 把非 ASCII 命令行参数按系统 ANSI（CP936）转码再交给原生 curl，
+#       中文 body 到服务端就成了非法 UTF-8（曾让 9 个接口假红）。所以 body 先落 UTF-8 文件，
+#       再用 --data-binary @<Windows 路径> 发送，让字节完全绕开命令行编码转换。
 capture() { # method path [json] -> 设置全局 CODE / 写 WORK/body.json
-  local m="$1" p="$2" body="${3:-}" resp code bodytext
+  local m="$1" p="$2" body="${3:-}" resp code bodytext req
   if [ -n "$body" ]; then
+    printf '%s' "$body" > "$WORK/req.json"
+    req="$WORK/req.json"
+    if command -v cygpath >/dev/null 2>&1; then req=$(cygpath -w "$req"); fi
     resp=$(curl -s -w "\n%{http_code}" -X "$m" "$BASE$p" \
            -H "Content-Type: application/json" ${TOKEN:+-H "Authorization: Bearer $TOKEN"} \
-           -d "$body" --max-time 25)
+           --data-binary "@$req" --max-time 25)
   else
     resp=$(curl -s -w "\n%{http_code}" -X "$m" "$BASE$p" \
            ${TOKEN:+-H "Authorization: Bearer $TOKEN"} --max-time 25)
@@ -36,6 +42,18 @@ probe() { # method path [json] [expect]
     case "$code" in 2*|3*) PASS=$((PASS+1)); printf "  [OK]   %-3s %s\n" "$code" "$m $p";;
     *) FAIL=$((FAIL+1)); printf "  [FAIL] %-3s %s\n" "$code" "$m $p"; FAILED_LIST="$FAILED_LIST\n  $m $p -> $code";; esac
   fi
+}
+
+probe_in() { # method path [json] "允许的状态码列表（空格分隔）"
+  local m="$1" p="$2" body="${3:-}" allow=" ${4:-} " code
+  capture "$m" "$p" "$body"
+  code="$CODE"
+  case "$allow" in
+    *" $code "*) PASS=$((PASS+1)); printf "  [OK]   %-3s %s
+" "$code" "$m $p";;
+    *) FAIL=$((FAIL+1)); printf "  [FAIL] %-3s %s (允许 %s)
+" "$code" "$m $p" "${4:-}"; FAILED_LIST="$FAILED_LIST\n  $m $p -> $code 允许 ${4:-}";;
+  esac
 }
 
 # 从上次响应的 data 层取字段（支持 a.b.0.c 形式）
@@ -99,7 +117,9 @@ probe GET  "/v1/materials/today-from-books"
 if [ -n "$QID" ]; then probe GET "/v1/questions/$QID"; fi
 
 echo "=== 6) 账户（真实演示凭据 demo@astralpath.local / demo123456）==="
-probe POST "/api/v1/auth/register" '{"email":"smoke@astralpath.local","password":"smoke123456","displayName":"冒烟账号"}'
+# 邮箱每次带时间戳：写死地址第二次跑就 409（注册幂等），脚本会误报成接口故障
+SMOKE_EMAIL="smoke$(date +%s)@astralpath.local"
+probe POST "/api/v1/auth/register" "{\"email\":\"$SMOKE_EMAIL\",\"password\":\"smoke123456\",\"displayName\":\"冒烟账号\"}"
 probe POST "/api/v1/auth/sessions" '{"email":"demo@astralpath.local","password":"demo123456"}'
 TOKEN=$(data_get "accessToken")
 echo "     取得令牌：${TOKEN:0:12}…"
@@ -148,7 +168,8 @@ probe GET  "/v1/profile/demo-student-a/features"
 probe GET  "/v1/profile/demo-student-a/tags"
 probe GET  "/v1/profile/demo-student-a/radar"
 probe GET  "/v1/profile/demo-student-a/timeline"
-probe GET  "/v1/profile/no-such-student/features" "" 404
+# 归属校验开着时是 403（不披露他人/不存在学生的存在性），关掉时才是 404；两种都算对
+probe_in GET "/v1/profile/no-such-student/features" "" "403 404"
 probe POST "/v1/profile/demo-student-a/tags" '{"tag":"压力大","domain":"sensitive","weight":1.0}' 422
 probe POST "/v1/profile/demo-student-a/tags" '{"tag":"节律型","domain":"pace","weight":0.9}'
 probe POST "/v1/profile/demo-student-a/opt-out" '{}'
@@ -187,19 +208,21 @@ fi
 probe POST "/internal/v1/kb/import" '{"ownerUserId":"demo-student-a","items":[{"title":"导入 A","visibility":"public","courseCode":"LINALG","text":"导入正文 A"}]}'
 
 echo "=== 12) 前端页面与静态资源 ==="
+# 根路径是 API 的落地页；产品界面在 deploy/monolith-web/index.html（不挂在 API 上）。
+# 这里只验「默认文档生效 + 落地页品牌口径 + /index.html 可达」，不拿单体页的导航项当标准。
 _ui=$(curl -s -w "\n%{http_code}" "$BASE/" --max-time 25)
 UI_CODE="${_ui##*$'\n'}"
 printf '%s' "${_ui%$'\n'*}" > "$WORK/ui.html"
 UI_SIZE=$([ -f "$WORK/ui.html" ] && wc -c < "$WORK/ui.html" || echo 0)
 UI_TITLE=$(grep -o "<title>[^<]*</title>" "$WORK/ui.html" 2>/dev/null | head -1)
-UI_NAV=$(grep -c "data-page=" "$WORK/ui.html" 2>/dev/null || echo 0)
-UI_BRAND=$(grep -c "Knowledge Debt: Astral Path" "$WORK/ui.html" 2>/dev/null || echo 0)
-echo "  状态码=$UI_CODE 字节=$UI_SIZE 导航项=$UI_NAV 品牌全称出现次数=$UI_BRAND"
+UI_INDEX=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/index.html" --max-time 25)
+UI_BRAND=$(grep -c "知债" "$WORK/ui.html" 2>/dev/null || echo 0)
+echo "  根=$UI_CODE /index.html=$UI_INDEX 字节=$UI_SIZE 品牌出现次数=$UI_BRAND"
 echo "  $UI_TITLE"
-if [ "$UI_CODE" = "200" ] && [ "$UI_NAV" -gt 5 ] && [ "$UI_BRAND" -gt 0 ]; then
-  PASS=$((PASS+1)); echo "  [OK]   前端页面可访问、导航完整、品牌口径完整"
+if [ "$UI_CODE" = "200" ] && [ "$UI_INDEX" = "200" ] && [ "$UI_BRAND" -gt 0 ]; then
+  PASS=$((PASS+1)); echo "  [OK]   根路径默认文档生效、落地页品牌口径完整"
 else
-  FAIL=$((FAIL+1)); echo "  [FAIL] 前端页面异常"; FAILED_LIST="$FAILED_LIST\n  GET / -> $UI_CODE"
+  FAIL=$((FAIL+1)); echo "  [FAIL] 前端页面异常"; FAILED_LIST="$FAILED_LIST\n  GET / -> $UI_CODE (index.html $UI_INDEX)"
 fi
 SW=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/swagger/index.html" --max-time 25)
 echo "  Swagger=$SW"

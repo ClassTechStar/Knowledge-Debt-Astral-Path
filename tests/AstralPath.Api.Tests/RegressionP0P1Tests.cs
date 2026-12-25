@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
@@ -53,6 +54,26 @@ public class RegressionP0P1Tests : IClassFixture<WebApplicationFactory<Program>>
         var client = _factory.CreateClient();
         var resp = await client.PostAsync(path,
             new StringContent("null", Encoding.UTF8, "application/json"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, resp.StatusCode);
+        Assert.Equal("VALIDATION_ERROR", await ErrorCode(resp));
+    }
+
+    // 非 UTF-8 请求体（客户端把 GBK 中文直接塞进 body）：坏字节要到 JsonElement.GetString()
+    // 才暴露，曾经穿透成 500「Cannot transcode invalid UTF-8 JSON text」；必须是 400。
+    [Theory]
+    [InlineData("/v1/study-groups/match")]
+    [InlineData("/v1/micro-lessons/assemble")]
+    public async Task P11_Invalid_Utf8_Body_Returns_400(string path)
+    {
+        var client = _factory.CreateClient();
+        var bytes = Encoding.ASCII.GetBytes("{\"kpId\":\"")
+            .Concat(new byte[] { 0xFF })
+            .Concat(Encoding.ASCII.GetBytes("\"}"))
+            .ToArray();
+        var content = new ByteArrayContent(bytes);
+        content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+        var resp = await client.PostAsync(path, content);
 
         Assert.Equal(HttpStatusCode.BadRequest, resp.StatusCode);
         Assert.Equal("VALIDATION_ERROR", await ErrorCode(resp));

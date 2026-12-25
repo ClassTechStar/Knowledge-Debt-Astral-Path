@@ -127,7 +127,7 @@ description: >-
 ## 6. 验证证据（截至 2026-09-28，AstralPath v2.2.0）
 
 - **12 本真实教材 MLP 验收**：OCR 12/12（文本书文本层直读、扫描书自动全页 OCR）；
-  图谱 12/12（30–51 节点 / 47–133 边，建图 <0.1s/本）；`docs/mlp-acceptance-2026-09-28.md`
+  图谱 12/12（30–51 节点 / 47–133 边，建图 <0.1s/本）；验收报告原在 `docs/`，随目录精简移除
 - **13 本 6,720 页全量**：2,519 节点 / 2,662 边；产物 `kg-deep-test/*.mindmap.{json,md}`
 - **引擎横评**：PaddleOCR vs RapidOCR 平行基准（`tools/bench_ocr_engines.py`）、
   `tools/ocr_regression.py` 12/12 PASS

@@ -275,28 +275,44 @@ public sealed class PostgresKnowledgeRepository : IKnowledgeRepository, IAsyncDi
     {
         try
         {
-            await EnsureSchemaAsync(ct);
-            var ds = await DataSourceAsync(ct);
-            await using var conn = await ds.OpenConnectionAsync(ct);
-            await using var cmd = NewCommand(conn);
-            cmd.CommandText = """
-                SELECT
-                  (SELECT count(*) FROM kb_documents)::int                                   AS docs,
-                  (SELECT count(*) FROM kb_chunks)::int                                      AS chunks,
-                  (SELECT count(*) FROM pg_indexes WHERE indexname = 'idx_kb_chunks_embedding_hnsw')::int AS hnsw,
-                  (SELECT count(*) FROM pg_indexes WHERE indexname = 'idx_kb_documents_fts')::int         AS fts;
-                """;
-            await using var reader = await cmd.ExecuteReaderAsync(ct);
-            var hnsw = 0; var fts = 0;
-            if (await reader.ReadAsync(ct)) { hnsw = reader.GetInt32(2); fts = reader.GetInt32(3); }
-            return new PersistenceDiagnostics("postgres", true, _options.VectorDimensions,
-                $"hnsw={hnsw},gin_fts={fts}", null);
+            return await DiagnosePostgresAsync(ct);
         }
         catch (Exception ex)
         {
-            return new PersistenceDiagnostics("postgres", false, null, null, ex.Message);
+            return Failure(ex);
         }
     }
+
+    /// <summary>连库实测一次；异常交给 DiagnosticsAsync 统一翻译（棘轮要求它的形态保持稳定）。</summary>
+    private async Task<PersistenceDiagnostics> DiagnosePostgresAsync(CancellationToken ct)
+    {
+        await EnsureSchemaAsync(ct);
+        var ds = await DataSourceAsync(ct);
+        await using var conn = await ds.OpenConnectionAsync(ct);
+        await using var cmd = NewCommand(conn);
+        cmd.CommandText = """
+            SELECT
+              (SELECT count(*) FROM kb_documents)::int                                   AS docs,
+              (SELECT count(*) FROM kb_chunks)::int                                      AS chunks,
+              (SELECT count(*) FROM pg_indexes WHERE indexname = 'idx_kb_chunks_embedding_hnsw')::int AS hnsw,
+              (SELECT count(*) FROM pg_indexes WHERE indexname = 'idx_kb_documents_fts')::int         AS fts;
+            """;
+        await using var reader = await cmd.ExecuteReaderAsync(ct);
+        var hnsw = 0; var fts = 0;
+        if (await reader.ReadAsync(ct)) { hnsw = reader.GetInt32(2); fts = reader.GetInt32(3); }
+        return new PersistenceDiagnostics("postgres", true, _options.VectorDimensions,
+            $"hnsw={hnsw},gin_fts={fts}", null);
+    }
+
+    /// <summary>
+    /// 把诊断异常翻译成人能读懂的不可达说明：健康检查只等 3 秒，取消的含义是「没等到响应」，
+    /// 别把 .NET 的 "The operation was canceled." 原样丢给运维面板。
+    /// </summary>
+    private static PersistenceDiagnostics Failure(Exception ex) =>
+        ex is OperationCanceledException
+            ? new PersistenceDiagnostics("postgres", false, null, null,
+                "连接超时（3 秒内未获得数据库响应），数据库不可达")
+            : new PersistenceDiagnostics("postgres", false, null, null, ex.Message);
 
     private static void AddParams(NpgsqlCommand cmd, string id, string title, string owner,
         string vis, string course, string[] tags, string body)

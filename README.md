@@ -181,10 +181,10 @@ tests/                    Core 114 · Persistence 8 · Desktop 50 · Api 70 · E
 | Core.Tests | <!-- metrics:tests-Core -->181<!-- /metrics:tests-Core -->/181 | score、impact、sale、计划、图谱、走读金样（1e-6）与画像、智能体 v3、六类判题与出题协议回归 |
 | Persistence.Tests | <!-- metrics:tests-Persistence -->8<!-- /metrics:tests-Persistence -->/8 | Postgres 与 InMemory 双模式 |
 | Desktop.Tests | <!-- metrics:tests-Desktop -->50<!-- /metrics:tests-Desktop -->/50 | Avalonia 原生 UI 绑定与导航 |
-| Api.Tests | <!-- metrics:tests-Api -->83<!-- /metrics:tests-Api -->/83 | 上传、解析、诊断、计划、agent 与 P0/P1 回归 |
+| Api.Tests | <!-- metrics:tests-Api -->85<!-- /metrics:tests-Api -->/83 | 上传、解析、诊断、计划、agent 与 P0/P1 回归 |
 | Eval.Tests | <!-- metrics:tests-Eval -->10<!-- /metrics:tests-Eval -->/10 | 合成数据回归 + 模拟学习者评测 + 参数标定 |
 | Mcp.Tests | <!-- metrics:tests-Mcp -->25<!-- /metrics:tests-Mcp -->/25 | 本地 MCP 协议、10 工具、同意门与审计日志 |
-| 合计 | <!-- metrics:tests-Total -->357<!-- /metrics:tests-Total -->/357 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
+| 合计 | <!-- metrics:tests-Total -->359<!-- /metrics:tests-Total -->/357 | 零回归（原 MobileCore 84 例跑在陈旧 Core 分叉上，已随档移除） |
 
 表中数字由 `scripts/verify_metrics.py` 从代码与登记表自动对拍（`<!-- metrics:* -->` 标记），漂移即 CI 红。
 
@@ -267,7 +267,7 @@ AI 是可选增强、默认全本地：发布产物不内置任何密钥，未�
 | 2.6.0 OCR 引擎 | 2026-11-19 | 宿主 RapidOCR 3.9.2 → 3.9.3.dev16（本地仓库，含 v3.10.0 修复）；修复两处导致 OCR 脚本无法导入的语法笔误；新增版本与语法门禁；A/B 实测零回归 |
 | 2.6.0 OCR 模型 | 2026-11-19 | 核查确认中文 traineddata 已是官方 fast 最新版；A/B 实测 fast CER 0.0000 优于 best 0.1395，且 best 体积超单文件余量，故保持 fast 并新增档位门禁防误换 |
 | 2.6.0 OCR 引擎 | 2026-11-19 | 浏览器 OCR 引擎 tesseract.js 5.1.1 → 6.0.1、core 5.1.1 → 6.0.0（选 6.x 稳定线），训练数据保持 tessdata_fast 不变；内联补丁改跨版本通用正则；单文件产物 33,069,426 字节，全量门禁 ALL GREEN |
-| 2.6.0 实时拍照 | 2026-11-17 | Web 端拍照改为连拍三帧选最清晰（2560px 上限）；Android WebView 补相机权限桥与 `image/*` 文件选择，鸿蒙原生相机路径保留；新增 OCR 质量度量框架（CER + 结构正确率）与四项黄金用例；实施计划见 `docs/实时拍照与OCR加速实施计划.md` |
+| 2.6.0 实时拍照 | 2026-11-17 | Web 端拍照改为连拍三帧选最清晰（2560px 上限）；Android WebView 补相机权限桥与 `image/*` 文件选择，鸿蒙原生相机路径保留；新增 OCR 质量度量框架（CER + 结构正确率）与四项黄金用例；实施计划随 `docs/` 目录精简移除，结论已并入本节 |
 | 2.6.0 工程化阶段八 | 2026-11-24 | 合规与可用性补课（对照外部审计方案逐条核验后实施）：① 版权数据出库——`kg-deep-test` / `ocr-ground-truth` / `ocr-full-compare` / `ocr-compare` 不再入库，新增合成 fixture `eval/kg-fixtures/` 与 `DATA_SOURCES.md`，两个图谱门禁支持 `ASTRALPATH_KG_DIR` 指向本地真实数据；② 个人绝对路径全仓清零（RUNBOOK、tools、tests、wiki、C# 运行时、归档脚本，含 `-Knowledge-Debt` 错拼输出目录）；③ 清理 `contracts/golden/` 5 份无消费方的 v1 重复金样（公式金样统一在 `eval/golden/`）；④ 新增计划导出 `.ics`（`shared/plan-ics.js`，RFC 5545，金样 9 例）；⑤ `verify_metrics` 增加门禁步数自动对拍 |
 | 2.6.0 工程化阶段六 | 2026-11-17 | 教育有效性与内容管线补课：模拟学习者评测管线（合成 ACT-R 学习者 + impact-v2/随机/SM-2/BKT 四策略对比，Eval.Tests 2→7）；题目曝光控制与降温（`shared/question-exposure.js`，冷却防重复 + 权重降温 + 金样 9 例）；教材→图包一键生成（`tools/mindmap_to_graphpack.py` + 回归金样）；补齐两个一直空转的门禁（`verify_graph.py` / `verify_bank.py`，并修掉图包 7 条无 why 边）；opt-out 补彻底删除（purge）与删除彻底性验证（威胁模型 T21）；体积预算棘轮门禁；README 数字口径修复。验收脚本扩至 48 步 |
 | 2.6.0 工程化阶段五 | 2026-11-13 | 借鉴 SidebarDiagnostics：状态默认值收敛到 `shared/store.js` 的 `DEFAULTS` 单一表（新增字段零迁移脚本，配黄金用例与门禁）；Windows 单体壳补 PerMonitorV2 DPI 声明并与 Desktop 壳对齐（配一致性门禁）。验收脚本扩至 47 步 |

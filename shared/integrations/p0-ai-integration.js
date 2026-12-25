@@ -34,7 +34,6 @@
     ct: "G+vZ14c3nSwsIM/3jAPxxw75VlbbQ4URIyq9cugKDb7ToHcC+gPjOn4iM7EXyVybZhyTpr6FMn4IwP54S7YtCggxHHwQhKgiGhKqmUbMt01+0a9v4OF4L0ZlDKb/GWo3yAG70tFA3Fk9a7D9hYwpUicQbsiJjlNq3YX9E5OUWFKTanzrnjHnnnOJnhU=" };
 
   function b64u8(s) { var b = atob(s), n = b.length, u = new Uint8Array(n); for (var i = 0; i < n; i++) u[i] = b.charCodeAt(i); return u; }
-  function u8b64(u) { var s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
 
   var _dek = null, _dekP = null;
   function getDek() {

@@ -31,6 +31,90 @@ public sealed class ApiBootstrapper
 
     private static readonly JsonSerializerOptions JsonOpts = new(JsonSerializerDefaults.Web);
 
+    /// <summary>
+    /// 「请求体解码失败」判定：JSON 语法错误，或 body 里混进了非 UTF-8 字节。
+    /// 为什么单独判：System.Text.Json 对 JsonElement 的字符串是惰性转码的，坏字节一直要到
+    /// GetString() 才抛 InvalidOperationException/DecoderFallbackException。这是客户端错误，
+    /// 不该落进 500 分支——否则一个坏字节就把「服务内部错误」报给调用方，日志里也看不出是入参问题。
+    /// </summary>
+    private static bool IsMalformedJsonBody(Exception ex) =>
+        ex is JsonException or System.Text.DecoderFallbackException
+        || (ex is InvalidOperationException
+            && ex.Message.Contains("Cannot transcode", StringComparison.Ordinal));
+
+    /// <summary>
+    /// 全局异常兜底中间件：把各类异常统一成 ApiFailure 形状（500 不回声内部细节）。
+    /// 独立成方法的原因：它原先长在 <see cref="Build"/> 里，而 Build 是复杂度棘轮基线函数。
+    /// </summary>
+    private static void UseErrorEnvelope(WebApplication app)
+    {
+        app.Use(async (context, next) =>
+        {
+            try
+            {
+                await next();
+            }
+            catch (BadHttpRequestException ex)
+            {
+                context.Response.StatusCode = 400;
+                context.Response.ContentType = "application/json; charset=utf-8";
+                await context.Response.WriteAsJsonAsync(new
+                {
+                    data = (object?)null,
+                    error = new { code = "VALIDATION_ERROR", message = ex.Message, details = new { } },
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
+            {
+                context.Response.StatusCode = 499;
+            }
+            catch (Exception ex) when (IsMalformedJsonBody(ex))
+            {
+                context.Response.StatusCode = 400;
+                context.Response.ContentType = "application/json; charset=utf-8";
+                await context.Response.WriteAsJsonAsync(new
+                {
+                    data = (object?)null,
+                    error = new
+                    {
+                        code = "VALIDATION_ERROR",
+                        message = "请求体不是合法的 UTF-8 JSON",
+                        details = new { type = ex.GetType().Name }
+                    },
+                    traceId = context.TraceIdentifier
+                });
+            }
+            catch (Exception ex)
+            {
+                var status = ex switch
+                {
+                    FileNotFoundException => 404,
+                    DirectoryNotFoundException => 404,
+                    UnauthorizedAccessException => 403,
+                    InvalidDataException => 400,
+                    IOException => 503,
+                    TimeoutException => 504,
+                    _ => 500
+                };
+                context.Response.StatusCode = status;
+                context.Response.ContentType = "application/json; charset=utf-8";
+                Console.WriteLine($"[AstralPath] unhandled {context.Request.Method} {context.Request.Path}: {ex}");
+                await context.Response.WriteAsJsonAsync(new
+                {
+                    data = (object?)null,
+                    error = new
+                    {
+                        code = status == 500 ? "INTERNAL_ERROR" : "REQUEST_ERROR",
+                        message = status == 500 ? "服务内部错误，请稍后重试" : ex.Message,
+                        details = new { type = ex.GetType().Name }
+                    },
+                    traceId = context.TraceIdentifier
+                });
+            }
+        });
+    }
+
     /// <summary>从已知的学生维路由中取出学生 id；识别不到返回 null（此时不做归属校验）。</summary>
     private static string? ExtractRouteStudentId(string path)
     {
@@ -266,55 +350,8 @@ public sealed class ApiBootstrapper
         ReportPersistenceHealth(builder.Configuration, snapshotOptions, snapshotLoad);
 
         // 全局异常兜底：避免未捕获异常变成空白 500，统一 ApiFailure 形状
-        app.Use(async (context, next) =>
-        {
-            try
-            {
-                await next();
-            }
-            catch (BadHttpRequestException ex)
-            {
-                context.Response.StatusCode = 400;
-                context.Response.ContentType = "application/json; charset=utf-8";
-                await context.Response.WriteAsJsonAsync(new
-                {
-                    data = (object?)null,
-                    error = new { code = "VALIDATION_ERROR", message = ex.Message, details = new { } },
-                    traceId = context.TraceIdentifier
-                });
-            }
-            catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
-            {
-                context.Response.StatusCode = 499;
-            }
-            catch (Exception ex)
-            {
-                var status = ex switch
-                {
-                    FileNotFoundException => 404,
-                    DirectoryNotFoundException => 404,
-                    UnauthorizedAccessException => 403,
-                    InvalidDataException => 400,
-                    IOException => 503,
-                    TimeoutException => 504,
-                    _ => 500
-                };
-                context.Response.StatusCode = status;
-                context.Response.ContentType = "application/json; charset=utf-8";
-                Console.WriteLine($"[AstralPath] unhandled {context.Request.Method} {context.Request.Path}: {ex}");
-                await context.Response.WriteAsJsonAsync(new
-                {
-                    data = (object?)null,
-                    error = new
-                    {
-                        code = status == 500 ? "INTERNAL_ERROR" : "REQUEST_ERROR",
-                        message = status == 500 ? "服务内部错误，请稍后重试" : ex.Message,
-                        details = new { type = ex.GetType().Name }
-                    },
-                    traceId = context.TraceIdentifier
-                });
-            }
-        });
+        // （实现移到 UseErrorEnvelope：Build 是复杂度棘轮里的基线函数，只许降不许涨）
+        UseErrorEnvelope(app);
 
         app.UseSwagger();
         app.UseSwaggerUI();
@@ -476,7 +513,21 @@ public sealed class ApiBootstrapper
                 buffer.Dispose();
             }
         });
-        app.UseDefaultFiles();
+        // 静态站点目录：内容根下没有 wwwroot 时（例如直接从仓库根 dotnet <dll> 启动），
+        // 环境默认的 WebRootFileProvider 为空，UseDefaultFiles 就不会把 "/" 重写成 index.html——
+        // 表现为根路径 404 而 /index.html 正常。所以先挑目录，让默认文档与静态文件共用同一个
+        // FileProvider；WebRootPath 此时为 null，不能直接进 Path.Combine。
+        var webRootCandidates = new List<string>();
+        if (!string.IsNullOrEmpty(app.Environment.WebRootPath))
+            webRootCandidates.Add(app.Environment.WebRootPath);
+        webRootCandidates.Add(Path.Combine(app.Environment.ContentRootPath, "wwwroot"));
+        webRootCandidates.Add(Path.Combine(AppContext.BaseDirectory, "wwwroot"));
+        webRootCandidates.Add(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "wwwroot")));
+        var resolvedWebRoot = webRootCandidates.FirstOrDefault(Directory.Exists);
+        if (resolvedWebRoot is not null)
+            app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = new PhysicalFileProvider(resolvedWebRoot) });
+        else
+            app.UseDefaultFiles();
         // 演示 UI 不缓存，避免切换图谱/教材时仍显示旧页面
         app.Use(async (context, next) =>
         {
@@ -489,15 +540,7 @@ public sealed class ApiBootstrapper
             }
             await next();
         });
-        // wwwroot 可能在 bin 输出目录；若 ContentRoot 不对则显式指定
-        // 注意：WebRootPath 在「内容根下没有 wwwroot」时为 null，不能直接进 Path.Combine
-        var webRootCandidates = new List<string>();
-        if (!string.IsNullOrEmpty(app.Environment.WebRootPath))
-            webRootCandidates.Add(app.Environment.WebRootPath);
-        webRootCandidates.Add(Path.Combine(app.Environment.ContentRootPath, "wwwroot"));
-        webRootCandidates.Add(Path.Combine(AppContext.BaseDirectory, "wwwroot"));
-        webRootCandidates.Add(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "wwwroot")));
-        var resolvedWebRoot = webRootCandidates.FirstOrDefault(Directory.Exists);
+        // 静态文件与上面的默认文档共用同一份解析结果（resolvedWebRoot 在管道前段已算好）
         if (resolvedWebRoot != null)
         {
             app.UseStaticFiles(new StaticFileOptions
@@ -519,13 +562,14 @@ public sealed class ApiBootstrapper
             int? vectorDimensions = null;
             string? indexKind = null;
             string? kbError = null;
+            PersistenceDiagnostics? diag = null;
             try
             {
                 var repo = sp.GetService<IKnowledgeRepository>();
                 if (repo is not null)
                 {
                     using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
-                    var diag = await repo.DiagnosticsAsync(cts.Token);
+                    diag = await repo.DiagnosticsAsync(cts.Token);
                     kbReady = diag.Ready;
                     vectorDimensions = diag.VectorDimensions;
                     indexKind = diag.IndexKind;
@@ -540,6 +584,10 @@ public sealed class ApiBootstrapper
             {
                 kbError = $"{ex.GetType().Name}: {ex.Message}";
             }
+
+            // 报「实际在用的仓储」，不是配置里写的那个：配置写 postgres、连不上只打告警时，
+            // 面板若照抄配置就会谎称 memory 已就绪（反过来也一样）。
+            if (!string.IsNullOrEmpty(diag?.Mode)) kbMode = diag!.Mode;
 
             return Results.Json(new
             {

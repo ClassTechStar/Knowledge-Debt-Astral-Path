@@ -1,7 +1,7 @@
 // 第三轮：提示阶梯 + 错因链的端到端验证
 // 断言：答错后不立刻见 why（先给第 1 级引导）、可逐级升级、第 5 级才揭示答案与解析、
 //       错因链胶囊存在且可跳识网。
-/* global S -- 页面全局状态（只在 page.evaluate 内引用） */
+// 页面全局状态 S 只用 page.evaluate 内字符串引用，不在 Node 侧直接读
 const { test, expect } = require("@playwright/test");
 
 const EXTERNAL = /^https?:\/\/(api\.xiaomimimo\.com|cdn\.jsdelivr\.net|api\.duckduckgo\.com|api\.github\.com|zh\.wikipedia\.org)/;
